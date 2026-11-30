@@ -1,43 +1,92 @@
 {
-  "updated": "2026-11-29T06:14:58Z",
+  "updated": "2026-11-30T06:55:38Z",
   "source": "Google Alerts",
   "sources": [
     {
       "id": "virtual-character",
       "name": "虛擬角色",
-      "count": 4,
+      "count": 10,
       "items": [
         {
-          "title": "Hakim Traidia's Film \"Enigma\" Premieres in Algiers | Algerian Radio",
-          "link": "https://news.radioalgerie.dz/en/node/100176",
-          "published": "2026-11-28T22:04:26Z",
-          "summary": "... virtual and examines the pitfalls and potential of new digital ... character played by the late Algerian actor Hadj Abderrahmane (1940–1981) ..."
+          "title": "Seven in Ten AI Users Experience Consumer Issues, Lack Evaluation and Utilization Skills",
+          "link": "https://m.ajupress.com/view/20261130120870745",
+          "published": "2026-11-30T03:46:39Z",
+          "summary": "Among all respondents, only 49.5% could determine whether a character in online content was an AI-generated virtual character. Just 38.8% believed ..."
         },
         {
-          "title": "A Cartoon Forgotten: Code Lyoko | Geeks - Vocal Media",
-          "link": "https://vocal.media/geeks/a-cartoon-forgotten-code-lyoko",
-          "published": "2026-11-28T21:57:43Z",
-          "summary": "... virtual character. Yumi - The tall hot Japanese chic, she's cool, serious, calm, mature & always wearing black. She's the oldest of the group ..."
+          "title": "DeepSeek 'Yumejoshi' Service Under Migration: The AI Role-Playing Track Reaches a ...",
+          "link": "https://eu.36kr.com/en/p/4088005134866053",
+          "published": "2026-11-30T02:42:08Z",
+          "summary": "... virtual \"human-AI romance\" will be forced to interrupt. On social ... To play a character well, AI must not only understand the character's ..."
         },
         {
-          "title": "Mnet and Bandai Namco to build a virtual boy group as K-pop competition in the AI era shifts ...",
-          "link": "https://www.kentertechhub.com/mnet-bandai-virtual-idol-en/",
-          "published": "2026-11-28T13:28:19Z",
-          "summary": "Mnet brings its vote-based audition format; Bandai Namco brings the character IP business it has run for 20 years with The Idolm@ster. The market is ..."
+          "title": "GTA 6 Online Has Gamers Ready For A Fresh Start - ScreenRant",
+          "link": "https://screenrant.com/gta-6-online-save-transfer-fresh-start/",
+          "published": "2026-11-29T20:08:00Z",
+          "summary": "A sprawling new map and deep character customization hint at wiping the slate clean for long time players."
         },
         {
-          "title": "Disney World abruptly rips 'talking character statue' feature from park - New York Post",
-          "link": "https://nypost.com/2026/11/27/lifestyle/disney-world-abruptly-rips-talking-character-statue-feature-from-park/",
-          "published": "2026-11-28T08:34:21Z",
-          "summary": "... Virtual Reali-Tea · Columnists · Covers. trending now in Lifestyle. Skip to ... Back in 2021, interactive character statues were added to the ..."
+          "title": "Chloe vs History Makes a Virtual Time Traveler the Biggest History Sensation of 2026",
+          "link": "https://www.techeblog.com/chloe-vs-history-story-behind-the-scenes-creator-jonathan-laramy/",
+          "published": "2026-11-29T18:37:31Z",
+          "summary": "One British man sitting in a home office in Gloucestershire built a character, called Chloe, who looks like a typical young influencer from Los ..."
+        },
+        {
+          "title": "The Boys Recasts Homelander for Trigger Warning VR Game - SuaraGarut.ID",
+          "link": "https://suaragarut.id/en/homelander-trigger-warning-voice-recast",
+          "published": "2026-11-29T17:02:55Z",
+          "summary": "... VR title. Starr, who portrayed the character throughout the television series, did not return for the gaming project. The casting change stands ..."
+        },
+        {
+          "title": "Mnet and Bandai Namco to Launch \"Virtual Idol Survival\" Show in 2028 - hellokpop",
+          "link": "https://www.hellokpop.com/news/mnet-and-bandai-namco-to-launch-virtual-idol-survival-show-in-2028/",
+          "published": "2026-11-29T12:01:31Z",
+          "summary": "... character intellectual property and virtual reality content to the partnership. According to an Mnet representative, this project represents a ..."
+        },
+        {
+          "title": "K-pop virtual idol survival show set for 2028 | The Straits Times",
+          "link": "https://www.straitstimes.com/life/k-pop-virtual-idol-survival-show-set-for-2028",
+          "published": "2026-11-29T09:58:00Z",
+          "summary": "... character IP and producing virtual and extended reality content, an Mnet representative said in a statement. Top stories. Explore top stories from ..."
+        },
+        {
+          "title": "K-pop virtual idol survival show set for 2028 - The Korea Herald",
+          "link": "https://www.koreaherald.com/article/10952870",
+          "published": "2026-11-29T05:44:19Z",
+          "summary": "... character IP and producing virtual and extended reality content, an Mnet representative said in a statement. In the upcoming series, distinct virtual ..."
+        },
+        {
+          "title": "Galileo AI OFM Influencer Course - YouTube",
+          "link": "https://www.youtube.com/watch?v=_YdHud47aLo",
+          "published": "2026-11-29T04:29:26Z",
+          "summary": "... Character Design & Branding ✓ AI Image ... virtual creator strategies, content production workflows, and modern online business models."
+        },
+        {
+          "title": "13-year-old girl surprises with 'virtual parent' app. - Vietnam.vn",
+          "link": "https://www.vietnam.vn/en/nu-sinh-13-tuoi-gay-bat-ngo-voi-ung-dung-phu-huynh-ao",
+          "published": "2026-11-29T04:18:42Z",
+          "summary": "If these behaviors are detected, the virtual parent character will issue a voice prompt, asking the student to return to focus. At the end of the ..."
         }
       ]
     },
     {
       "id": "83tian",
       "name": "八三夭",
-      "count": 0,
-      "items": []
+      "count": 2,
+      "items": [
+        {
+          "title": "探討生命與告別課題感人單曲八三夭更珍借家人相處時間前往嘉義取景勾家人遊玩回憶",
+          "link": "https://today.line.me/tw/v3/posts/list/article/ML7m5y3",
+          "published": "2026-11-29T05:44:40Z",
+          "summary": "0則貼文| 快來參與LINE TODAY討論牆上的討論| 探討生命與告別課題感人單曲八三夭更珍借家人相處時間前往嘉義取景勾家人遊玩..."
+        },
+        {
+          "title": "討論牆| 八三夭阿電默認《通靈》女友戀情！ 「希望可以越來越好」 - LINE TODAY",
+          "link": "https://today.line.me/tw/v3/posts/list/article/Noa8pP?utm_source=amp",
+          "published": "2026-11-28T23:09:16Z",
+          "summary": "0則貼文| 快來參與LINE TODAY討論牆上的討論| 八三夭阿電默認《通靈》女友戀情！ 「希望可以越來越好」"
+        }
+      ]
     },
     {
       "id": "toys",
@@ -45,124 +94,124 @@
       "count": 20,
       "items": [
         {
-          "title": "開箱解壓玩具！！！ - YouTube",
-          "link": "https://www.youtube.com/shorts/ThIS3EeUoos",
-          "published": "2026-11-29T00:33:42Z",
-          "summary": "@iloveasa0__6. Subscribe. 開箱解壓玩具！！！ 1. 0. Share. Please sign in. This helps protect our community. Sign in. Skip video."
+          "title": "商家以玩具名義出售「紙質短劇」流入內地校園｜即時新聞｜中港台｜on.cc東網",
+          "link": "https://hk.on.cc/hk/bkn/cnt/news/20261130/bkn-20261130123716370-1130_00822_001.html",
+          "published": "2026-11-30T06:45:52Z",
+          "summary": "在短片平台上，有玩具商家宣稱「紙質短劇」就是當年的漫畫書迎來了升級版，能直接打開新世界大門，「不怕老師收手機，手指一翻就是下一個劇情」。有家長反映，「 ..."
         },
         {
-          "title": "我不當人類啦《石鬼面》玩具景品壁掛時鐘預計11月下旬推出 - 宅宅新聞",
-          "link": "https://news.gamme.com.tw/1775378",
-          "published": "2026-11-29T00:02:58Z",
-          "summary": "圖片來自：@Taito_Toys. 話說提到「JOJO的奇妙冒險」總是能想到許多有趣的要素，比方替身能力、多部風貌各異的劇情故事以及人物角色，而在道具類方面最出名 ..."
+          "title": "萬代『遊戲王千年眼COMPLETE EDITION』1:1等比例豪華電鍍金還原！收錄貝卡斯台詞音效",
+          "link": "https://www.toy-people.com/?p=117059",
+          "published": "2026-11-30T06:38:25Z",
+          "summary": "日本萬代玩具公司旗下融合聲光音效與高質感塗裝、打造究極角色扮演道具的「COMPLETEEDITION」系列，繼「千年積木」、「千年智慧輪」等商品後， ..."
         },
         {
-          "title": "北市幼兒STEAM創思中心親子聯展大人小孩玩創意 - PCHOME NEWS",
-          "link": "https://news.pchome.com.tw/public/idn/20261129/index-79588198684096224016.html",
-          "published": "2026-11-28T22:13:53Z",
-          "summary": "【記者卓羽榛臺北報導】誰說一張紙只能拿來畫畫或摺紙？紙箱可以變成迷宮，紙張可以打造建築物，連動紙玩具還能讓鱷魚張嘴、臭鼬站起來！"
+          "title": "撿玩具槍帶到總統府「求助賴清德」遭送辦法官不罰 - 中時新聞網",
+          "link": "https://www.chinatimes.com/realtimenews/20261130002001-260402",
+          "published": "2026-11-30T06:25:24Z",
+          "summary": "張姓男子在新北市的國小前撿到玩具槍，他嫌警察辦案手續繁雜、效率不高，日前直接將槍帶到總統府請總統賴清德幫忙破案，警方將張依社會秩序維護法送辦， ..."
         },
         {
-          "title": "北市幼兒STEAM創思中心親子聯展大人小孩玩創意 - 自立晚報",
-          "link": "https://www.idn.com.tw/news/news_content.aspx?catid=5&catsid=2&catdid=0&artid=20261128carey100005",
-          "published": "2026-11-28T22:03:50Z",
-          "summary": "紙箱可以變成迷宮，紙張可以打造建築物，連動紙玩具還能讓鱷魚張嘴、臭鼬站起來！臺北市政府教育局於115年11月舉辦「幼兒STEAM創思中心年度聯展暨親子活動 ..."
+          "title": "《沙丘》巨型沙蟲化身樂高！1,837 塊積木還原震撼血盆大口 - COOL-STYLE 潮流生活網",
+          "link": "https://www.cool-style.com.tw/wd2/archives/1370505-%E3%80%8A%E6%B2%99%E4%B8%98%E3%80%8B%E5%B7%A8%E5%9E%8B%E6%B2%99%E8%9F%B2%E5%8C%96%E8%BA%AB%E6%A8%82%E9%AB%98%EF%BC%811837-%E5%A1%8A%E7%A9%8D%E6%9C%A8%E9%82%84%E5%8E%9F%E9%9C%87%E6%92%BC%E8%A1%80/amp",
+          "published": "2026-11-30T06:05:17Z",
+          "summary": "玩具公仔 · 玩具公仔. 《沙丘》巨型沙蟲化身樂高！1,837 塊積木還原震撼血盆大口，內部更暗藏驚喜彩蛋！"
         },
         {
-          "title": "告別堆積如山的玩具歐美家庭節日吹起「體驗式消費」風潮 - LIFE 生活網",
-          "link": "https://life.tw/article/%E5%91%8A%E5%88%A5%E5%A0%86%E7%A9%8D%E5%A6%82%E5%B1%B1%E7%9A%84%E7%8E%A9%E5%85%B7-%E6%AD%90%E7%BE%8E%E5%AE%B6%E5%BA%AD%E7%AF%80%E6%97%A5%E5%90%B9%E8%B5%B7-%E9%AB%94%E9%A9%97%E5%BC%8F%E6%B6%88%E8%B2%BB-%E9%A2%A8%E6%BD%AE-3239965",
-          "published": "2026-11-28T22:02:01Z",
-          "summary": "在歐美傳統聖誕文化中，家長常會在樹下擺滿大量包裝精美的玩具或物品作為孩子的驚喜。然而，一位母親投書《商業內幕》分享，過去每逢節慶總會看見許多昂貴玩具 ..."
+          "title": "HIYA Exquisite Basic「《遊戲王GX》遊城十代」1/12 比例可動人偶，收錄融合特效、羽翼栗子球 ...",
+          "link": "https://www.toy-people.com/?p=117113",
+          "published": "2026-11-30T05:24:10Z",
+          "summary": "中國玩具品牌HIYA Toys 的EXQUISITE BASIC 極致超值系列推出《遊戲王GX》主題的新商品——「遊城十代」1/12 比例可動人偶，參考售價為66.99 美元，預計於2028 ..."
         },
         {
-          "title": "漫威《Iron Man》改編新作傳籌備四年最快年底遊戲大獎首度亮相 - 商傳媒",
-          "link": "https://sunmedia.tw/news/technology/1795819277-%E6%BC%AB%E5%A8%81%E3%80%8AIron%20Man%E3%80%8B%E6%94%B9%E7%B7%A8%E6%96%B0%E4%BD%9C%E5%82%B3%E7%B1%8C%E5%82%99%E5%9B%9B%E5%B9%B4%E3%80%80%E6%9C%80%E5%BF%AB%E5%B9%B4%E5%BA%95%E9%81%8A%E6%88%B2%E5%A4%A7%E7%8D%8E%E9%A6%96%E5%BA%A6%E4%BA%AE%E7%9B%B8",
-          "published": "2026-11-28T21:55:39Z",
-          "summary": "漫威《Iron Man》改編新作傳籌備四年最快年底遊戲大獎首度亮相 ; 生活消費4 分鐘內. 告別堆積如山的玩具歐美家庭節日吹起「體驗式消費」風潮. 告別堆積如山的玩具 ..."
+          "title": "國小前撿到玩具槍！男嫌派出所辦案沒效率闖總統府求助賴清德查案 - 三立新聞",
+          "link": "https://www.setn.com/news/1947228",
+          "published": "2026-11-30T05:17:15Z",
+          "summary": "新北市張姓男子因不滿派出所處理拾獲玩具槍需時三個月，效率不彰，竟於今年九月攜帶該玩具槍前往總統府，希望向總統賴清德陳情並追查未破案件。"
         },
         {
-          "title": "紙箱變迷宮、紙鱷魚會張嘴！台北幼兒STEAM聯展近200親子動手玩創意 - PCHOME NEWS",
-          "link": "https://news.pchome.com.tw/society/hoomedia/20261128/index-79585862918329344002.html",
-          "published": "2026-11-28T21:49:08Z",
-          "summary": "互傳媒／記者謝忠義／台北報導】誰說一張紙只能拿來畫畫或摺紙？紙箱可以變成迷宮，紙張可以打造建築物，連動紙玩具還能讓鱷魚張嘴、臭鼬站起來！"
+          "title": "鋼彈新作主角機『METAL ROBOT魂鋼彈ZERO』系列史上最高合金比例追求造型 - 玩具人",
+          "link": "https://www.toy-people.com/?p=117129",
+          "published": "2026-11-30T05:14:07Z",
+          "summary": "由日本BANDAISPIRITS公司收藏玩具事業部TAMASHIINATIONS發行，結合金屬質感塗裝、合金製骨架的『METALROBOT魂』系列，正式發表了出自新作動畫《機動戰士鋼 ..."
         },
         {
-          "title": "宋慧喬慶生示範高級少女感棒球外套配BV編織髮箍看不出45歲| ET Fashion | ETtoday新聞雲",
-          "link": "https://fashion.ettoday.net/news/3279938",
-          "published": "2026-11-28T21:16:39Z",
-          "summary": "... 玩具王冠與心型項鍊、披上生日彩帶並戴上粉紅手套變身甜美壽星，盡顯少女心。(宋慧喬,Bottega Veneta)"
+          "title": "【Unlock Toyverse】年度潮玩盛事「Amazing Toy Show 2026」！ | 會員活動 - U Lifestyle",
+          "link": "https://www.ulifestyle.com.hk/member/campaign/51582/uhk/unlock-toyverse-%E5%B9%B4%E5%BA%A6%E6%BD%AE%E7%8E%A9%E7%9B%9B%E4%BA%8B-amazing-toy-show-2026",
+          "published": "2026-11-30T03:33:05Z",
+          "summary": "各位玩具迷、卡迷、車迷準備好衝入潮玩世界未  ！年度大型潮流玩具展《Amazing Toy Show 2026》將於12月11至13日登陸灣仔會展，場地面積比以往擴大至70,000 ..."
         },
         {
-          "title": "告別堆積如山的玩具歐美家庭節日吹起「體驗式消費」風潮- 商傳媒",
-          "link": "https://sunmedia.tw/news/consumer/1795819105-%E5%91%8A%E5%88%A5%E5%A0%86%E7%A9%8D%E5%A6%82%E5%B1%B1%E7%9A%84%E7%8E%A9%E5%85%B7%E3%80%80%E6%AD%90%E7%BE%8E%E5%AE%B6%E5%BA%AD%E7%AF%80%E6%97%A5%E5%90%B9%E8%B5%B7%E3%80%8C%E9%AB%94%E9%A9%97%E5%BC%8F%E6%B6%88%E8%B2%BB%E3%80%8D%E9%A2%A8%E6%BD%AE",
-          "published": "2026-11-28T21:08:18Z",
-          "summary": "面對每年節慶後堆滿房間卻鮮少被拿出來把玩的玩具，越來越多歐美家庭開始重新思考禮物的意義。外媒報導，有家長決定徹底打破傳統，不再購買實體聖誕禮物與 ..."
+          "title": "德州撲克冠軍淪搶匪一審判刑8年2月- 鏡週刊Mirror Media",
+          "link": "https://www.mirrormedia.mg/external/setn_1947156/",
+          "published": "2026-11-30T03:22:49Z",
+          "summary": "曾獲德州撲克冠軍的男子林勇秀，今年4月因財務問題鋌而走險，持空氣槍及玩具手榴彈闖入中國信託銀行忠孝分行，強行勒索千萬元現金。"
         },
         {
-          "title": "破蛋玩偶、徽章製作機上榜！英聖誕玩具榜揭感官玩具最受歡迎助孩子遠離螢幕",
-          "link": "https://www.bastillepost.com/hongkong/article/17268044-%E7%A0%B4%E8%9B%8B%E7%8E%A9%E5%81%B6%E3%80%81%E5%BE%BD%E7%AB%A0%E8%A3%BD%E4%BD%9C%E6%A9%9F%E4%B8%8A%E6%A6%9C%EF%BC%81%E8%8B%B1%E5%9C%8B%E8%81%96%E8%AA%95%E7%8E%A9%E5%85%B7%E6%A6%9C%E6%8F%AD%E6%84%9F",
-          "published": "2026-11-28T20:43:00Z",
-          "summary": "英國玩具零售商協會在聖誕前夕公布最新夢幻玩具榜單（DreamToys），顯示「能動手做、實際觸摸」的實體互動玩具最受兒童青睞，並帶動當地玩具市場年增13%。"
+          "title": "多美小汽車鐵道王國聯展12月27日登場札幌玩到1月11日| 報新聞Mega News",
+          "link": "https://www.contentplatform.info/articles/595704/%E5%A4%9A%E7%BE%8E%E5%B0%8F%E6%B1%BD%E8%BB%8A%E9%90%B5%E9%81%93%E7%8E%8B%E5%9C%8B%E8%81%AF%E5%B1%9512%E6%9C%8827%E6%97%A5%E7%99%BB%E5%A0%B4%E6%9C%AD%E5%B9%8C%E3%80%80%E7%8E%A9%E5%88%B01%E6%9C%8811/",
+          "published": "2026-11-30T03:07:44Z",
+          "summary": "... 玩具品牌。 會場有多美小汽車與鐵道王國的巨型立體模型、模型展示、「玩具箱模型」，以及放大版發光紅綠燈、洗車、投煤炭等遊戲區；另有「トミカ組立工場 ..."
         },
         {
-          "title": "【玩具開箱】七龍珠Z Tobimas Vol.2－讓七龍珠角色飛進日常！ - Mobile01",
-          "link": "https://www.mobile01.com/topicdetail.php?f=368&t=7319683",
-          "published": "2026-11-28T17:31:50Z",
-          "summary": "【玩具開箱】七龍珠Z Tobimas Vol.2－讓七龍珠角色飛. 這系列最有趣的地方，就是不同於一般只能站在展示櫃裡的公仔，透過透明吸盤 ..."
+          "title": "大人也愛不釋手的遊樂車！閃電麥坤拍出新台幣37.4 萬元| 發燒車訊 - UDN 聯合新聞網",
+          "link": "https://autos.udn.com/autos/story/8327/9910151?from=udn-catenewnews_ch1018",
+          "published": "2026-11-30T02:36:14Z",
+          "summary": "... 玩具博物館使用的帳號。創辦人Ron Sturgeon 從1980 年代開始收藏玩具，後來也收藏實車，多年來累積逾3,000 件玩具。這座新拍品的展出安排則仍待館方公布 ..."
         },
         {
-          "title": "美國黑色星期五網購年增11% 實體店來客數減2.2% - 財富自由",
-          "link": "https://stock.ltn.com.tw/article/87tgnu1fpsrr",
-          "published": "2026-11-28T17:19:19Z",
-          "summary": "奧多比分析公司數據顯示，美國黑色星期五網購支出成長11%，達131億美元，超越原先預測。儘管通膨壓縮年終假期購物預算，消費者仍搶購熱門玩具及搭載人工 ..."
+          "title": "持假槍挾持銀行經理搶千萬元未果男子一審被判8年2月- 社會 - 自由時報",
+          "link": "https://news.ltn.com.tw/news/society/breakingnews/5657973",
+          "published": "2026-11-30T01:49:52Z",
+          "summary": "男子林勇秀今年4月闖入中國信託商業銀行忠孝分行，持空氣槍及玩具手榴彈脅迫銀行人員交付1000萬元現金，隨後在警方圍捕下落網；台北地院今日依加重強盜罪 ..."
         },
         {
-          "title": "幼兒STEAM創思中心紙主題聯展近200人親子動手玩創意 - 蕃新聞",
-          "link": "https://n.yam.com/Article/20261128950322",
-          "published": "2026-11-28T16:31:29Z",
-          "summary": "報新聞/編輯部. 誰說一張紙只能拿來畫畫或摺紙？紙箱可以變成迷宮，紙張可以打造建築物，連動紙玩具還能讓鱷魚張嘴、臭鼬站起來！臺北市政府教育局於115年11 ..."
+          "title": "香港玩具廠三代：香港製造「好值錢」 - 香港文匯報",
+          "link": "https://www.wenweipo.com/a/202611/30/AP6b0cd3cee4b028ec01962844.html",
+          "published": "2026-11-30T01:46:41Z",
+          "summary": "香港玩具廠三代：香港製造「好值錢」. 2026-11-30 09:39:25 香港. 普通話; 廣東 ... 玩具王國」的珍貴歷史見證。 Bachmann的「港產版」火車模型在收藏市場 ..."
         },
         {
-          "title": "美國黑色星期五網購131億美元電玩玩具最熱賣比去年多11.1% - VOCO News",
-          "link": "https://news.vocofm.com/%E7%BE%8E%E5%9C%8B%E6%96%B0%E8%81%9E/213564/",
-          "published": "2026-11-28T16:11:01Z",
-          "summary": "實際結帳的金額略高於原估，買氣以遊戲與電子產品最突出，玩具也是熱門品類。 另一份追蹤數據來自Salesforce：黑色星期五上半日，美國消費者線上消費59億美元、 ..."
+          "title": "進來樂園吧真嗣——McDonald's 中國聯乘《Neon Genesis Evangelion》公仔登場 - Yahoo新聞",
+          "link": "https://hk.news.yahoo.com/%E9%80%B2%E4%BE%86%E6%A8%82%E5%9C%92%E5%90%A7%E7%9C%9F%E5%97%A3-mcdonalds-%E4%B8%AD%E5%9C%8B%E8%81%AF%E4%B9%98-neon-genesis-100011011.html",
+          "published": "2026-11-29T22:29:06Z",
+          "summary": "這三款公仔均有活動關節，可擺出的姿勢遠超一般快餐店玩具，且每款均附有一隻迷你使徒。配合小型戰鬥場景及配件，粉絲能在書桌或書架上重現系列經典對戰場面。"
         },
         {
-          "title": "討論牆| 新玩具十月亮相？ 特斯拉無人小黃Cybercab疑提前曝光| LINE TODAY",
-          "link": "https://today.line.me/tw/v3/posts/list/article/gzPkmnm?utm_source=amp",
-          "published": "2026-11-28T16:02:00Z",
-          "summary": "0則貼文| 快來參與LINE TODAY討論牆上的討論| 新玩具十月亮相？ 特斯拉無人小黃Cybercab疑提前曝光."
+          "title": "逆境見真章玩具業利潤收窄- 財經- 香港文匯報",
+          "link": "https://www.wenweipo.com/a/202611/30/AP6b0c8b3ae4b028ec01961e50.html",
+          "published": "2026-11-29T20:32:26Z",
+          "summary": "其一為國際渠道壟斷壓力，全球零售巨頭話語權越來越重，付款賬期不斷拉長，大幅壓縮港商現金流。玩具業黃金年代，海外客戶與香港工廠是風險共擔的夥伴關係， ..."
         },
         {
-          "title": "【01秒看新聞】古洞六旬漢深宵用槍射擊「乒鈴嘭唥」 晦氣反駁：玩具嚟咋 - YouTube",
-          "link": "https://www.youtube.com/watch?v=lr02jXg8RnI",
-          "published": "2026-11-28T15:52:01Z",
-          "summary": "... 玩具嚟㗎咋！」 原文網址: 有片｜古洞六旬漢深宵用槍射擊「乒鈴嘭唥」 晦氣反駁：玩具嚟咋| 香港01 https://www.hk01.com/article/60415912?utm_source ..."
+          "title": "這個也太.. - 4Gamers",
+          "link": "https://www.4gamers.com.tw/gamily/detail/n2k11mkgwg3dzg",
+          "published": "2026-11-29T20:22:01Z",
+          "summary": "最新匿名聊 ... 恭喜王妃當選！！ ... 小叮噹之歌的歌詞第三段確實不合理只是為了玩具兵… https://youtu.be/6X… ... 那個，旁邊是空的喔https://x.com/nyankorooow/ ..."
         },
         {
-          "title": "Metal Build風格的GBC驚異能天使！武裝豪華到離譜！裝備豐富、造型帥氣 - YouTube",
-          "link": "https://www.youtube.com/watch?v=fq1LKUK5JoY",
-          "published": "2026-11-28T14:28:21Z",
-          "summary": "Metal Build風格的GBC驚異能天使！武裝豪華到離譜！裝備豐富、造型帥氣，但把玩玩法竟然不如hg #gundam #갓건담 #gunpla #bandai #高達 #toys #figure."
+          "title": "公司問答丨星輝娛樂：公司玩具產品以出口為主總計超過400款優質玩具產品遠銷120多個國家和地區",
+          "link": "https://fr.tradingview.com/news/gelonghui:4e818ab16acdf:0/",
+          "published": "2026-11-29T19:36:03Z",
+          "summary": "... 玩具產品以出口為主，總計超過400款優質玩具產品遠銷120多個國家和地區，在110多個國家和地區擁有商標知識產權，星輝玩具“RASTAR”品牌已成為國際知名的玩具 ..."
         },
         {
-          "title": "（榕樹頭）賽車今昔 - 澳門日報",
-          "link": "https://www.macaodaily.com/wap/content/202611/28/c532248.html",
-          "published": "2026-11-28T14:17:33Z",
-          "summary": "同屋的幾個男孩子，常常在晚飯後各自拿着玩具車，跑到司打口新新酒店側的那塊平滑的石屎空地上（舊新新酒店正門設在蓬萊新街），用粉筆畫了一條彎彎曲曲的小 ..."
+          "title": "寶媽逛公園心急如廁用玩具手銬扣住兒子在花壇 - 即時新聞",
+          "link": "https://hk.on.cc/hk/bkn/cnt/news/20261130/bkn-20261130000003297-1130_00822_001.html",
+          "published": "2026-11-29T19:06:34Z",
+          "summary": "江蘇一名女子上周五（27日）獨自帶兒子逛公園時因急需如廁，用手銬狀玩具將孩子固定在花壇欄杆上，事後孩子未走失或受傷。惟相."
         },
         {
-          "title": "美國黑五網購額突破131億美元年增逾一成超越預期 - 民視財經網",
-          "link": "https://finance.ftvnews.com.tw/news/detail/2026B28W0616",
-          "published": "2026-11-28T14:00:51Z",
-          "summary": "根據Adobe Analytics最新數據顯示，美國消費者在「黑色星期五」的線上購物總額達131億美元，較去年大幅成長11.1%，主要受惠於電子產品與玩具的熱賣，表現優於 ..."
+          "title": "戀柱揮舞日輪刀華麗登場！《鬼滅之刃》S.H.Figuarts甘露寺蜜璃可動人偶正式公開 - 蕃新聞",
+          "link": "https://n.yam.com/Article/20261129299926",
+          "published": "2026-11-29T18:54:20Z",
+          "summary": "日本BANDAI SPIRITS旗下收藏玩具品牌TAMASHII NATIONS正式公開全新商品，不僅還原甘露寺蜜璃標誌性的粉綠雙色麻花辮及鬼殺隊服，更透過多處可動關節、替換 ..."
         },
         {
-          "title": "Adobe Analytics：昨日電子產品折扣力度最大，最高達29%；其次爲玩具（28% - 富途牛牛",
-          "link": "https://news.futunn.com/hk/flash/1005905185/adobe-analytics-electronics-saw-the-deepest-discounts-yesterday-reaching-up",
-          "published": "2026-11-28T13:57:07Z",
-          "summary": "AdobeAnalytics：昨日電子產品折扣力度最大，最高達29%；其次爲玩具（28%）、服裝（24%）、電視（24%）和電腦（23%）。"
+          "title": "最會拍聖誕廣告的百貨失靈？英國John Lewis 2026 聖誕廣告，豪宅、奢華禮物元素掀兩極評價",
+          "link": "https://www.shoppingdesign.com.tw/post/view/13979",
+          "published": "2026-11-29T17:32:13Z",
+          "summary": "祖母與玩具狗展開奇幻購物之旅. John Lewis 2026 年聖誕廣告《Gloria and Pickles》，由廣告公司Saatchi & Saatchi 策劃、導演Lucy Forbes 執導，並邀請《 ..."
         }
       ]
     }
