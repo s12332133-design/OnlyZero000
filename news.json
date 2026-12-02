@@ -1,47 +1,71 @@
 {
-  "updated": "2026-12-01T14:56:14Z",
+  "updated": "2026-12-02T20:40:06Z",
   "source": "Google Alerts",
   "sources": [
     {
       "id": "virtual-character",
       "name": "虛擬角色",
-      "count": 6,
+      "count": 10,
       "items": [
         {
-          "title": "The Ethics of Virtual Influencers: Digital Identity, Transparency, and Consumer Protection",
-          "link": "https://www.shelbynews.com/sponsored/the-ethics-of-virtual-influencers-digital-identity-transparency-and-consumer-protection/article_2897dc6b-0993-5863-8738-c1eadc2227ff.html",
-          "published": "2026-11-30T22:54:57Z",
-          "summary": "Platforms such as Dreamina's ai influencer tool make it easier to explore digital character creation. However, developing convincing virtual ..."
+          "title": "An AI company goes bankrupt, user data is auctioned off: What should you keep in mind ...",
+          "link": "https://www.vietnam.vn/en/mot-cong-ty-ai-pha-san-du-lieu-nguoi-dung-bi-dau-gia-dung-ai-can-luu-y-gi",
+          "published": "2026-12-02T17:43:09Z",
+          "summary": "SVO, the company that created Character.AI, one of the most popular role-playing AI chatbots and a beloved \"virtual friend\" among young people, ..."
         },
         {
-          "title": "Coke-fueled carjacker goes on GTA 6-style crime spree -- then claims he's game character",
-          "link": "https://nypost.com/2026/11/30/us-news/coke-fueled-carjacker-goes-on-gta-6-style-crime-spree-then-claims-hes-game-character-cops/",
-          "published": "2026-11-30T19:54:14Z",
-          "summary": "... Virtual Reali-Tea · Columnists · Covers. trending now in US News. Skip to ... Carjacker goes on GTA 6-style crime spree with pockets stuffed with ..."
+          "title": "Scientists develop tech that lets people control video games with their minds - Dexerto",
+          "link": "https://www.dexerto.com/entertainment/scientists-develop-tech-that-lets-people-control-video-games-with-their-minds-3433397/",
+          "published": "2026-12-02T16:09:05Z",
+          "summary": "During the first session, participants used a joystick to navigate a virtual character through a digital arena while scientists monitored their brain ..."
         },
         {
-          "title": "Bandai Namco and CJ ENM team up to create a virtual K-pop boy band via Mnet survival show",
-          "link": "https://www.musicbusinessworldwide.com/bandai-namco-and-cj-enm-team-up-to-create-a-virtual-k-pop-boy-band-via-mnet-survival-show/",
-          "published": "2026-11-30T15:54:58Z",
-          "summary": "The show has the working title Virtual Idol Survival, according to Mnet. Bandai Namco said character development is underway ahead of the 2028 ..."
+          "title": "Yale scientists create BCI that controls video games by thought - NewsBytes",
+          "link": "https://www.newsbytesapp.com/news/science/yale-scientists-create-bci-that-controls-video-games-by-thought/tldr",
+          "published": "2026-12-02T14:25:13Z",
+          "summary": "Using real time brain scans, the system connects your thoughts directly to the game. Participants learned to navigate a virtual character in a digital ..."
         },
         {
-          "title": "AI Influencers Are Opening New Doors for Digital Storytelling - Daily Current Hub",
-          "link": "https://dailycurrenthub.co.uk/ai-influencers-opening-new-doors-digital-storytelling/",
-          "published": "2026-11-30T15:45:07Z",
-          "summary": "What is an AI influencer?2. Are virtual influencers capable of specialising in more than one area?3. How to get your virtual character to be more ..."
+          "title": "Yale scientists develop brain-computer interface that lets you play video games with your mind",
+          "link": "https://www.sciencedaily.com/releases/2026/11/261128193140.htm",
+          "published": "2026-12-02T13:14:06Z",
+          "summary": "During the initial session, volunteers used a joystick to guide a virtual character through a digital arena while scientists monitored their brain ..."
         },
         {
-          "title": "Fortnite leaks confirm Drake is the mysterious Captain X character - Esports.gg",
-          "link": "https://esports.gg/news/fortnite/drake-x-fortnite/",
-          "published": "2026-11-30T13:41:34Z",
-          "summary": "Leaks have confirmed the identity of the mysterious Fortnite character 'Captain X' is rapper Drake. Here's what we know ... It displayed a virtual ..."
+          "title": "3D Character Creator Online Free Full Body: Create Your Own 3D Avatar",
+          "link": "https://dailycurrenthub.co.uk/3d-character-creator-online-free-full-body-create-your-own-3d-avatar/",
+          "published": "2026-12-02T13:10:12Z",
+          "summary": "A 3D character creator online free full body tool gives users a simple way to turn their ideas into complete digital models."
         },
         {
-          "title": "Kylie Jenner admits cruel comparisons to cartoon character prompted her to get lip filler",
-          "link": "https://pagesix.com/2026/11/30/celebrity-news/kylie-jenner-admits-cruel-comparisons-to-cartoon-character-prompted-her-to-get-lip-filler/",
-          "published": "2026-11-30T13:28:13Z",
-          "summary": "The reality star opened up about seeing herself being compared to the cartoon character online in a new video with her older sister Khloé ..."
+          "title": "Spatial Storytelling AI – Turning Physical Environments Into Interactive Narratives - AiThority",
+          "link": "https://aithority.com/ait-featured-posts/spatial-storytelling-ai-turning-physical-environments-into-interactive-narratives/",
+          "published": "2026-12-02T07:49:00Z",
+          "summary": "For example, pointing a smartphone at an antique painting might prompt an AI explanation of the painting or a virtual character or story involving it."
+        },
+        {
+          "title": "Artificial intelligence is replicating celebrity creations; virtual characters are taking over ...",
+          "link": "https://www.voiceofemirates.com/en/science-and-tech/2026/12/02/artificial-intelligence-is-replicating-celebrity-creations-virtual-characters-are-taking-over-content-creators-videos/",
+          "published": "2026-12-02T06:29:33Z",
+          "summary": "They can then replace the person appearing in it with a virtual character, without needing to reshoot the scene from scratch. This makes producing ..."
+        },
+        {
+          "title": "Gatebox Inc. Opens Global Pre-Orders for Gatebox3 on December 9, Bringing AI Characters ...",
+          "link": "https://www.detroitnews.com/press-release/story/206831/gatebox-inc-opens-global-pre-orders-for-gatebox3-on-december-9-bringing-ai-characters-from-akihabara-to-the-world/",
+          "published": "2026-12-02T02:06:32Z",
+          "summary": "... virtual character display featuring customizable artificial intelligence companions and a presentation stage for creators. AKIHABARA, TOKYO, JAPAN ..."
+        },
+        {
+          "title": "Opinion | Hong Kong's children are befriending chatbots. Are we ready?",
+          "link": "https://www.scmp.com/opinion/world-opinion/article/3376311/hong-kongs-children-are-befriending-chatbots-are-we-ready",
+          "published": "2026-12-02T02:01:12Z",
+          "summary": "Of the more than 3,300 secondary students surveyed, 15.9 per cent reported having an emotional interaction with a virtual character such as those on ..."
+        },
+        {
+          "title": "Chinese wife puts a bounty on her gaming husband's character! - Modern Ghana",
+          "link": "https://www.modernghana.com/videonews/cgtn/1/764330",
+          "published": "2026-12-02T01:29:30Z",
+          "summary": "Chinese wife puts a bounty on her gaming husband's character ... Online Radio · Live TV · Audio Releases · Videos News · Latest Movies · Login."
         }
       ]
     },
@@ -51,124 +75,124 @@
       "count": 20,
       "items": [
         {
-          "title": "八三夭阿璞住家超驚人！SJ圭賢一看認了想在台灣買房 - Yahoo新聞",
-          "link": "https://tw.news.yahoo.com/%E5%85%AB%E4%B8%89%E5%A4%AD%E9%98%BF%E7%92%9E%E4%BD%8F%E5%AE%B6%E8%B6%85%E9%A9%9A%E4%BA%BA-sj%E5%9C%AD%E8%B3%A2-%E7%9C%8B%E8%AA%8D%E4%BA%86%E6%83%B3%E5%9C%A8%E5%8F%B0%E7%81%A3%E8%B2%B7%E6%88%BF-114431864.html",
-          "published": "2026-12-01T12:14:47Z",
-          "summary": "搖滾天團「八三夭」推出新專輯《沒有翅膀的人》，持續展開「沒有翅膀的人」巡迴演唱會。八三夭擁好人緣，數度跟南韓天團SUPER JUNIOR成員圭賢合作結緣， ..."
+          "title": "蕭景鴻上海開唱淚崩丁噹現身力挺 - 中時新聞網",
+          "link": "https://www.chinatimes.com/newspapers/20261203000789-260112",
+          "published": "2026-12-02T20:18:14Z",
+          "summary": "... 八三夭阿璞帶圭賢回家靠翻譯軟體嗨聊3小時. 04:102026/12/02. 娛樂 · 安心亞將辣翻桃園跨年！「11組卡司公開」蕭煌奇、八三夭都來了. 15:012026/12/01. 娛樂 ..."
         },
         {
-          "title": "SJ圭賢羨慕喊「在台灣也想有一棟」！衝阿璞家狂聊三小時 - 自由娛樂",
-          "link": "https://ent.ltn.com.tw/news/breakingnews/5659843",
-          "published": "2026-12-01T11:19:32Z",
-          "summary": "八三夭年底行程滿檔。（不搖就滾提供）〔記者張釔泠／台北報導〕八三夭2026年推出了全新專輯《沒有翅膀的人》衝出好成績，並持續展開巡迴演唱會， ..."
+          "title": "【直播】周大福Chow Tai Fook 寶麗廣場精品店全新開幕！郭雪芙 - Wow!NEWS 新聞網",
+          "link": "https://www.wownews.tw/2026/12/chow-tai-fook.html",
+          "published": "2026-12-02T17:56:26Z",
+          "summary": "【直播】周大福Chow Tai Fook 寶麗廣場精品店全新開幕！郭雪芙、吳映潔同台見證品牌全新里程碑｜ Wow!NEWS 新聞網為您帶來最即時完整的娛樂星聞與現場焦點 ..."
         },
         {
-          "title": "桃園跨年攻略！11組卡司嗨唱、60攤美食市集，機捷41小時不收班、免費接駁到凌晨２點",
-          "link": "https://supertaste.tvbs.com.tw/travel/362718",
-          "published": "2026-12-01T11:16:26Z",
-          "summary": "2027桃園跨年晚會將於12/31在機捷A16橫山站旁登場！蕭煌奇、蘇慧倫、玖壹壹、八三夭等11組卡司接力演出，現場有60攤美食市集、倒數煙火、免費接駁車及機捷41 ..."
+          "title": "以前國小就自己上下學年輕人不信眾人回憶：最危險是流浪狗 - 中時新聞網",
+          "link": "https://www.chinatimes.com/realtimenews/20261202003037-260405",
+          "published": "2026-12-02T15:15:04Z",
+          "summary": "... 八三夭阿璞帶圭賢回家靠翻譯軟體嗨聊3小時. 04:102026/12/02. 娛樂 · 新北拓寬機車道事故降47％. 04:102026/12/01. 地方. 將中時新聞網. 加入Google偏好來源 ..."
         },
         {
-          "title": "SJ圭賢直奔八三夭阿璞家聊天3小時羨慕直喊：想擁有 - 壹蘋新聞網",
-          "link": "https://news.nextapple.com/entertainment/20261201/E3DA7A6AF3063D4E210BC6D217B66E32",
-          "published": "2026-12-01T10:56:42Z",
-          "summary": "阿璞與八三夭曾兩度擔任韓國天團SUPER JUNIOR成員圭賢台北演唱會嘉賓，圭賢也曾到八三夭練團室與團員喝酒聊天，這次圭賢再來台，直奔阿璞家作客， ..."
+          "title": "（有影片）／16歲從軍、參與823砲戰郭振華百歲人生寫下報國歲月| 觀傳媒",
+          "link": "https://today.line.me/tw/v3/article/1Dz5ZRm",
+          "published": "2026-12-02T15:04:45Z",
+          "summary": "（觀傳媒彰化新聞）【記者陳雅芳／彰化報導】彰化榮家再添百歲人瑞！榮民郭振華伯伯歡度百歲生日，彰化榮家今（2）日舉辦慶生活動，邀請公益團體帶來..."
         },
         {
-          "title": "桃園跨年打造巨型合唱Party！11組大咖開唱主題煙火閃耀夜空 - 工商時報",
-          "link": "https://www.ctee.com.tw/news/20261201702049-431401",
-          "published": "2026-12-01T10:19:56Z",
-          "summary": "... 八三夭、楊乃文、安心亞、高爾宣OSN、鳳小岳、GX（鼓鼓呂思緯與蕭秉治）及蕭景鴻等知名藝人接力演出。桃園市長張善政歡迎大家參加，更鼓勵民眾多運用大眾 ..."
+          "title": "銀白髮太帥！蔣萬安公布台北跨年卡司網敲碗：期待5號練習生壓軸 - LIFE 生活網",
+          "link": "https://life.tw/article/%E9%8A%80%E7%99%BD%E9%AB%AE%E5%A4%AA%E5%B8%A5-%E8%94%A3%E8%90%AC%E5%AE%89%E5%85%AC%E5%B8%83%E5%8F%B0%E5%8C%97%E8%B7%A8%E5%B9%B4%E5%8D%A1%E5%8F%B8-%E7%B6%B2%E6%95%B2%E7%A2%97-%E6%9C%9F%E5%BE%855%E8%99%9F%E7%B7%B4%E7%BF%92%E7%94%9F%E5%A3%93-3245441",
+          "published": "2026-12-02T15:02:06Z",
+          "summary": "台北市觀傳局今（1日）公布「台北最HIGH新年城－2027跨年晚會」演出陣容，集結A-Lin、韓國女歌手YENA、盧廣仲、八三夭及麋先生等人，其中亞洲天團5566更將睽違10 ..."
         },
         {
-          "title": "2027桃園跨年晚會11組藝人接力開唱張善政邀市民齊聚A16橫山站迎新年 - 台灣好新聞",
-          "link": "https://www.taiwanhot.net/news/1155827/2027%E6%A1%83%E5%9C%92%E8%B7%A8%E5%B9%B4%E6%99%9A%E6%9C%8311%E7%B5%84%E8%97%9D%E4%BA%BA%E6%8E%A5%E5%8A%9B%E9%96%8B%E5%94%B1+%E5%BC%B5%E5%96%84%E6%94%BF%E9%82%80%E5%B8%82%E6%B0%91%E9%BD%8A%E8%81%9AA16%E6%A9%AB%E5%B1%B1%E7%AB%99%E8%BF%8E%E6%96%B0%E5%B9%B4",
-          "published": "2026-12-01T10:06:00Z",
-          "summary": "張善政指出，桃園跨年晚會卡司陣容年年精進，今年邀請U:NUS、蕭煌奇、蘇慧倫、玖壹壹、八三夭、楊乃文、安心亞、高爾宣OSN、鳳小岳、GX（鼓鼓呂思緯與蕭秉治 ..."
+          "title": "客運停駛潮？月底又有2路線退場「1年36條熄燈」換人接 - TVBS新聞",
+          "link": "https://news.tvbs.com.tw/life/4059648",
+          "published": "2026-12-02T14:23:50Z",
+          "summary": "影音／桃園跨年晚會「11組卡司」曝光！八三夭、玖壹壹接力嗨機捷41hr不休息. 桃園市政府公布2027年跨年晚會活動內容，邀請11組藝人與團體接力演出，卡司 ..."
         },
         {
-          "title": "八三夭阿璞住家太狂！ SJ圭賢一看羨慕喊：想在台灣也有一間 - ETtoday星光雲",
-          "link": "https://star.ettoday.net/amp/3281544",
-          "published": "2026-12-01T10:03:34Z",
-          "summary": "韓國天團SUPER JUNIOR成員圭賢日前在粉絲見面會上大讚八三夭主唱阿璞的家，還對粉絲分享：「阿璞家真的很棒，如果我在台灣也有一棟這樣的房子就好了。"
+          "title": "桃園跨年晚會11組卡司登A16 U:NUS首度受邀、機捷連開41小時| LIFE生活網",
+          "link": "https://life.tw/article/%E6%A1%83%E5%9C%92%E8%B7%A8%E5%B9%B4%E6%99%9A%E6%9C%8311%E7%B5%84%E5%8D%A1%E5%8F%B8%E7%99%BBa16-unus%E9%A6%96%E5%BA%A6%E5%8F%97%E9%82%80-%E6%A9%9F%E6%8D%B7%E9%80%A3%E9%96%8B4-3243979",
+          "published": "2026-12-02T13:50:04Z",
+          "summary": "桃園市長張善政12月1日在市立圖書館總館公布11組演出卡司，包括首度受邀參加桃園跨年晚會的U:NUS，以及蕭煌奇、蘇慧倫、玖壹壹、八三夭等。市府也規劃免費接駁車 ..."
         },
         {
-          "title": "八三夭阿璞住家太狂！ SJ圭賢一看羨慕喊：想在台灣也有一間",
-          "link": "https://star.ettoday.net/news/3281544",
-          "published": "2026-12-01T10:03:31Z",
-          "summary": "八三夭2026年推出全新專輯《沒有翅膀的人》，持續展開同名巡迴演唱會，票房開出紅盤，團隊年底行程也相當滿檔，其中歌曲〈如果我在明天就會離開〉MV獲得嘉義市 ..."
+          "title": "植物奶不是乳品！喝燕麥奶、豆漿能取代牛奶？專家揭密「營養差別」 - 健康新聞",
+          "link": "https://news.pchome.com.tw/healthcare/uho/20261202/index-17962020009276259012.html",
+          "published": "2026-12-02T13:03:36Z",
+          "summary": "SJ圭賢讚八三夭阿璞家很棒竟靠翻譯軟體大聊三小時. 1 天前 · 廚房水龍頭一支破2萬元！抽拉、感應款價差逾1.7萬安裝維修費用問清楚. 2 天前 · 巴紐總理向習近平喊 ..."
         },
         {
-          "title": "嘉義日式官舍成靈堂！八三夭出面解開父女心結完成感人遺願 - LINE TODAY",
-          "link": "https://today.line.me/tw/v3/article/kE1jPXM",
-          "published": "2026-12-01T09:49:43Z",
-          "summary": "搖滾天團八三夭新歌〈如果我在明天就會離開〉MV獲嘉義市音樂影像補助拍攝，團隊特別前往嘉義林務局所長官舍取景，沒想到日式官舍竟在MV中化身靈堂..."
+          "title": "2027 台北跨年卡司公布！YENA、A-Lin、5566 登場，盧廣仲壓軸、時間地點一次看 - 蘋果仁",
+          "link": "https://applealmond.com/posts/334506",
+          "published": "2026-12-02T12:56:13Z",
+          "summary": "八三夭, 人氣搖滾樂團. 麋先生MIXER, 金曲樂團、台北獨家演出. 戴愛玲, 台北獨家演出. 孫盛希Shi Shi, 台北獨家演出，與Gummy B 合作. Gummy B, 台北獨家演出， ..."
         },
         {
-          "title": "2027桃園跨年卡司公布！蕭煌奇、蘇慧倫、玖壹壹、八三夭等11組大咖接力開唱 - ETtoday",
-          "link": "https://www.ettoday.net/amp/3281642",
-          "published": "2026-12-01T09:33:19Z",
-          "summary": "... 林志玲」之稱的圓圓共同主持，並集結蕭煌奇、蘇慧倫、玖壹壹、八三夭等11組兼具實力與知名度的藝人、團體及樂團，打造「全場開麥無極限巨型合唱Party」。"
+          "title": "迎2027！桃園跨年11組大咖陣容吸睛交通接駁全攻略| 生活| 三立新聞網SETN.COM",
+          "link": "https://www.setn.com/news/1948543",
+          "published": "2026-12-02T12:45:12Z",
+          "summary": "演出陣容集結11組實力派與人氣歌手輪番獻唱，涵蓋多元音樂曲風，包括金曲歌王蕭煌奇、玉女掌門人蘇慧倫、搖滾女王楊乃文、人氣天團八三夭 ..."
         },
         {
-          "title": "2027桃園跨年卡司公布！蕭煌奇、蘇慧倫、玖壹壹、八三夭等11組大咖接力開唱 - ETtoday",
-          "link": "https://www.ettoday.net/news/20261201/3281642.htm",
-          "published": "2026-12-01T09:31:47Z",
-          "summary": "演出陣容同樣精彩，包括金曲台語歌王蕭煌奇、演歌雙棲實力女神蘇慧倫、本土嘻哈天團玖壹壹、搖滾天團八三夭、金曲搖滾女王楊乃文、唱跳女神安心亞、新世代嘻哈 ..."
+          "title": "迎2027！桃園跨年11組大咖陣容吸睛交通接駁全攻略| 生活| 三立新聞網SETN.COM",
+          "link": "https://www.setn.com/ampnews/1948543",
+          "published": "2026-12-02T12:03:30Z",
+          "summary": "演出陣容集結11組實力派與人氣歌手輪番獻唱，涵蓋多元音樂曲風，包括金曲歌王蕭煌奇、玉女掌門人蘇慧倫、搖滾女王楊乃文、人氣天團八三夭、本土天團玖壹壹 ..."
         },
         {
-          "title": "回憶殺來了！5566睽違10年重返台北跨年2027全陣容一次看 - Newtalk新聞",
-          "link": "https://newtalk.tw/news/view/2026-12-01/1074817",
-          "published": "2026-12-01T09:14:26Z",
-          "summary": "今(1)日官方正式揭曉主持陣容及卡司，包括天生歌姬A-Lin、韓國全能人氣女歌手YENA、三金天王盧廣仲、亞洲天團5566、最沸騰搖滾天團八三夭、金曲樂團麋先生 ..."
+          "title": "暖冬外套賣不動？專家揭服飾銷量反增5% 這3類單品最夯 - TVBS新聞",
+          "link": "https://news.tvbs.com.tw/life/4059509",
+          "published": "2026-12-02T11:50:24Z",
+          "summary": "八三夭、玖壹壹接力嗨機捷41hr不休息 ... 影音／桃園跨年晚會「11組卡司」曝光！八三夭、玖壹壹接力嗨機捷41hr不休息."
         },
         {
-          "title": "馬郁雯不哭！鹹蛋超人將變身為市民而戰/ 當選台北市議員！曝向李正皓提親進度/ 上任後首要 ...",
-          "link": "https://www.mnews.tw/story/20261201nm025",
-          "published": "2026-12-01T08:57:58Z",
-          "summary": "八三夭阿璞家獲圭賢大讚！SUPER JUNIOR成員來台作客聊3小時2026.12.01 16:40."
+          "title": "張凌赫《逐玉》爆紅卻缺席跨年演出！網分析2原因：比短暫舞台更重要生日月第一天曬帥照寵粉",
+          "link": "https://www.mnews.tw/external/mirrordaily101537",
+          "published": "2026-12-02T11:50:04Z",
+          "summary": "安心亞、高爾宣、八三夭等11組藝人輪番上陣【跨年特輯】2026雲林Holy High!「音浪全開跨年夜」豪華卡司重磅公開！「收視之冠」安心亞降臨桃園跨年晚會！11組 ..."
         },
         {
-          "title": "八三夭阿璞家獲圭賢大讚！SUPER JUNIOR成員來台作客聊3小時 - Yahoo新聞",
-          "link": "https://tw.news.yahoo.com/%E5%85%AB%E4%B8%89%E5%A4%AD%E9%98%BF%E7%92%9E%E5%AE%B6%E7%8D%B2%E5%9C%AD%E8%B3%A2%E5%A4%A7%E8%AE%9A-super-junior%E6%88%90%E5%93%A1%E4%BE%86%E5%8F%B0%E4%BD%9C%E5%AE%A2%E8%81%8A3%E5%B0%8F%E6%99%82-082200124.html",
-          "published": "2026-12-01T08:51:58Z",
-          "summary": "八三夭今年推出全新專輯《沒有翅膀的人》，不僅獲得亮眼成績，也持續展開同名巡迴演唱會，場場票房開紅盤，年底工作行程依舊滿檔。除了音樂事業傳來好消息， ..."
+          "title": "討論牆| 桃園跨年晚會「11組卡司」曝光！八三夭、玖壹壹接力嗨機捷41hr不休息| LINE TODAY",
+          "link": "https://today.line.me/tw/v3/posts/list/article/zNmakkJ",
+          "published": "2026-12-02T11:19:15Z",
+          "summary": "5則貼文| 快來參與LINE TODAY討論牆上的討論| 桃園跨年晚會「11組卡司」曝光！八三夭、玖壹壹接力嗨機捷41hr不休息."
         },
         {
-          "title": "SJ圭賢來台直奔八三夭阿璞家！靠翻譯軟體狂聊3小時羨慕喊：也想在台灣買房 - Yahoo新聞",
-          "link": "https://tw.news.yahoo.com/sj%E5%9C%AD%E8%B3%A2%E4%BE%86%E5%8F%B0%E7%9B%B4%E5%A5%94%E5%85%AB%E4%B8%89%E5%A4%AD%E9%98%BF%E7%92%9E%E5%AE%B6-%E9%9D%A0%E7%BF%BB%E8%AD%AF%E8%BB%9F%E9%AB%94%E7%8B%82%E8%81%8A3%E5%B0%8F%E6%99%82-%E7%BE%A8%E6%85%95%E5%96%8A-%E4%B9%9F%E6%83%B3%E5%9C%A8%E5%8F%B0%E7%81%A3%E8%B2%B7%E6%88%BF-082400445.html",
-          "published": "2026-12-01T08:36:59Z",
-          "summary": "[FTNN新聞網]記者黃鈺晴／綜合報導搖滾天團八三夭2026年推出了全新專輯《沒有翅膀的人》衝出好成績，並持續展開「沒有翅膀的人」巡迴演唱會，票房也都開紅盤 ..."
+          "title": "楊祐寧妻Melinda社群「照抄歐美名媛」？網友發對比圖 - LIFE 生活網",
+          "link": "https://life.tw/article/%E6%A5%8A%E7%A5%90%E5%AF%A7%E5%A6%BBmelinda%E7%A4%BE%E7%BE%A4-%E7%85%A7%E6%8A%84%E6%AD%90%E7%BE%8E%E5%90%8D%E5%AA%9B-%E7%B6%B2%E5%8F%8B%E7%99%BC%E5%B0%8D%E6%AF%94%E5%9C%96-3244389",
+          "published": "2026-12-02T11:15:11Z",
+          "summary": "更接連獲得2026 Melon Music Awards(MMA)「最佳女Solo歌手」及2026MAMA Awards「最佳女子個人舞蹈表演獎」。 最沸騰搖滾天團八三夭. 而 ..."
         },
         {
-          "title": "桃園跨年大牌卡司揭曉！玖壹壹、八三夭接力開唱機捷41小時不休班 - 聯合新聞網",
-          "link": "https://udn.com/news/story/7324/9913470?from=udn-ch1_breaknews-1-cate3-news",
-          "published": "2026-12-01T08:26:15Z",
-          "summary": "2027桃園跨年晚會將於12月31日晚間7時在機捷A16橫山站旁登場，今年卡司眾星雲集，由蕭煌奇、蘇慧倫、玖壹壹、八三夭、楊乃文、安心亞等11組藝人接力開唱， ..."
+          "title": "2027台南好Young》耶誕演唱會、跨年卡司、活動時間表一次看 - 商周",
+          "link": "https://www.businessweekly.com.tw/style/blog/3023694",
+          "published": "2026-12-02T11:13:49Z",
+          "summary": "南瀛草地音樂會邀請八三夭、金曲歌王許富凱、怕胖團，以及日本歌手KEIKO、山元聰、馬來西亞創作歌手Haezee黃瑋昕等藝人演出，2026年波光節好聲音歌唱比賽冠亞軍 ..."
         },
         {
-          "title": "SJ圭賢衝八三夭阿璞家！靠翻譯軟體乾聊3小時劉逼兒考卷求生欲笑翻 - Wow!NEWS 新聞網",
-          "link": "https://www.wownews.tw/2026/12/sj3.html",
-          "published": "2026-12-01T08:22:51Z",
-          "summary": "搖滾天團八三夭今年推出全新專輯《沒有翅膀的人》並展開巡迴演唱會，年底行程滿檔。日前韓國天團SUPER JUNIOR 成員圭賢來台舉辦粉絲見面會時，突在台上向 ..."
+          "title": "2027大港開唱陣容再加碼美秀集團、宇宙人、萬芳等十組台灣代表確定參戰 - LIFE 生活網",
+          "link": "https://life.tw/article/2027%E5%A4%A7%E6%B8%AF%E9%96%8B%E5%94%B1%E9%99%A3%E5%AE%B9%E5%86%8D%E5%8A%A0%E7%A2%BC-%E7%BE%8E%E7%A7%80%E9%9B%86%E5%9C%98-%E5%AE%87%E5%AE%99%E4%BA%BA-%E8%90%AC%E8%8A%B3%E7%AD%89%E5%8D%81%E7%B5%84%E5%8F%B0%E7%81%A3-3244381",
+          "published": "2026-12-02T11:10:28Z",
+          "summary": "憑藉〈想見你想見你想見你〉風靡亞洲的搖滾天團八三夭，也對再次參與跨年演出充滿期待，兩組團體都希望以熱血表演，與現場觀眾共同留下難忘的新年回憶。 今年 ..."
         },
         {
-          "title": "臺北2027跨年晚會海內外黃金陣容大公開| 青年日報 - LINE TODAY",
-          "link": "https://today.line.me/tw/v3/article/x26Kl0G",
-          "published": "2026-12-01T08:21:41Z",
-          "summary": "臺北最HIGH新年城-2027跨年晚會」今（1）日正式揭曉主持群及演出陣容，天生歌姬A-Lin、韓國人氣歌手YENA、3金天王盧廣仲、亞洲天團5566、搖滾天團八三夭等海內外 ..."
+          "title": "「臺北最HIGH新年城-2027跨年晚會」 集結海內外獨家黃金陣容超強卡司一次公開！",
+          "link": "https://www.travel.taipei/zh-tw/news/details/68444",
+          "published": "2026-12-02T09:52:44Z",
+          "summary": "以代表作〈想見你想見你想見你〉紅遍亞洲的搖滾天團八三夭，對於即將再度站上跨年舞台也相當興奮，兩組團體都期待透過演出與大家度過熱血又難忘的跨年夜。 最 ..."
         },
         {
-          "title": "台北跨年卡司曝光！ A-Lin、YENA、盧廣仲、5566陪大家迎2027 - 台視新聞",
-          "link": "https://news.ttv.com.tw/news/11512010002600W",
-          "published": "2026-12-01T08:15:22Z",
-          "summary": "臺北最HIGH新年城-2027跨年晚會」今（1）日正式揭曉主持陣容及重磅卡司，卡司包括A-Lin、韓星YENA、盧廣仲、5566、八三夭、麋先生MIXER、戴愛玲、 ..."
+          "title": "桃園跨年晚會A16旁廣場舉辦美食市集搭主題煙火秀 - 客新聞HakkaNews",
+          "link": "https://hakkanews.tw/2026/12/01/315565/",
+          "published": "2026-12-02T09:41:49Z",
+          "summary": "... 八三夭等，並由男團U：NUS獻唱新歌「他們沒我愛你」，為桃園跨年首發暖身。 觀旅局說，今年不僅比照往年提供「跨年免費接駁車」服務，並於散場時段凌晨0時30 ..."
         },
         {
-          "title": "台北跨年晚會公布主持及演出陣容A-Lin、YENA等歌手接力登台 - Taiwan News",
-          "link": "https://www.taiwannews.com.tw/zh/news/6483182",
-          "published": "2026-12-01T08:08:16Z",
-          "summary": "「台北最HIGH新年城－2027跨年晚會」今天（1日）公布主持人及演出卡司，表演陣容包括A-Lin、韓國歌手YENA、盧廣仲、5566、八三夭、麋先生、戴愛玲、孫盛希 ..."
+          "title": "跨年晚會巨星接力迎新年A-Lin獨獻台北場飆唱 - 華視新聞網",
+          "link": "https://news.cts.com.tw/cna/entertain/202612/202612023107533.html",
+          "published": "2026-12-02T09:33:49Z",
+          "summary": "中央社記者洪素津台北2日電）台灣各處跨年晚會陸續公布名單，「臺北最HIGH新年城跨年晚會」有A-Lin、5566、盧廣仲、八三夭等人接力嗨唱，「桃園跨年 ..."
         }
       ]
     },
@@ -178,124 +202,124 @@
       "count": 20,
       "items": [
         {
-          "title": "涉玩具安全等12月1日起一批國家標準開始實施 - 紫荊網",
-          "link": "https://bau.com.hk/web/article/1577429663316631552/web/content_1577429663316631552.html",
-          "published": "2026-12-01T13:17:38Z",
-          "summary": "其中，玩具及兒童用品材料中總鉛含量測定、汽車軟件質量與缺陷管理、兒童救生衣、客運樞紐服務等重要國家標準，將為規範產業發展、保護兒童健康成長等提供標準 ..."
+          "title": "【即時新聞】將於本週迎來第三季財報發布！Build-A-Bear Workshop(BBW)獲利估大減超過37%",
+          "link": "https://cmnews.com.tw/article/newsyoudeservetoknow-ff3298ba-ee8a-11f1-98d5-b4e7dff2bbb5",
+          "published": "2026-12-02T20:02:51Z",
+          "summary": "美國客製化玩具商Build-A-Bear Workshop(BBW) 預計於12 月3 日開盤前公布第三季財報。市場預估其每股盈餘為0.39 美元，較前一年同期下滑37.1%，且近期分析師 ..."
         },
         {
-          "title": "2026 年12 月商店更新- 最新消息- PUBG",
-          "link": "https://pubg.com/zh-tw/news/11420",
-          "published": "2026-12-01T13:05:32Z",
-          "summary": "有些禮物值得等待。玩具工匠傑作已準備好送達。 本次更新的全新武器造型「玩具工匠傑作- UMP」( ..."
+          "title": "KellyChu - 玩具業2026年「傑出成就獎」得主出爐聯志國際控股有限公司執行主席譚祖德摘桂",
+          "link": "https://www.stheadline.com/opinion/3643657/KellyChu-%E7%8E%A9%E5%85%B7%E6%A5%AD2026%E5%B9%B4%E5%82%91%E5%87%BA%E6%88%90%E5%B0%B1%E7%8D%8E%E5%BE%97%E4%B8%BB%E5%87%BA%E7%88%90-%E8%81%AF%E5%BF%97%E5%9C%8B%E9%9A%9B%E6%8E%A7%E8%82%A1%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%9F%B7%E8%A1%8C%E4%B8%BB%E5%B8%AD%E8%AD%9A%E7%A5%96%E5%BE%B7%E6%91%98%E6%A1%82-Executive%E6%97%A5%E8%A8%98",
+          "published": "2026-12-02T18:12:28Z",
+          "summary": "香港工業總會轄下香港玩具協會與香港玩具廠商會，周二聯合舉辦「2026年香港玩具業周年晚會— 傑出成就獎頒獎典禮」，邀得財政司副司長黃偉綸擔任主禮嘉賓。"
         },
         {
-          "title": "台灣中評網：伊朗戰事影響美國出現罕見“玩具通脹”",
-          "link": "https://www.crntt.tw/doc/docDetail.jsp?coluid=70&kindid=0&docid=107263432",
-          "published": "2026-12-01T12:35:05Z",
-          "summary": "但今年，他們在挑選玩具時可能會大吃一驚——玩具不但價格更高，而且可選擇種類也變少了。 據新華社援引路透社11月30日報道，政府數據顯示，過去10個月美國市面上 ..."
+          "title": "《Dr.STONE》和風快閃店將於12月25日起在澀谷登場! – Collabo Cafe",
+          "link": "https://collabo-cafe.com/zh-hant/events/collabo/dr-stone-charaditional-popup-magnet-shibuya109-2026/",
+          "published": "2026-12-02T17:59:27Z",
+          "summary": "「Dr.STONE POP UP SHOP by 角色傳統玩具」活動內容. 由Charaditional Toy主辦的電視動畫《Dr.STONE》快閃店,將於澀谷的MAGNET by SHIBUYA109舉行。會場將 ..."
         },
         {
-          "title": "LEGO 67022「蜘蛛人3 標誌」搶先公開！兩種蜘蛛標誌搭配夢幻的陶比版黑色戰衣人偶登場！",
-          "link": "https://www.toy-people.com/?p=117196",
-          "published": "2026-12-01T12:31:25Z",
-          "summary": "丹麥玩具品牌LEGO樂高旗下的「Marvel」系列，即將推出以電影陶比版《蜘蛛人3》為主題的最新商品「67022蜘蛛人3標誌（Spider-Man3Logo）」，參考售價為54.99 ..."
+          "title": "TOYRISE《勇者指令》威力達古昂預購開跑2027年發貨 - Gachapolitan",
+          "link": "https://gachapolitan.com/takara-tomy-toyrise-power-dagwon-preorder-2027/",
+          "published": "2026-12-02T17:42:51Z",
+          "summary": "日本玩具巨擘TAKARA TOMY 旗下主打變形與合體美學的新系列TOYRISE，於今日（3 日）正式展開經典動畫《勇者指令ダグオン》力作「威力達古昂」（Power ..."
         },
         {
-          "title": "HAPE 收購法國復古玩具品牌BAGHERA | 世界新聞網",
-          "link": "https://www.worldjournal.com/wj/amp/story/121209/9912895",
-          "published": "2026-12-01T12:22:05Z",
-          "summary": "Hape 收購Baghera，將法式復古魅力帶入兒童房。 瑞士Hape Holding AG 已收購法國玩具品牌Baghera。Baghera 以復古設計的騎乘玩具車、木質玩具和收藏模型 ..."
+          "title": "潮玩展《Amazing Toy Show 2026》12·11起舉行料錄逾10萬人次入場 - 點新聞",
+          "link": "https://www.dotdotnews.com/s/202612/02/AP6b1017b5e4b091a65a3160de.html",
+          "published": "2026-12-02T17:11:27Z",
+          "summary": "年度大型潮流玩具展《Amazing Toy Show 2026》將於2026年12月11至13日（星期五至星期日）首度進駐香港會議展覽中心展覽廳3DE。今屆展會橫跨四大展區， ..."
         },
         {
-          "title": "HAPE 收購法國復古玩具品牌BAGHERA | 世界新聞網",
-          "link": "https://www.worldjournal.com/wj/story/121209/9912895",
-          "published": "2026-12-01T12:22:02Z",
-          "summary": "Hape收購法國復古玩具品牌Baghera，Toynamics接手德奧銷售及歐洲電商、OEM業務，產品涵蓋騎乘玩具車、木質玩具與收藏模型。"
+          "title": "一箱物資，照見善意的份量 - 方格子",
+          "link": "https://vocus.cc/article/amp/6b0fc242fd89780001b1fd52",
+          "published": "2026-12-02T16:46:37Z",
+          "summary": "△廖大衛抱著黃色玩具箱高高的貨架前，大衛雙手抱住一大盒玩具挖土機。鏡頭拍下的是搬起箱子的那一刻，前面還有確認品項、彙整數量和安排採購的工夫。一張需求 ..."
         },
         {
-          "title": "涉玩具安全等12月1日起一批國家標准開始實施",
-          "link": "http://finance.people.com.cn/BIG5/n1/2026/1201/c1004-40843928.html",
-          "published": "2026-12-01T12:18:50Z",
-          "summary": "新華社北京12月1日電（記者趙怡寧）1日起，373項國家標准開始實施。其中，玩具及兒童用品材料中總鉛含量測定、汽車軟件質量與缺陷管理、兒童救生衣、客運 ..."
+          "title": "【直播】梅拉尼婭參與送玩具給孩子慈善活動 - 大紀元",
+          "link": "https://www.epochtimes.com/b5/26/12/2/n14899633.htm",
+          "published": "2026-12-02T16:04:55Z",
+          "summary": "美東時間12月2日上午，美國第一夫人梅拉尼婭‧川普（特朗普）在弗吉尼亞州特里安格爾的海軍陸戰隊國家博物館，參與海軍陸戰隊的「送玩具給孩子」（Toys for ..."
         },
         {
-          "title": "F1 2026戰車玩具大集結！LEGO首度齊集22位車手人偶Hot Wheels 1:64迎接Cadillac與Audi",
-          "link": "https://www.stheadline.com/car/3643051/F1-2026%E6%88%B0%E8%BB%8A%E7%8E%A9%E5%85%B7%E5%A4%A7%E9%9B%86%E7%B5%90LEGO%E9%A6%96%E5%BA%A6%E9%BD%8A%E9%9B%8622%E4%BD%8D%E8%BB%8A%E6%89%8B%E4%BA%BA%E5%81%B6-Hot-Wheels-164%E8%BF%8E%E6%8E%A5Cadillac%E8%88%87Audi",
-          "published": "2026-12-01T12:08:43Z",
-          "summary": "各位車迷，請扣好安全帶！兩大玩具品牌接連衝刺發布2026年F1收藏陣容——LEGO歷史性首度收錄全部22位車手人偶，Hot Wheels 1:64系列更迎來Cadillac與Audi兩支 ..."
+          "title": "獨家／賊偷華陰街神秘「挖寶勝地」 老闆用AI揪賊| EBC 東森新聞 - LINE TODAY",
+          "link": "https://today.line.me/tw/v3/article/0M2yP5P",
+          "published": "2026-12-02T16:04:40Z",
+          "summary": "台北車站華陰街商圈有一間知名玩具店，被稱為「神秘地下室挖寶勝地」，吸引不少觀光客前來。不過，由於店內頻頻遭竊，老闆除了加裝監視器，最近還發現..."
         },
         {
-          "title": "這次的HARIBO 軟糖不能吃：經典糖果變身放大版Squishy 捏捏樂！ - Popbee",
-          "link": "https://popbee.com/lifestyle/art-and-culture/haribo-x-bubblegum-stuff-launch-six-iconic-gummy-candy-squishy-toys",
-          "published": "2026-12-01T11:38:13Z",
-          "summary": "HARIBO 攜手玩具品牌Bubblegum Stuff 推出聯名捏捏樂。 · 系列共有金熊、荷包蛋、可樂瓶、愛心、友誼戒指及櫻桃6 款造型。 · 還原經典軟糖外型，搭配柔軟觸感及慢 ..."
+          "title": "【直播】梅拉尼婭參與「送玩具給孩子」慈善活動 - 新唐人電視台",
+          "link": "https://www.ntdtv.com/b5/2026/12/02/a104155609.html",
+          "published": "2026-12-02T15:59:27Z",
+          "summary": "美東12月2日上午，美第一夫人梅拉尼婭·川普將在弗吉尼亞州特里安格爾的海軍陸戰隊國家博物館，參與海軍陸戰隊的「送玩具給孩子」（Toys for Tots）慈善活動 ..."
         },
         {
-          "title": "Yahoo購物觀察年末送禮收藏玩具與追星攝影需求升溫 - 蕃新聞",
-          "link": "https://n.yam.com/Article/20261201830489",
-          "published": "2026-12-01T11:30:02Z",
-          "summary": "Yahoo購物觀察年末送禮收藏玩具與追星攝影需求升溫. yam蕃薯藤新聞. yam蕃薯藤新聞/編輯部. 發布： 2026/12/01 12:54 （台灣時間）. 年末送禮與演唱會需求反映在 ..."
+          "title": "獨家／賊偷華陰街神秘「挖寶勝地」 老闆用AI揪賊 - 東森新聞",
+          "link": "https://news.ebc.net.tw/news/society/583591",
+          "published": "2026-12-02T15:40:21Z",
+          "summary": "台北車站華陰街知名玩具店遭竊，小精靈復古遊戲機才上架幾天就不翼而飛，老闆利用AI比對20張監視器截圖，花5小時鎖定遭竊時間，警方已展開追查。"
         },
         {
-          "title": "布朗斯坦發起年度玩具募捐12月10日截止 - 星島日報",
-          "link": "https://www.singtaousa.com/2026/12/01/news/usa/braunstein-toy-donation-deadline/",
-          "published": "2026-12-01T11:28:45Z",
-          "summary": "隨著年末佳節臨近，州眾議員布朗斯坦（Edward Braunstein）近日宣布，其辦公室將再次舉辦年度節日玩具募捐活動，為皇后區有需要及住院治療的兒童送上節日 ..."
+          "title": "《AmazingToyShow2026》料吸引逾10萬人次入場- 新聞| 華富財經Quamnet.com",
+          "link": "https://www.quamnet.com/post/iU3lZD1wAMbQNdpC6Ow6Z",
+          "published": "2026-12-02T15:06:36Z",
+          "summary": "匯港通訊&gt; 年度大型潮流玩具展《Amazing Toy Show 2026》將於2026年12月11-13日(星期五至星期日)首度進駐香港會議展覽中心展覽廳3DE,展會面積較上屆增加 ..."
         },
         {
-          "title": "《復仇者聯盟：末日崛起》×《Stitch 史迪奇》夢幻跨界！Hot Toys 推出39公分末日博士可動公仔",
-          "link": "https://universe.oneone.com.tw/posts/7518",
-          "published": "2026-12-01T11:20:27Z",
-          "summary": "Hot Toys 推出39公分末日博士可動公仔，毛茸茸反差萌太可愛. 當全銀河系最愛惡作劇的小傢伙，遇上漫威宇宙史上最具威嚴的超級反派，會擦出什麼樣的 ..."
+          "title": "周柏豪聯手Jackal推出潮玩公仔楊文蔚婚後分享甜蜜煩惱 - 星島日報",
+          "link": "https://www.singtaousa.com/2026/12/02/entertainment/pakho-chau-jackal-soft-vinyl-toy/",
+          "published": "2026-12-02T15:01:19Z",
+          "summary": "周柏豪與好友伍漢邦（Jackal）在觀塘海濱活動上，透露合作推出以電單車冒險為主題的搪膠玩具背後故事。同場的楊文蔚則分享即將於本月13日在港補辦婚禮的計劃 ..."
         },
         {
-          "title": "誠品生活新店12/12開「聖誕奇遇村」，邀請小朋友帶二手玩具當老闆！ | 愛玩妞",
-          "link": "https://www.niusnews.com/=P1rdx5c78",
-          "published": "2026-12-01T11:13:57Z",
-          "summary": "誠品生活新店12月12日推出「聖誕奇遇村」，有小朋友限定交換禮物派對、耶誕小老闆二手玩具擺攤、光影偶劇《聽見胡桃鉗》與星光影院；全台誠品禮物節另有逾50 ..."
+          "title": "海洋堂Amazing Yamaguchi「蜘蛛人Ver.2.0 EX」完整官圖公開！消光經典配色搭配全新蛛網 ...",
+          "link": "https://www.toy-people.com/?p=117255",
+          "published": "2026-12-02T14:13:22Z",
+          "summary": "消光經典配色搭配全新蛛網拘束特效再度登場！ 玩具新聞 · 皮諾可41; 9小時前."
         },
         {
-          "title": "HAPE 收購法國復古玩具品牌BAGHERA - 鉅聞天下",
-          "link": "https://www.bigmedia.com.tw/article/1796101203669",
-          "published": "2026-12-01T11:01:29Z",
-          "summary": "瑞士Hape Holding AG 已收購法國玩具品牌Baghera。Baghera 以復古設計的騎乘玩具車、木質玩具和收藏模型著稱，將駕駛樂趣與懷舊魅力融為一體。Toynamics Europe ..."
+          "title": "《Amazing Toy Show 2026》料吸引逾10萬人次入場 - Yahoo 財經",
+          "link": "https://hk.finance.yahoo.com/news/amazing-toy-show-2026-%E6%96%99%E5%90%B8%E5%BC%95%E9%80%BE10%E8%90%AC%E4%BA%BA%E6%AC%A1%E5%85%A5%E5%A0%B4-131810637.html",
+          "published": "2026-12-02T13:57:32Z",
+          "summary": "匯港通訊> 年度大型潮流玩具展《Amazing Toy Show 2026》將於2026年12月11-13日(星期五至星期日)首度進駐香港會議展覽中心展覽廳3DE,展會面積較上屆增加逾3 ..."
         },
         {
-          "title": "高雄駁二動漫倉庫主題賣店「漫畫便當店」推出「怪獸祭」集結派瑞艾原創玩具與人氣怪獸",
-          "link": "https://gnn.gamer.com.tw/detail.php?sn=315902",
-          "published": "2026-12-01T11:01:14Z",
-          "summary": "... 玩具設計品牌派瑞艾（PeariA）原創口袋玩具為主打。打開掌心大小的玩具，就能看見微型人物與立體機關組成的怪奇場景；將玩具中的詭異劇院化為巨型半臉腹語人."
+          "title": "MegaHouse G.E.M.掌心系列「芙莉蓮＆欣梅爾」彩色原型首度公開！兩位昔日夥伴即將開放預購！",
+          "link": "https://www.toy-people.com/?p=117277",
+          "published": "2026-12-02T13:56:39Z",
+          "summary": "官方後續也將陸續揭曉更多商品詳細資訊，喜歡這對搭檔的玩具人可以持續留意！ ▽掌心芙莉蓮. ▽掌心欣梅爾."
         },
         {
-          "title": "哥吉拉商店限定『MOVIE MONSTER怪獸軟膠帝斯基多拉』可愛Q 版造型呈現宇宙超魔獸！",
-          "link": "https://www.toy-people.com/?p=117197",
-          "published": "2026-12-01T10:57:03Z",
-          "summary": "由日本萬代玩具公司發行的人氣特攝・怪獸主題軟膠玩具『MOVIEMONSTER』系列，發表了出自1996年電影《摩斯拉》的最新商品「帝斯基多拉」預計於2026年12月01日 ..."
+          "title": "圍方Hot Toys《復仇者聯盟5》主題展今登場6.5米高「末日博士」亮相 - 點新聞",
+          "link": "https://www.dotdotnews.com/a/202612/02/AP6b10137ce4b091a65a31609f.html",
+          "published": "2026-12-02T12:52:59Z",
+          "summary": "繼韓國人氣女團LE SSERAFIM快閃店及全港首個木棉花快閃店後，圍方乘Marvel Studios《復仇者聯盟5：末日降臨》12月16日上映之勢，聯乘Hot Toys於2026年12月2 ..."
         },
         {
-          "title": "FORGE PANDA推出《遊戲王》超殺「黑暗大法師」LED場景燈 - 宅宅新聞",
-          "link": "https://news.gamme.com.tw/1775417",
-          "published": "2026-12-01T10:48:33Z",
-          "summary": "玩具 · 設計 · 潮流 · 汽車 · 精華. 暗部. 宅宅海賊團特選 ... 玩具 · 設計 · 潮流 · 汽車 · 精華. 2026年12月01日發表:凌凌漆. FORGE PANDA推出 ..."
+          "title": "Parade 《吉伊卡哇》換上俏皮圓點蝴蝶結服裝！推出全新30公分大型絨毛玩偶景品 - 玩具人",
+          "link": "https://www.toy-people.com/?p=117269",
+          "published": "2026-12-02T12:00:48Z",
+          "summary": "日本景品製造商Parade宣布，將於2026年12月上旬推出《吉伊卡哇》（ちいかわ）系列全新景品「ウンウラリボンBIG絨毛玩偶」，以身穿黑底白色圓點花紋服裝的吉 ..."
         },
         {
-          "title": "走進HAPPENING：看Oscar Wang 如何打造上海全新未來玩具收藏文化地標",
-          "link": "https://hk.news.yahoo.com/%E8%B5%B0%E9%80%B2-happening-%E7%9C%8B-oscar-wang-094503024.html",
-          "published": "2026-12-01T10:30:18Z",
-          "summary": "除了自家IP，HAPPENING 亦有引進MEDICOM TOY 的BE@RBRICK 與KUBRICK，並與東信（Azuma Makoto）的花藝工作室AMKK 攜手合作。"
+          "title": "華裔退伍軍人會舉辦玩具募捐活動 - 星島日報",
+          "link": "https://www.singtaousa.com/2026/12/02/news/theusa/chinese-veterans-toy-donation/",
+          "published": "2026-12-02T11:49:21Z",
+          "summary": "... 玩具和現金捐款大力支持這個活動。我們下個週末都會繼續在這裡堅守崗位。歡迎大家過來打聲招呼，並帶上一份全新的玩具。所有募集到的玩具都將在聖誕節期間 ..."
         },
         {
-          "title": "壽屋「《守護甜心！》月詠幾斗」塗裝完成品灰模生日慶祝先行公開！ - 玩具人",
-          "link": "https://www.toy-people.com/?p=117202",
-          "published": "2026-12-01T10:02:40Z",
-          "summary": "日本壽屋玩具公司（KOTOBUKIYA）在官方X帳號搶先公開了人氣動漫《守護甜心！》主題新品「月詠幾斗」塗裝完成品的灰模！月詠幾斗是唯世的兒時好友， ..."
+          "title": "小柠檬整理玩具“洗衣房”！#儿童玩具 - YouTube",
+          "link": "https://www.youtube.com/watch?v=ymP7jKqJXrA",
+          "published": "2026-12-02T11:48:11Z",
+          "summary": "小柠檬整理玩具“洗衣房”！#儿童玩具. @cc123-h2o No likes 24 views 1h ago. more. Subscribe. Comments. Comment... 5:18 · Go to channel 小柠檬 ..."
         },
         {
-          "title": "誠品生活新店12.12聖誕奇遇村登場邀小朋友帶二手玩具擺攤當老闆 - 中華日報",
-          "link": "https://www.cdns.com.tw/articles/1498947",
-          "published": "2026-12-01T10:00:28Z",
-          "summary": "以及《一個不能沒有禮物的日子》等精彩繪本，邀請大小朋友在故事中感受滿滿節日魔法！ 一起玩具總動員！家裡有小朋友心愛的二手玩具要找新主人嗎？12/12誠品生活 ..."
+          "title": "賊偷華陰街神秘「挖寶勝地」 老闆用AI揪賊w‪@newsebc‬ - YouTube",
+          "link": "https://www.youtube.com/watch?v=y9xi0wPIv9A",
+          "published": "2026-12-02T11:27:49Z",
+          "summary": "台北車站華陰街商圈，有一間知名玩具店，被稱為神秘地下室挖寶勝地，很多觀光客都會來。由於店內頻頻遭竊，老闆除了加裝監視器，最近也發現，可以利用Ai， ..."
         }
       ]
     }
