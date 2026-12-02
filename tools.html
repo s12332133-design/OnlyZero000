@@ -4,15 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tools | ONLY ZERO</title>
-  <meta name="description" content="ONLY ZERO 工具頁：MOV 轉 MP4 線上轉換工具，於瀏覽器本地處理，不需上傳伺服器。">
+  <meta name="description" content="ONLY ZERO 工具頁：MOV 轉 MP4 與 PDF 檢視編輯器，於瀏覽器本地處理，不需上傳伺服器。">
   <link rel="icon" href="favicon.png" type="image/png" sizes="any">
   <link rel="shortcut icon" href="favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="favicon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ONLY ZERO">
   <meta property="og:title" content="Tools | ONLY ZERO">
-  <meta property="og:description" content="MOV 轉 MP4 線上轉換工具，於瀏覽器本地處理。">
+  <meta property="og:description" content="MOV 轉 MP4 與 PDF 檢視編輯器，於瀏覽器本地處理。">
   <meta property="og:locale" content="zh_TW">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Noto+Sans+TC:wght@300;400;600;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako.min.js"></script>
   <style>
     :root {
       --blue: #1A3F97;
@@ -29,7 +35,6 @@
       --anim-float: 6s;
       --anim-pulse: 1.8s;
       --anim-enter: 0.5s;
-      --anim-stagger: 0.08s;
       --bg-arc-opacity: 0.9;
       --bg-float-dist: 14px;
       --bg-float-rot: 5deg;
@@ -42,7 +47,7 @@
       --bg-dot4-pulse: 2.4s;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: var(--blue) rgba(26, 63, 151, 0.08); }
     body {
       font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Microsoft YaHei UI", sans-serif;
       background: var(--bg);
@@ -52,678 +57,292 @@
       overflow-x: hidden;
       position: relative;
     }
-    html {
-      scrollbar-width: thin;
-      scrollbar-color: var(--blue) rgba(26, 63, 151, 0.08);
-    }
     ::-webkit-scrollbar { width: 10px; height: 10px; }
-    ::-webkit-scrollbar-track {
-      background: rgba(26, 63, 151, 0.06);
-      border-radius: 999px;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: var(--blue);
-      border-radius: 999px;
-      border: 2px solid var(--bg);
-      min-height: 40px;
-    }
+    ::-webkit-scrollbar-track { background: rgba(26, 63, 151, 0.06); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 999px; border: 2px solid var(--bg); min-height: 40px; }
     ::-webkit-scrollbar-thumb:hover { background: #15357d; }
     ::-webkit-scrollbar-corner { background: transparent; }
 
-    .decor {
-      position: fixed;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-      inset: 0;
-    }
-    .decor span {
-      position: absolute;
-      border-radius: 50%;
-      will-change: transform, opacity;
-      backface-visibility: hidden;
-      transform: translateZ(0);
-    }
-    .decor .arc-1 {
-      width: 260px; height: 260px;
-      border: 40px solid transparent;
-      border-top-color: var(--blue);
-      border-right-color: var(--blue);
-      top: -40px; left: -120px;
-      opacity: 0;
-      --r: -35deg;
-      animation:
-        bgFadeIn var(--anim-draw) ease-out 0.08s forwards,
-        bgFloat var(--bg-arc1-float) ease-in-out infinite;
-    }
-    .decor .arc-2 {
-      width: 180px; height: 180px;
-      border: 32px solid transparent;
-      border-top-color: var(--cyan);
-      border-right-color: var(--cyan);
-      top: 58%; left: -60px;
-      opacity: 0;
-      --r: 45deg;
-      animation:
-        bgFadeIn var(--anim-draw) ease-out 0.28s forwards,
-        bgFloat var(--bg-arc2-float) ease-in-out infinite;
-    }
-    .decor .arc-3 {
-      width: 170px; height: 170px;
-      border: 30px solid transparent;
-      border-top-color: var(--blue);
-      border-left-color: var(--blue);
-      top: 40%; right: -8px;
-      opacity: 0;
-      --r: -35deg;
-      animation:
-        bgFadeIn var(--anim-draw) ease-out 0.45s forwards,
-        bgFloat var(--bg-arc3-float) ease-in-out infinite;
-    }
-    .decor .dot-1 {
-      width: 15px; height: 15px;
-      background: var(--yellow);
-      border: none;
-      top: 16%; left: 5%;
-      opacity: 0;
-      animation:
-        bgFadeInFull 0.5s ease-out 0.8s forwards,
-        bgPulse var(--bg-dot1-pulse) ease-in-out 1.25s infinite;
-    }
-    .decor .dot-2 {
-      width: 12px; height: 12px;
-      background: var(--yellow);
-      border: none;
-      top: 26%; right: 6%;
-      opacity: 0;
-      animation:
-        bgFadeInFull 0.5s ease-out 1s forwards,
-        bgPulse var(--bg-dot2-pulse) ease-in-out 1.45s infinite;
-    }
-    .decor .dot-4 {
-      width: 10px; height: 10px;
-      background: var(--yellow);
-      border: none;
-      bottom: 20%; left: 6%;
-      opacity: 0;
-      animation:
-        bgFadeInFull 0.5s ease-out 1.25s forwards,
-        bgPulse var(--bg-dot4-pulse) ease-in-out 1.8s infinite;
-    }
-    .decor .dot-5 {
-      width: 11px; height: 11px;
-      background: var(--yellow);
-      border: none;
-      bottom: 28%; right: 8%;
-      opacity: 0;
-      animation:
-        bgFadeInFull 0.5s ease-out 1.3s forwards,
-        bgPulse var(--bg-dot4-pulse) ease-in-out 1.9s infinite;
-    }
-    .decor .arc-4 {
-      width: 140px; height: 140px;
-      border: 24px solid transparent;
-      border-top-color: var(--cyan);
-      border-right-color: var(--cyan);
-      bottom: 4%; right: -55px;
-      opacity: 0;
-      --r: 160deg;
-      animation:
-        bgFadeIn var(--anim-draw) ease-out 0.55s forwards,
-        bgFloat calc(var(--anim-float) * 1.05) ease-in-out infinite;
-    }
-    .decor .arc-5 {
-      width: 120px; height: 120px;
-      border: 20px solid transparent;
-      border-top-color: var(--cyan);
-      border-left-color: var(--cyan);
-      top: 7%; right: -40px;
-      opacity: 0;
-      --r: 200deg;
-      animation:
-        bgFadeIn var(--anim-draw) ease-out 0.4s forwards,
-        bgFloat calc(var(--anim-float) * 0.95) ease-in-out infinite;
-    }
-    @keyframes bgFadeIn {
-      from { opacity: 0; }
-      to   { opacity: var(--bg-arc-opacity, 0.9); }
-    }
-    @keyframes bgFadeInFull {
-      from { opacity: 0; }
-      to   { opacity: 1; }
-    }
+    .decor { position: fixed; pointer-events: none; z-index: 0; overflow: hidden; inset: 0; }
+    .decor span { position: absolute; border-radius: 50%; will-change: transform, opacity; backface-visibility: hidden; transform: translateZ(0); }
+    .decor .arc-1 { width: 260px; height: 260px; border: 40px solid transparent; border-top-color: var(--blue); border-right-color: var(--blue); top: -40px; left: -120px; opacity: 0; --r: -35deg; animation: bgFadeIn var(--anim-draw) ease-out 0.08s forwards, bgFloat var(--bg-arc1-float) ease-in-out infinite; }
+    .decor .arc-2 { width: 180px; height: 180px; border: 32px solid transparent; border-top-color: var(--cyan); border-right-color: var(--cyan); top: 58%; left: -60px; opacity: 0; --r: 45deg; animation: bgFadeIn var(--anim-draw) ease-out 0.28s forwards, bgFloat var(--bg-arc2-float) ease-in-out infinite; }
+    .decor .arc-3 { width: 170px; height: 170px; border: 30px solid transparent; border-top-color: var(--blue); border-left-color: var(--blue); top: 40%; right: -8px; opacity: 0; --r: -35deg; animation: bgFadeIn var(--anim-draw) ease-out 0.45s forwards, bgFloat var(--bg-arc3-float) ease-in-out infinite; }
+    .decor .dot-1 { width: 15px; height: 15px; background: var(--yellow); top: 16%; left: 5%; opacity: 0; animation: bgFadeInFull 0.5s ease-out 0.8s forwards, bgPulse var(--bg-dot1-pulse) ease-in-out 1.25s infinite; }
+    .decor .dot-2 { width: 12px; height: 12px; background: var(--yellow); top: 26%; right: 6%; opacity: 0; animation: bgFadeInFull 0.5s ease-out 1s forwards, bgPulse var(--bg-dot2-pulse) ease-in-out 1.45s infinite; }
+    .decor .dot-4 { width: 10px; height: 10px; background: var(--yellow); bottom: 20%; left: 6%; opacity: 0; animation: bgFadeInFull 0.5s ease-out 1.25s forwards, bgPulse var(--bg-dot4-pulse) ease-in-out 1.8s infinite; }
+    .decor .dot-5 { width: 11px; height: 11px; background: var(--yellow); bottom: 28%; right: 8%; opacity: 0; animation: bgFadeInFull 0.5s ease-out 1.3s forwards, bgPulse var(--bg-dot4-pulse) ease-in-out 1.9s infinite; }
+    .decor .arc-4 { width: 140px; height: 140px; border: 24px solid transparent; border-top-color: var(--cyan); border-right-color: var(--cyan); bottom: 4%; right: -55px; opacity: 0; --r: 160deg; animation: bgFadeIn var(--anim-draw) ease-out 0.55s forwards, bgFloat calc(var(--anim-float) * 1.05) ease-in-out infinite; }
+    .decor .arc-5 { width: 120px; height: 120px; border: 20px solid transparent; border-top-color: var(--cyan); border-left-color: var(--cyan); top: 7%; right: -40px; opacity: 0; --r: 200deg; animation: bgFadeIn var(--anim-draw) ease-out 0.4s forwards, bgFloat calc(var(--anim-float) * 0.95) ease-in-out infinite; }
+
+    @keyframes bgFadeIn { from { opacity: 0; } to { opacity: var(--bg-arc-opacity, 0.9); } }
+    @keyframes bgFadeInFull { from { opacity: 0; } to { opacity: 1; } }
     @keyframes bgFloat {
-      0%   { transform: rotate(var(--r, 0deg)) translate3d(0, 0, 0); }
-      50%  {
-        transform: rotate(calc(var(--r, 0deg) + var(--bg-float-rot)))
-                   translate3d(0, calc(var(--bg-float-dist) * -1), 0);
-      }
+      0% { transform: rotate(var(--r, 0deg)) translate3d(0, 0, 0); }
+      50% { transform: rotate(calc(var(--r, 0deg) + var(--bg-float-rot))) translate3d(0, calc(var(--bg-float-dist) * -1), 0); }
       100% { transform: rotate(var(--r, 0deg)) translate3d(0, 0, 0); }
     }
-    @keyframes bgPulse {
-      0%, 100% { transform: scale3d(1, 1, 1); }
-      50%      { transform: scale3d(var(--bg-pulse-scale), var(--bg-pulse-scale), 1); }
-    }
-    @keyframes pulseSoft {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50%      { transform: scale(1.22); opacity: 0.72; }
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fadeDown {
-      from { opacity: 0; transform: translateY(-10px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes bgPulse { 0%, 100% { transform: scale3d(1, 1, 1); } 50% { transform: scale3d(var(--bg-pulse-scale), var(--bg-pulse-scale), 1); } }
+    @keyframes pulseSoft { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.22); opacity: 0.72; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
 
-    .container {
-      max-width: 960px; margin: 0 auto; padding: 0 1.25rem;
-      position: relative; z-index: 1;
-    }
-    nav {
-      position: sticky; top: 0; z-index: 100;
-      padding: 0.9rem 0; margin-bottom: 1.5rem;
-      opacity: 0; animation: fadeDown 0.5s ease-out 0.05s forwards;
-    }
-    nav .container {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0.65rem 1.3rem;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border: 1.5px solid rgba(26, 63, 151, 0.1);
-      border-radius: 999px; box-shadow: var(--shadow);
-      transition: box-shadow 0.3s ease;
-    }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 1.25rem; position: relative; z-index: 1; transition: max-width 0.35s ease; }
+    main.container.wide-mode { max-width: min(1480px, 96vw); }
+
+    nav { position: sticky; top: 0; z-index: 100; padding: 0.9rem 0; margin-bottom: 1.5rem; opacity: 0; animation: fadeDown 0.5s ease-out 0.05s forwards; }
+    nav .container { display: flex; align-items: center; justify-content: space-between; padding: 0.65rem 1.3rem; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1.5px solid rgba(26, 63, 151, 0.1); border-radius: 999px; box-shadow: var(--shadow); transition: box-shadow 0.3s ease; }
     nav .container:hover { box-shadow: 0 10px 32px rgba(26, 63, 151, 0.12); }
-    .logo {
-      text-decoration: none; display: flex; align-items: center;
-      flex-shrink: 0; transition: transform 0.3s ease, opacity 0.3s;
-    }
+    .logo { text-decoration: none; display: flex; align-items: center; flex-shrink: 0; transition: transform 0.3s ease, opacity 0.3s; }
     .logo:hover { transform: scale(1.03); opacity: 0.9; }
     .logo img { height: 28px; width: auto; display: block; }
-    .nav-links {
-      display: flex; gap: 0.35rem; list-style: none; align-items: center;
-    }
-    .nav-links a {
-      text-decoration: none; color: var(--text-muted); font-size: 0.9rem;
-      padding: 0.4rem 0.85rem; border-radius: 999px;
-      transition: background 0.25s, color 0.25s, transform 0.2s; font-weight: 500;
-    }
-    .nav-links a:hover, .nav-links a.active {
-      background: rgba(26, 63, 151, 0.08); color: var(--blue);
-    }
+    .nav-links { display: flex; gap: 0.35rem; list-style: none; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--text-muted); font-size: 0.9rem; padding: 0.4rem 0.85rem; border-radius: 999px; transition: background 0.25s, color 0.25s, transform 0.2s; font-weight: 500; }
+    .nav-links a:hover, .nav-links a.active { background: rgba(26, 63, 151, 0.08); color: var(--blue); }
     .nav-links a:hover { transform: translateY(-1px); }
-    .games-nav {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-    .games-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      background: none;
-      border: none;
-      cursor: pointer;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      font-weight: 500;
-      font-family: inherit;
-      padding: 0.4rem 0.85rem;
-      border-radius: 999px;
-      transition: background 0.25s, color 0.25s;
-    }
-    .games-toggle:hover,
-    .games-nav.open .games-toggle {
-      background: rgba(26, 63, 151, 0.08);
-      color: var(--blue);
-    }
-    .games-toggle .chevron {
-      width: 0.55em;
-      height: 0.55em;
-      border-right: 1.5px solid currentColor;
-      border-bottom: 1.5px solid currentColor;
-      transform: rotate(45deg) translateY(-1px);
-      transition: transform 0.25s ease;
-      opacity: 0.7;
-    }
-    .games-nav.open .games-toggle .chevron {
-      transform: rotate(-135deg) translateY(-1px);
-    }
-    .games-buttons {
-      display: none;
-      position: absolute;
-      top: calc(100% + 0.35rem);
-      left: 50%;
-      transform: translateX(-50%);
-      flex-direction: column;
-      gap: 0.3rem;
-      min-width: 140px;
-      padding: 0.45rem;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1.5px solid rgba(26, 63, 151, 0.12);
-      border-radius: 14px;
-      box-shadow: 0 10px 28px rgba(26, 63, 151, 0.12);
-      z-index: 50;
-    }
-    .games-nav.open .games-buttons {
-      display: flex;
-      animation: gamesDrop 0.22s ease-out;
-    }
-    @keyframes gamesDrop {
-      from { opacity: 0; transform: translateX(-50%) translateY(-6px); }
-      to   { opacity: 1; transform: translateX(-50%) translateY(0); }
-    }
-    .games-buttons a {
-      display: block;
-      text-align: center;
-      text-decoration: none;
-      background: rgba(26, 63, 151, 0.06);
-      border: 1.5px solid rgba(26, 63, 151, 0.12);
-      font-weight: 600;
-      font-size: 0.88rem;
-      white-space: nowrap;
-      color: var(--blue);
-      padding: 0.5rem 0.9rem;
-      border-radius: 999px;
-      transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.2s;
-    }
-    .games-buttons a:hover {
-      background: var(--blue);
-      color: var(--white);
-      border-color: var(--blue);
-      transform: translateY(-1px);
-    }
-    .menu-toggle {
-      display: none; background: none; border: none; cursor: pointer;
-      padding: 0.4rem; flex-direction: column; gap: 5px;
-    }
-    .menu-toggle span {
-      display: block; width: 22px; height: 2.5px;
-      background: var(--blue); border-radius: 2px; transition: 0.3s;
-    }
+    .games-nav { position: relative; display: flex; align-items: center; }
+    .games-toggle { display: inline-flex; align-items: center; gap: 0.3rem; background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 0.9rem; font-weight: 500; font-family: inherit; padding: 0.4rem 0.85rem; border-radius: 999px; transition: background 0.25s, color 0.25s; }
+    .games-toggle:hover, .games-nav.open .games-toggle { background: rgba(26, 63, 151, 0.08); color: var(--blue); }
+    .games-buttons { display: none; position: absolute; top: calc(100% + 0.35rem); left: 50%; transform: translateX(-50%); flex-direction: column; gap: 0.3rem; min-width: 140px; padding: 0.45rem; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1.5px solid rgba(26, 63, 151, 0.12); border-radius: 14px; box-shadow: 0 10px 28px rgba(26, 63, 151, 0.12); z-index: 50; }
+    .games-nav.open .games-buttons { display: flex; animation: gamesDrop 0.22s ease-out; }
+    @keyframes gamesDrop { from { opacity: 0; transform: translateX(-50%) translateY(-6px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+    .games-buttons a { display: block; text-align: center; text-decoration: none; background: rgba(26, 63, 151, 0.06); border: 1.5px solid rgba(26, 63, 151, 0.12); font-weight: 600; font-size: 0.88rem; white-space: nowrap; color: var(--blue); padding: 0.5rem 0.9rem; border-radius: 999px; transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.2s; }
+    .games-buttons a:hover { background: var(--blue); color: var(--white); border-color: var(--blue); transform: translateY(-1px); }
+    .menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: 0.4rem; flex-direction: column; gap: 5px; }
+    .menu-toggle span { display: block; width: 22px; height: 2.5px; background: var(--blue); border-radius: 2px; transition: 0.3s; }
 
     section { margin-bottom: 1.8rem; }
-    .section-title {
-      font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem;
-      letter-spacing: 0.04em; color: var(--blue);
-      display: flex; align-items: center; gap: 0.5rem;
-    }
-    .section-title::before {
-      content: ""; width: 11px; height: 11px; background: var(--yellow);
-      border-radius: 50%; flex-shrink: 0;
-      animation: pulseSoft var(--anim-pulse) ease-in-out infinite;
-    }
-    .card {
-      padding: 1.6rem 1.8rem; background: var(--card); border-radius: var(--radius);
-      box-shadow: var(--shadow); border: 1.5px solid rgba(26, 63, 151, 0.06);
-      opacity: 0; transform: translateY(14px);
-      animation: fadeUp var(--anim-enter) ease-out forwards;
-      transition: box-shadow 0.3s ease, transform 0.3s ease;
-    }
-    .card:hover {
-      box-shadow: 0 12px 36px rgba(26, 63, 151, 0.11);
-      transform: translateY(-2px);
-    }
-    #tool-intro.card { animation-delay: 0.18s; }
-    #converter.card { animation-delay: 0.28s; }
+    .section-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem; letter-spacing: 0.04em; color: var(--blue); display: flex; align-items: center; gap: 0.5rem; }
+    .section-title::before { content: ""; width: 11px; height: 11px; background: var(--yellow); border-radius: 50%; flex-shrink: 0; animation: pulseSoft var(--anim-pulse) ease-in-out infinite; }
+    .card { padding: 1.6rem 1.8rem; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); border: 1.5px solid rgba(26, 63, 151, 0.06); opacity: 0; transform: translateY(14px); animation: fadeUp var(--anim-enter) ease-out forwards; transition: box-shadow 0.3s ease, transform 0.3s ease; }
+    .card:hover { box-shadow: 0 12px 36px rgba(26, 63, 151, 0.11); }
 
-    .page-header {
-      margin-bottom: 1.5rem;
-      opacity: 0;
-      animation: fadeUp 0.55s ease-out 0.12s forwards;
-    }
-    .page-header h1 {
-      font-size: 1.85rem;
-      font-weight: 700;
-      color: var(--blue);
-      letter-spacing: 0.04em;
-      margin-bottom: 0.35rem;
-    }
-    .page-header p {
-      color: var(--text-muted);
-      font-size: 0.98rem;
-    }
+    .page-header { margin-bottom: 1.35rem; opacity: 0; animation: fadeUp 0.55s ease-out 0.12s forwards; }
+    .page-header h1 { font-size: 1.85rem; font-weight: 700; color: var(--blue); letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+    .page-header p { color: var(--text-muted); font-size: 0.98rem; }
 
-    /* ── Converter UI ── */
-    .tool-note {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-bottom: 1.25rem;
-      line-height: 1.55;
-    }
+    .tool-switcher { display: inline-flex; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 1.5rem; padding: 0.45rem; background: rgba(255, 255, 255, 0.85); border: 1.5px solid rgba(26, 63, 151, 0.1); border-radius: 999px; box-shadow: var(--shadow); opacity: 0; animation: fadeUp 0.55s ease-out 0.16s forwards; }
+    .tool-tab-btn { display: inline-flex; align-items: center; gap: 0.45rem; font-family: inherit; font-size: 0.92rem; font-weight: 600; color: var(--text-muted); background: transparent; border: none; padding: 0.55rem 1.25rem; border-radius: 999px; cursor: pointer; transition: background 0.25s, color 0.25s, transform 0.2s, box-shadow 0.25s; }
+    .tool-tab-btn:hover { color: var(--blue); background: rgba(26, 63, 151, 0.06); }
+    .tool-tab-btn.active { background: var(--blue); color: var(--white); box-shadow: 0 4px 14px rgba(26, 63, 151, 0.24); }
+    .tool-panel { display: none; }
+    .tool-panel.active { display: block; }
+    .tool-panel .card { animation-delay: 0.05s; }
+
+    .tool-note { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.25rem; line-height: 1.55; }
     .tool-note strong { color: var(--blue); font-weight: 600; }
 
-    .dropzone {
-      border: 2px dashed rgba(26, 63, 151, 0.28);
-      border-radius: 16px;
-      background: rgba(26, 63, 151, 0.03);
-      padding: 2rem 1.5rem;
-      text-align: center;
-      cursor: pointer;
-      transition: border-color 0.25s, background 0.25s, transform 0.2s;
-      position: relative;
-    }
-    .dropzone:hover,
-    .dropzone.dragover {
-      border-color: var(--blue);
-      background: rgba(26, 63, 151, 0.07);
-    }
+    .dropzone { border: 2px dashed rgba(26, 63, 151, 0.28); border-radius: 16px; background: rgba(26, 63, 151, 0.03); padding: 2rem 1.5rem; text-align: center; cursor: pointer; transition: border-color 0.25s, background 0.25s, transform 0.2s; position: relative; }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--blue); background: rgba(26, 63, 151, 0.07); }
     .dropzone.dragover { transform: scale(1.01); }
-    .dropzone.has-file {
-      border-style: solid;
-      border-color: rgba(97, 185, 221, 0.5);
-      background: rgba(97, 185, 221, 0.08);
-    }
-    .dropzone input[type="file"] {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      cursor: pointer;
-      width: 100%;
-      height: 100%;
-    }
-    .dropzone-icon {
-      width: 48px;
-      height: 48px;
-      margin: 0 auto 0.85rem;
-      border-radius: 50%;
-      background: rgba(26, 63, 151, 0.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--blue);
-    }
-    .dropzone-icon svg {
-      width: 24px;
-      height: 24px;
-    }
-    .dropzone-title {
-      font-weight: 600;
-      font-size: 1rem;
-      color: var(--blue);
-      margin-bottom: 0.25rem;
-    }
-    .dropzone-hint {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-    .file-info {
-      display: none;
-      margin-top: 1rem;
-      padding: 0.85rem 1rem;
-      background: rgba(26, 63, 151, 0.05);
-      border: 1.5px solid rgba(26, 63, 151, 0.1);
-      border-radius: 12px;
-      text-align: left;
-    }
+    .dropzone.has-file { border-style: solid; border-color: rgba(97, 185, 221, 0.5); background: rgba(97, 185, 221, 0.08); }
+    .dropzone input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+    .dropzone-icon { width: 48px; height: 48px; margin: 0 auto 0.85rem; border-radius: 50%; background: rgba(26, 63, 151, 0.1); display: flex; align-items: center; justify-content: center; color: var(--blue); }
+    .dropzone-icon svg { width: 24px; height: 24px; }
+    .dropzone-title { font-weight: 600; font-size: 1rem; color: var(--blue); margin-bottom: 0.25rem; }
+    .dropzone-hint { font-size: 0.85rem; color: var(--text-muted); }
+
+    .file-info { display: none; margin-top: 1rem; padding: 0.85rem 1rem; background: rgba(26, 63, 151, 0.05); border: 1.5px solid rgba(26, 63, 151, 0.1); border-radius: 12px; text-align: left; }
     .file-info.show { display: block; }
-    .file-info-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem 1.25rem;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-    .file-info-row strong {
-      color: var(--blue);
-      font-weight: 600;
-    }
+    .file-info-row { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.9rem; color: var(--text-muted); }
+    .file-info-row strong { color: var(--blue); font-weight: 600; }
 
-    .options-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-top: 1.25rem;
-      align-items: flex-end;
-    }
-    .option-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-    }
-    .option-group label {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-    .option-group select {
-      font-family: inherit;
-      font-size: 0.9rem;
-      color: var(--blue);
-      background: rgba(26, 63, 151, 0.05);
-      border: 1.5px solid rgba(26, 63, 151, 0.15);
-      border-radius: 999px;
-      padding: 0.5rem 1rem;
-      min-width: 140px;
-      cursor: pointer;
-      outline: none;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .option-group select:hover,
-    .option-group select:focus {
-      border-color: var(--blue);
-      background: rgba(26, 63, 151, 0.08);
-    }
+    .options-row { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.25rem; align-items: flex-end; }
+    .option-group { display: flex; flex-direction: column; gap: 0.35rem; }
+    .option-group label { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); }
+    .option-group select { font-family: inherit; font-size: 0.9rem; color: var(--blue); background: rgba(26, 63, 151, 0.05); border: 1.5px solid rgba(26, 63, 151, 0.15); border-radius: 999px; padding: 0.5rem 1rem; min-width: 140px; cursor: pointer; outline: none; transition: border-color 0.2s, background 0.2s; }
+    .option-group select:hover, .option-group select:focus { border-color: var(--blue); background: rgba(26, 63, 151, 0.08); }
 
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.7rem;
-      margin-top: 1.35rem;
-      align-items: center;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      font-family: inherit;
-      font-weight: 600;
-      font-size: 0.95rem;
-      padding: 0.75rem 1.7rem;
-      border-radius: 999px;
-      border: none;
-      cursor: pointer;
-      transition: background 0.25s, transform 0.2s, box-shadow 0.25s, opacity 0.2s;
-    }
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-      transform: none !important;
-      box-shadow: none !important;
-    }
-    .btn-primary {
-      background: var(--blue);
-      color: var(--white);
-      box-shadow: 0 4px 16px rgba(26, 63, 151, 0.28);
-    }
-    .btn-primary:hover:not(:disabled) {
-      background: #15357d;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 22px rgba(26, 63, 151, 0.35);
-    }
-    .btn-secondary {
-      background: rgba(26, 63, 151, 0.06);
-      color: var(--blue);
-      border: 1.5px solid rgba(26, 63, 151, 0.18);
-    }
-    .btn-secondary:hover:not(:disabled) {
-      background: rgba(26, 63, 151, 0.12);
-      transform: translateY(-1px);
-    }
-    .btn-download {
-      background: #1a7a4c;
-      color: var(--white);
-      box-shadow: 0 4px 16px rgba(26, 122, 76, 0.28);
-    }
-    .btn-download:hover:not(:disabled) {
-      background: #15663f;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 22px rgba(26, 122, 76, 0.35);
-    }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.35rem; align-items: center; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; font-family: inherit; font-weight: 600; font-size: 0.92rem; padding: 0.68rem 1.5rem; border-radius: 999px; border: none; cursor: pointer; transition: background 0.25s, transform 0.2s, box-shadow 0.25s, opacity 0.2s; }
+    .btn-sm { font-size: 0.8rem; padding: 0.42rem 0.88rem; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
+    .btn-primary { background: var(--blue); color: var(--white); box-shadow: 0 4px 16px rgba(26, 63, 151, 0.28); }
+    .btn-primary:hover:not(:disabled) { background: #15357d; transform: translateY(-2px); box-shadow: 0 6px 22px rgba(26, 63, 151, 0.35); }
+    .btn-secondary { background: rgba(26, 63, 151, 0.06); color: var(--blue); border: 1.5px solid rgba(26, 63, 151, 0.18); }
+    .btn-secondary:hover:not(:disabled) { background: rgba(26, 63, 151, 0.12); transform: translateY(-1px); }
+    .btn-download { background: #1a7a4c; color: var(--white); box-shadow: 0 4px 16px rgba(26, 122, 76, 0.28); }
+    .btn-download:hover:not(:disabled) { background: #15663f; transform: translateY(-2px); box-shadow: 0 6px 22px rgba(26, 122, 76, 0.35); }
 
-    .progress-wrap {
-      display: none;
-      margin-top: 1.25rem;
-    }
+    .progress-wrap { display: none; margin-top: 1.25rem; }
     .progress-wrap.show { display: block; }
-    .progress-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 0.4rem;
-    }
-    .progress-bar {
-      height: 10px;
-      background: rgba(26, 63, 151, 0.1);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--blue), var(--cyan));
-      border-radius: 999px;
-      transition: width 0.2s ease;
-    }
-    .status-msg {
-      margin-top: 0.85rem;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      min-height: 1.4em;
-    }
+    .progress-label { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.4rem; }
+    .progress-bar { height: 10px; background: rgba(26, 63, 151, 0.1); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--blue), var(--cyan)); border-radius: 999px; transition: width 0.2s ease; }
+    .status-msg { margin-top: 0.85rem; font-size: 0.9rem; color: var(--text-muted); min-height: 1.4em; }
     .status-msg.error { color: #c0392b; }
     .status-msg.success { color: #1a7a4c; font-weight: 600; }
 
-    .result-box {
-      display: none;
-      margin-top: 1.25rem;
-      padding: 1rem 1.15rem;
-      background: rgba(26, 122, 76, 0.06);
-      border: 1.5px solid rgba(26, 122, 76, 0.25);
-      border-radius: 14px;
-    }
+    .result-box { display: none; margin-top: 1.25rem; padding: 1rem 1.15rem; background: rgba(26, 122, 76, 0.06); border: 1.5px solid rgba(26, 122, 76, 0.25); border-radius: 14px; }
     .result-box.show { display: block; }
-    .result-box p {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      margin-bottom: 0.75rem;
-    }
+    .result-box p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 0.75rem; }
     .result-box p strong { color: var(--blue); }
 
-    .preview-wrap {
-      display: none;
-      margin-top: 1rem;
-    }
+    .preview-wrap { display: none; margin-top: 1rem; }
     .preview-wrap.show { display: block; }
-    .preview-wrap video {
-      width: 100%;
-      max-height: 320px;
-      border-radius: 12px;
-      background: #0d1b3a;
+    .preview-wrap video { width: 100%; max-height: 320px; border-radius: 12px; background: #0d1b3a; border: 1.5px solid rgba(26, 63, 151, 0.12); }
+
+    /* ── PDF Editor Styles ── */
+    .pdf-workspace { display: none; margin-top: 1rem; }
+    .pdf-workspace.show { display: block; }
+    .pdf-top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; background: rgba(26, 63, 151, 0.04); border: 1.5px solid rgba(26, 63, 151, 0.1); border-radius: 14px; margin-bottom: 0.75rem; }
+    .pdf-top-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+
+    .pdf-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      padding: 0.75rem 0.9rem;
+      background: #F4F7FC;
       border: 1.5px solid rgba(26, 63, 151, 0.12);
+      border-radius: 14px;
+      margin-bottom: 0.95rem;
+    }
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+    .tool-mode-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; font-family: inherit; font-size: 0.81rem; font-weight: 600; color: var(--blue); background: var(--white); border: 1.5px solid rgba(26, 63, 151, 0.15); border-radius: 9px; padding: 0.36rem 0.68rem; cursor: pointer; transition: all 0.18s; }
+    .tool-mode-btn:hover { background: rgba(26, 63, 151, 0.08); }
+    .tool-mode-btn.active { background: var(--blue); color: var(--white); border-color: var(--blue); box-shadow: 0 3px 10px rgba(26, 63, 151, 0.22); }
+    .tool-mode-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .icon-only-btn { padding: 0.36rem 0.52rem; min-width: 30px; }
+
+    .toolbar-divider { width: 1px; height: 22px; background: rgba(26, 63, 151, 0.16); margin: 0 0.15rem; }
+    .tool-prop-group { display: inline-flex; align-items: center; gap: 0.32rem; font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+    .tool-prop-group input[type="color"] { width: 28px; height: 28px; border: 1.5px solid rgba(26, 63, 151, 0.25); border-radius: 7px; padding: 1px; background: #fff; cursor: pointer; }
+    .tool-prop-group select, .tool-prop-group input[type="number"] {
+      font-family: inherit; font-size: 0.8rem; color: var(--blue); background: #fff; border: 1.5px solid rgba(26, 63, 151, 0.18); border-radius: 8px; padding: 0.28rem 0.45rem; outline: none; cursor: pointer;
+    }
+    .tool-prop-group input[type="number"] { width: 58px; cursor: text; }
+
+    .pdf-editor-grid { display: grid; grid-template-columns: 185px 1fr; gap: 1rem; align-items: start; }
+    .pdf-thumbs-panel { background: #F4F7FC; border: 1.5px solid rgba(26, 63, 151, 0.1); border-radius: 14px; padding: 0.65rem; max-height: 78vh; overflow-y: auto; display: flex; flex-direction: column; gap: 0.65rem; }
+    .pdf-thumb-item { background: var(--white); border: 2px solid transparent; border-radius: 10px; padding: 0.45rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 2px 8px rgba(26, 63, 151, 0.06); user-select: none; }
+    .pdf-thumb-item:hover { border-color: rgba(97, 185, 221, 0.7); }
+    .pdf-thumb-item.active { border-color: var(--blue); background: rgba(26, 63, 151, 0.04); }
+    .pdf-thumb-item.drag-target { border-top: 3px solid var(--yellow); }
+    .thumb-img-box { width: 100%; aspect-ratio: 1 / 1.35; background: #eef2f9; border-radius: 6px; overflow: hidden; display: flex; align-items: center; justify-content: center; margin-bottom: 0.35rem; }
+    .thumb-img-box img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.25s ease; }
+    .thumb-footer { display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem; font-weight: 700; color: var(--blue); }
+    .thumb-mini-btns { display: flex; gap: 2px; }
+    .thumb-mini-btns button { background: rgba(26, 63, 151, 0.07); border: none; color: var(--blue); border-radius: 5px; width: 21px; height: 21px; font-size: 0.7rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: background 0.15s, color 0.15s; }
+    .thumb-mini-btns button:hover { background: var(--blue); color: #fff; }
+    .thumb-mini-btns button.del-btn:hover { background: #c0392b; color: #fff; }
+
+    .pdf-stage-panel { background: #E9EEF7; border: 1.5px solid rgba(26, 63, 151, 0.12); border-radius: 14px; padding: 0.9rem; min-height: 600px; max-height: 78vh; overflow: auto; display: flex; flex-direction: column; align-items: center; position: relative; }
+    .stage-header-bar { width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; font-size: 0.84rem; color: var(--blue); font-weight: 600; }
+    .zoom-controls { display: inline-flex; align-items: center; gap: 0.3rem; background: var(--white); padding: 0.25rem 0.5rem; border-radius: 999px; border: 1.5px solid rgba(26, 63, 151, 0.14); }
+    .zoom-controls button { background: none; border: none; color: var(--blue); font-weight: 700; font-size: 0.85rem; padding: 0.15rem 0.45rem; border-radius: 6px; cursor: pointer; }
+    .zoom-controls button:hover { background: rgba(26, 63, 151, 0.08); }
+
+    .canvas-container { position: relative; background: #fff; box-shadow: 0 8px 28px rgba(13, 27, 58, 0.16); border-radius: 4px; overflow: hidden; touch-action: none; flex-shrink: 0; }
+    .canvas-container canvas { display: block; }
+    #pdfDrawCanvas { position: absolute; inset: 0; z-index: 2; }
+    #pdfNativeTextLayer { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+    #pdfNativeTextLayer.active-edit { pointer-events: auto; }
+    #pdfOverlayLayer { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+    #pdfOverlayLayer.interactive { pointer-events: auto; }
+
+    /* 原檔文字熱區 */
+    .native-text-span {
+      position: absolute;
+      color: transparent;
+      cursor: text;
+      border-radius: 3px;
+      transition: background-color 0.15s, outline 0.15s;
+      user-select: none;
+      transform-origin: center center;
+    }
+    .native-text-span:hover {
+      background-color: rgba(97, 185, 221, 0.24);
+      outline: 1.5px dashed rgba(26, 63, 151, 0.65);
     }
 
+    /* 物件層（完全透明無底色無框線） */
+    .pdf-anno-item {
+      position: absolute;
+      cursor: move;
+      user-select: none;
+      background: transparent !important;
+      border: none !important;
+      outline: 1.5px dashed transparent;
+      border-radius: 4px;
+      pointer-events: auto;
+      transform-origin: center center;
+      transition: outline-color 0.15s;
+    }
+    .pdf-anno-item:hover { outline-color: rgba(97, 185, 221, 0.75); }
+    .pdf-anno-item.selected { outline-color: var(--cyan); }
+
+    .pdf-anno-text {
+      padding: 2px 4px;
+      line-height: 1.25;
+      white-space: pre-wrap;
+      word-break: break-word;
+      min-width: 18px;
+      min-height: 18px;
+      outline: none;
+      background: transparent !important;
+      border: none !important;
+    }
+    .pdf-anno-text[contenteditable="true"] { cursor: text; background: transparent !important; }
+    .pdf-anno-img { background: transparent !important; border: none !important; }
+    .pdf-anno-img img { display: block; width: 100%; height: 100%; pointer-events: none; background: transparent; }
+
+    .anno-ctrl-del { position: absolute; top: -12px; right: -12px; width: 22px; height: 22px; border-radius: 50%; background: #c0392b; color: #fff; border: 2px solid #fff; font-size: 11px; line-height: 1; cursor: pointer; display: none; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.25); z-index: 6; }
+    .anno-ctrl-resize { position: absolute; bottom: -7px; right: -7px; width: 14px; height: 14px; border-radius: 50%; background: var(--blue); border: 2px solid #fff; cursor: nwse-resize; display: none; box-shadow: 0 2px 6px rgba(0,0,0,0.25); z-index: 6; }
+    .anno-ctrl-rotate { position: absolute; top: -24px; left: 50%; transform: translateX(-50%); width: 20px; height: 20px; border-radius: 50%; background: var(--yellow); color: var(--blue); border: 2px solid #fff; font-size: 11px; font-weight: 700; cursor: grab; display: none; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.25); z-index: 6; }
+    .pdf-anno-item.selected .anno-ctrl-del,
+    .pdf-anno-item:hover .anno-ctrl-del,
+    .pdf-anno-item.selected .anno-ctrl-resize,
+    .pdf-anno-item:hover .anno-ctrl-resize,
+    .pdf-anno-item.selected .anno-ctrl-rotate,
+    .pdf-anno-item:hover .anno-ctrl-rotate { display: flex; }
+
+    .sig-modal { display: none; position: fixed; inset: 0; background: rgba(13, 27, 58, 0.55); backdrop-filter: blur(4px); z-index: 300; align-items: center; justify-content: center; padding: 1rem; }
+    .sig-modal.open { display: flex; }
+    .sig-dialog { background: var(--white); border-radius: 20px; padding: 1.5rem; width: 100%; max-width: 460px; box-shadow: 0 16px 48px rgba(13, 27, 58, 0.25); border: 1.5px solid rgba(26, 63, 151, 0.12); }
+    .sig-dialog h3 { color: var(--blue); font-size: 1.1rem; margin-bottom: 0.75rem; }
+    .sig-pad-wrap { border: 2px dashed rgba(26, 63, 151, 0.25); border-radius: 12px; background: repeating-conic-gradient(#f3f6fb 0% 25%, #ffffff 0% 50%) 50% / 16px 16px; overflow: hidden; margin-bottom: 1rem; touch-action: none; }
+    .sig-pad-wrap canvas { display: block; width: 100%; height: 180px; cursor: crosshair; }
+
     footer { padding: 1.5rem 0 2.5rem; text-align: center; }
-    footer .card {
-      padding: 1.2rem 1.5rem;
-      display: inline-block;
-      animation-delay: 0.45s;
-    }
-    footer a {
-      color: var(--blue); text-decoration: none; font-weight: 600; transition: color 0.2s;
-    }
+    footer .card { padding: 1.2rem 1.5rem; display: inline-block; animation-delay: 0.35s; }
+    footer a { color: var(--blue); text-decoration: none; font-weight: 600; transition: color 0.2s; }
     footer a:hover { text-decoration: underline; color: var(--cyan); }
     .footer-note { margin-top: 0.4rem; font-size: 0.8rem; color: var(--text-muted); }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-      .decor span, .card, nav, .page-header {
-        opacity: 1 !important; transform: none !important;
-      }
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      .decor span, .card, nav, .page-header, .tool-switcher { opacity: 1 !important; transform: none !important; }
     }
     @media (max-width: 768px) {
       .menu-toggle { display: flex; }
-      .nav-links {
-        display: none; position: absolute;
-        top: calc(100% + 0.4rem); left: 1.25rem; right: 1.25rem;
-        flex-direction: column; background: rgba(255, 255, 255, 0.96);
-        backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-        border: 1.5px solid rgba(26, 63, 151, 0.12); border-radius: 16px;
-        padding: 0.8rem; box-shadow: var(--shadow);
-      }
+      .nav-links { display: none; position: absolute; top: calc(100% + 0.4rem); left: 1.25rem; right: 1.25rem; flex-direction: column; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(16px); border: 1.5px solid rgba(26, 63, 151, 0.12); border-radius: 16px; padding: 0.8rem; box-shadow: var(--shadow); }
       .nav-links.open { display: flex; }
       .nav-links a { padding: 0.7rem 1rem; }
       nav { position: relative; }
       nav .container { position: relative; border-radius: 16px; }
       .logo img { height: 24px; }
-      .games-nav {
-        flex-direction: column;
-        align-items: stretch;
-        width: 100%;
-      }
-      .games-toggle {
-        width: 100%;
-        justify-content: space-between;
-        padding: 0.7rem 1rem;
-        border-radius: 10px;
-      }
-      .games-buttons {
-        position: static;
-        transform: none;
-        left: auto;
-        min-width: 0;
-        width: 100%;
-        display: none;
-        flex-direction: row;
-        padding: 0.35rem 0.5rem 0.5rem;
-        background: transparent;
-        border: none;
-        box-shadow: none;
-        backdrop-filter: none;
-      }
-      .games-nav.open .games-buttons {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 0.5rem;
-        animation: none;
-        transform: none;
-      }
-      .games-buttons a { text-align: center; }
-      .card { padding: 1.3rem 1.4rem; }
-      .decor .arc-1 { width: 180px; height: 180px; border-width: 30px; }
-      .decor .arc-2 { width: 150px; height: 150px; border-width: 24px; }
-      .decor .arc-3, .decor .arc-4 { display: none; }
-      .decor .dot-4 { display: none; }
-      .page-header h1 { font-size: 1.55rem; }
-      .dropzone { padding: 1.5rem 1rem; }
-    }
-    @media (max-width: 420px) {
-      .logo img { height: 22px; }
-      .btn { padding: 0.7rem 1.3rem; font-size: 0.9rem; }
+      .games-nav { flex-direction: column; align-items: stretch; width: 100%; }
+      .games-toggle { width: 100%; justify-content: space-between; padding: 0.7rem 1rem; border-radius: 10px; }
+      .games-buttons { position: static; transform: none; left: auto; min-width: 0; width: 100%; display: none; flex-direction: row; padding: 0.35rem 0.5rem 0.5rem; background: transparent; border: none; box-shadow: none; }
+      .games-nav.open .games-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+      .card { padding: 1.2rem 1rem; }
+      .pdf-editor-grid { grid-template-columns: 1fr; }
+      .pdf-thumbs-panel { flex-direction: row; overflow-x: auto; max-height: none; }
+      .pdf-thumb-item { min-width: 120px; }
     }
   </style>
 </head>
 <body>
   <div class="decor" aria-hidden="true">
-    <span class="arc-1"></span>
-    <span class="arc-2"></span>
-    <span class="arc-3"></span>
-    <span class="arc-4"></span>
-    <span class="arc-5"></span>
-    <span class="dot-1"></span>
-    <span class="dot-2"></span>
-    <span class="dot-4"></span>
-    <span class="dot-5"></span>
+    <span class="arc-1"></span><span class="arc-2"></span><span class="arc-3"></span>
+    <span class="arc-4"></span><span class="arc-5"></span>
+    <span class="dot-1"></span><span class="dot-2"></span><span class="dot-4"></span><span class="dot-5"></span>
   </div>
 
   <nav>
@@ -739,9 +358,7 @@
         <li><a href="index.html#news">News</a></li>
         <li><a href="tools.html" class="active">Tools</a></li>
         <li class="games-nav" id="gamesNav">
-          <button type="button" class="games-toggle" id="gamesToggle" aria-expanded="false" aria-controls="gamesMenu">
-            Games
-          </button>
+          <button type="button" class="games-toggle" id="gamesToggle" aria-expanded="false" aria-controls="gamesMenu">Games</button>
           <div class="games-buttons" id="gamesMenu">
             <a href="game.html">Break Down</a>
             <a href="firebase_yo.html">Yo!</a>
@@ -751,85 +368,270 @@
     </div>
   </nav>
 
-  <main class="container">
+  <main class="container" id="mainContainer">
     <div class="page-header">
       <h1>Tools</h1>
       <p>實用小工具集合 · 檔案皆在瀏覽器本地處理，不會上傳到伺服器</p>
     </div>
 
-    <section>
-      <div class="card" id="tool-intro">
-        <h2 class="section-title">MOV 轉 MP4</h2>
-        <p class="tool-note">
-          將 <strong>.mov</strong> 轉成 <strong>MP4</strong>。檔案只在瀏覽器處理。
-          首次需下載約 30MB 引擎。請用 <strong>HTTPS</strong> 開啟。
-          <span style="opacity:0.65">（工具版本 v6）</span>
-        </p>
-      </div>
-    </section>
+    <div class="tool-switcher" role="tablist" aria-label="工具選擇">
+      <button type="button" class="tool-tab-btn active" role="tab" aria-selected="true" data-tab="mov">🎬 MOV 轉 MP4</button>
+      <button type="button" class="tool-tab-btn" role="tab" aria-selected="false" data-tab="pdf">📄 PDF 檢視編輯器</button>
+    </div>
 
-    <section>
-      <div class="card" id="converter">
-        <div class="dropzone" id="dropzone">
-          <input type="file" id="fileInput" accept=".mov,video/quicktime,video/mp4,video/*" aria-label="選擇影片檔案">
-          <div class="dropzone-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="17 8 12 3 7 8"/>
-              <line x1="12" y1="3" x2="12" y2="15"/>
-            </svg>
+    <!-- ================= 工具 1：MOV 轉 MP4 ================= -->
+    <div class="tool-panel active" id="panel-mov" role="tabpanel">
+      <section>
+        <div class="card" id="tool-intro">
+          <h2 class="section-title">MOV 轉 MP4</h2>
+          <p class="tool-note">
+            將 <strong>.mov</strong> 轉成 <strong>MP4</strong>。檔案只在瀏覽器處理。
+            首次需下載約 30MB 引擎。請用 <strong>HTTPS</strong> 開啟。
+            <span style="opacity:0.65">（工具版本 v6）</span>
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <div class="card" id="converter">
+          <div class="dropzone" id="dropzone">
+            <input type="file" id="fileInput" accept=".mov,video/quicktime,video/mp4,video/*" aria-label="選擇影片檔案">
+            <div class="dropzone-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <div class="dropzone-title">點擊或拖曳檔案到此處</div>
+            <div class="dropzone-hint">支援 .mov（也可用於其他常見影片格式）</div>
           </div>
-          <div class="dropzone-title">點擊或拖曳檔案到此處</div>
-          <div class="dropzone-hint">支援 .mov（也可用於其他常見影片格式）</div>
-        </div>
 
-        <div class="file-info" id="fileInfo">
-          <div class="file-info-row">
-            <span>檔名：<strong id="fileName">—</strong></span>
-            <span>大小：<strong id="fileSize">—</strong></span>
+          <div class="file-info" id="fileInfo">
+            <div class="file-info-row">
+              <span>檔名：<strong id="fileName">—</strong></span>
+              <span>大小：<strong id="fileSize">—</strong></span>
+            </div>
+          </div>
+
+          <div class="options-row">
+            <div class="option-group">
+              <label for="qualitySelect">畫質 / 壓縮</label>
+              <select id="qualitySelect">
+                <option value="medium" selected>平衡（建議）</option>
+                <option value="high">高畫質（檔案較大）</option>
+                <option value="low">較小檔案（畫質較低）</option>
+                <option value="copy">僅轉容器（最快，畫質不變）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="convertBtn" disabled>開始轉換</button>
+            <button type="button" class="btn btn-secondary" id="clearBtn" disabled>清除</button>
+            <button type="button" class="btn btn-download" id="downloadBtn" style="display:none;">下載 MP4</button>
+          </div>
+
+          <div class="progress-wrap" id="progressWrap">
+            <div class="progress-label">
+              <span id="progressText">準備中…</span>
+              <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          </div>
+
+          <p class="status-msg" id="statusMsg"></p>
+
+          <div class="result-box" id="resultBox">
+            <p>轉換完成！輸出檔案：<strong id="outputName">—</strong>（約 <strong id="outputSize">—</strong>）</p>
+          </div>
+
+          <div class="preview-wrap" id="previewWrap">
+            <video id="previewVideo" controls playsinline></video>
           </div>
         </div>
+      </section>
+    </div>
 
-        <div class="options-row">
-          <div class="option-group">
-            <label for="qualitySelect">畫質 / 壓縮</label>
-            <select id="qualitySelect">
-              <option value="medium" selected>平衡（建議）</option>
-              <option value="high">高畫質（檔案較大）</option>
-              <option value="low">較小檔案（畫質較低）</option>
-              <option value="copy">僅轉容器（最快，畫質不變）</option>
-            </select>
+    <!-- ================= 工具 2：PDF 檢視編輯器 ================= -->
+    <div class="tool-panel" id="panel-pdf" role="tabpanel">
+      <section>
+        <div class="card">
+          <h2 class="section-title">PDF 檢視編輯器</h2>
+          <p class="tool-note">
+            支援 <strong>無遮罩直接取代 PDF 原檔文字（自動移除底層原始字串，不疊加色塊與框線）</strong>、<strong>獨立字型／字級／粗細設定</strong>、<strong>文字與畫面物件對齊</strong>、<strong>Ctrl+Z 復原</strong>，以及 <strong>Shift 固定比例縮放與正交移動</strong>。
+          </p>
+
+          <div class="dropzone" id="pdfDropzone">
+            <input type="file" id="pdfFileInput" accept="application/pdf,.pdf" multiple aria-label="選擇 PDF 檔案">
+            <div class="dropzone-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="12" y1="18" x2="12" y2="12"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+            </div>
+            <div class="dropzone-title">點擊或拖曳 PDF 檔案到此處</div>
+            <div class="dropzone-hint">可一次選擇多個 PDF 檔案進行檢視、合併與編輯</div>
+          </div>
+
+          <p class="status-msg" id="pdfStatusMsg"></p>
+
+          <div class="pdf-workspace" id="pdfWorkspace">
+            <div class="pdf-top-bar">
+              <div class="pdf-top-actions">
+                <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+                  ＋ 合併 / 追加 PDF
+                  <input type="file" id="pdfAppendInput" accept="application/pdf,.pdf" multiple style="display:none;">
+                </label>
+                <button type="button" class="btn btn-secondary btn-sm" id="pdfUndoBtn" disabled title="復原上一步驟 (Ctrl+Z / Cmd+Z)">↩️ 復原 (Ctrl+Z)</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="pdfResetBtn">清空重來</button>
+              </div>
+              <div class="pdf-top-actions">
+                <span style="font-size:0.85rem; color:var(--text-muted); font-weight:600;" id="pdfPageCountBadge">共 0 頁</span>
+                <button type="button" class="btn btn-download btn-sm" id="pdfExportBtn">⬇ 匯出下載 PDF</button>
+              </div>
+            </div>
+
+            <div class="pdf-toolbar">
+              <div class="toolbar-row">
+                <button type="button" class="tool-mode-btn active" data-mode="select" title="選取、移動或旋轉物件（按住 Shift 可水平/垂直移動或等比例縮放）">✋ 選取/移動</button>
+                <button type="button" class="tool-mode-btn" data-mode="editNative" title="直接點擊 PDF 既有文字進行無遮罩取代編輯，自動移除原字並保留原色與旋轉角度">📝 編輯原檔文字</button>
+                <button type="button" class="tool-mode-btn" data-mode="text" title="點擊頁面新增無底色無框線文字">T 加入文字</button>
+                <button type="button" class="tool-mode-btn" data-mode="pen" title="自由手繪畫筆">✏️ 畫筆</button>
+                <button type="button" class="tool-mode-btn" data-mode="highlighter" title="半透明螢光筆">🖍️ 螢光筆</button>
+                <label class="tool-mode-btn" style="cursor:pointer;" title="插入 PNG/JPG 圖片">
+                  🖼️ 插入圖片
+                  <input type="file" id="pdfInsertImgInput" accept="image/png,image/jpeg,image/webp" style="display:none;">
+                </label>
+                <button type="button" class="tool-mode-btn" id="pdfOpenSigBtn" title="繪製無底色電子簽名">✍️ 電子簽名</button>
+
+                <div class="toolbar-divider"></div>
+
+                <div class="tool-prop-group" title="將選取的物件對齊頁面基準">
+                  <span>畫面對齊：</span>
+                  <button type="button" class="tool-mode-btn icon-only-btn" data-page-align="left" title="靠左對齊頁面">⇤</button>
+                  <button type="button" class="tool-mode-btn icon-only-btn" data-page-align="centerX" title="頁面水平置中">↔</button>
+                  <button type="button" class="tool-mode-btn icon-only-btn" data-page-align="right" title="靠右對齊頁面">⇥</button>
+                  <button type="button" class="tool-mode-btn icon-only-btn" data-page-align="top" title="靠上對齊頁面">⇡</button>
+                  <button type="button" class="tool-mode-btn icon-only-btn" data-page-align="centerY" title="頁面垂直置中">↕</button>
+                  <button type="button" class="tool-mode-btn icon-only-btn" data-page-align="bottom" title="靠下對齊頁面">⇣</button>
+                </div>
+              </div>
+
+              <div class="toolbar-row">
+                <div id="textPropsCluster" style="display:inline-flex; flex-wrap:wrap; gap:0.45rem; align-items:center;">
+                  <div class="tool-prop-group">
+                    <label for="pdfFontFamily">字型</label>
+                    <select id="pdfFontFamily">
+                      <option value='"Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif'>思源黑體 / 正黑體</option>
+                      <option value='"Noto Serif TC", "PMingLiU", "新細明體", serif'>思源宋體 / 明體</option>
+                      <option value='"BiauKai", "DFKai-SB", "標楷體", serif'>標楷體</option>
+                      <option value='Arial, Helvetica, sans-serif'>Arial</option>
+                      <option value='"Times New Roman", Times, serif'>Times New Roman</option>
+                      <option value='"Courier New", Courier, monospace'>Courier New</option>
+                      <option value='"Caveat", "BiauKai", cursive'>手寫風格字體</option>
+                    </select>
+                  </div>
+
+                  <div class="tool-prop-group">
+                    <label for="pdfFontSizeInput">字級</label>
+                    <input type="number" id="pdfFontSizeInput" value="18" min="6" max="160" step="1" title="文字大小 (px)">
+                  </div>
+
+                  <div class="tool-prop-group">
+                    <label for="pdfFontWeightSelect">粗細</label>
+                    <select id="pdfFontWeightSelect" title="文字字重粗細">
+                      <option value="300">細體 (Light)</option>
+                      <option value="400">標準 (Regular)</option>
+                      <option value="600" selected>中粗 (SemiBold)</option>
+                      <option value="700">粗體 (Bold)</option>
+                    </select>
+                  </div>
+
+                  <div class="tool-prop-group" title="文字段落對齊">
+                    <button type="button" class="tool-mode-btn icon-only-btn active" data-text-align="left" title="文字置左">⬅ 左</button>
+                    <button type="button" class="tool-mode-btn icon-only-btn" data-text-align="center" title="文字置中">↔ 中</button>
+                    <button type="button" class="tool-mode-btn icon-only-btn" data-text-align="right" title="文字置右">➡ 右</button>
+                  </div>
+
+                  <div class="toolbar-divider"></div>
+                </div>
+
+                <div class="tool-prop-group">
+                  <label for="pdfToolColor">顏色</label>
+                  <input type="color" id="pdfToolColor" value="#1A3F97" title="主動調整顏色（編輯原檔文字時預設自動繼承原字色彩）">
+                </div>
+
+                <div class="tool-prop-group" id="strokeWidthCluster" style="display:none;">
+                  <div class="toolbar-divider"></div>
+                  <label for="pdfStrokeWidth">畫筆粗細</label>
+                  <select id="pdfStrokeWidth" title="畫筆與螢光筆線條粗細">
+                    <option value="2">極細 (2px)</option>
+                    <option value="4" selected>標準 (4px)</option>
+                    <option value="7">粗 (7px)</option>
+                    <option value="12">特粗 (12px)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="pdf-editor-grid">
+              <div class="pdf-thumbs-panel" id="pdfThumbsList" aria-label="頁面縮圖列表"></div>
+
+              <div class="pdf-stage-panel" id="pdfStagePanel">
+                <div class="stage-header-bar">
+                  <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+                    <span id="pdfCurrentPageLabel">第 1 頁</span>
+                    <div class="zoom-controls" title="縮放檢視比例">
+                      <button type="button" id="zoomOutBtn" aria-label="縮小">－</button>
+                      <span id="zoomLevelText" style="min-width:44px; text-align:center; font-size:0.8rem;">100%</span>
+                      <button type="button" id="zoomInBtn" aria-label="放大">＋</button>
+                      <button type="button" id="zoomFitBtn" style="font-size:0.75rem; border-left:1px solid rgba(26,63,151,0.15); padding-left:0.5rem;">適合寬度</button>
+                    </div>
+                  </div>
+                  <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-secondary btn-sm" id="pageRotateLeftBtn" title="向左旋轉 90°">↺ 左轉</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="pageRotateRightBtn" title="向右旋轉 90°">↻ 右轉</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="pageMoveUpBtn" title="往前移一頁">↑ 上移</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="pageMoveDownBtn" title="往後移一頁">↓ 下移</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="pageDeleteBtn" style="color:#c0392b;" title="刪除此頁">🗑 刪除此頁</button>
+                  </div>
+                </div>
+
+                <div class="canvas-container" id="pdfCanvasContainer">
+                  <canvas id="pdfBaseCanvas"></canvas>
+                  <canvas id="pdfDrawCanvas"></canvas>
+                  <div id="pdfNativeTextLayer"></div>
+                  <div id="pdfOverlayLayer" class="interactive"></div>
+                </div>
+                <p style="font-size:0.78rem; color:var(--text-muted); margin-top:0.65rem; text-align:center;">
+                  快捷鍵與操作：<strong>Ctrl+Z</strong> 回上一步驟；拖曳物件或控制點時按住 <strong>Shift</strong> 可鎖定水平/垂直移動或等比例縮放；拖曳物件上方黃色圓點可自由旋轉角度。
+                </p>
+              </div>
+            </div>
           </div>
         </div>
-
-        <div class="actions">
-          <button type="button" class="btn btn-primary" id="convertBtn" disabled>開始轉換</button>
-          <button type="button" class="btn btn-secondary" id="clearBtn" disabled>清除</button>
-          <button type="button" class="btn btn-download" id="downloadBtn" style="display:none;">下載 MP4</button>
-        </div>
-
-        <div class="progress-wrap" id="progressWrap">
-          <div class="progress-label">
-            <span id="progressText">準備中…</span>
-            <span id="progressPercent">0%</span>
-          </div>
-          <div class="progress-bar">
-            <div class="progress-fill" id="progressFill"></div>
-          </div>
-        </div>
-
-        <p class="status-msg" id="statusMsg"></p>
-
-        <div class="result-box" id="resultBox">
-          <p>轉換完成！輸出檔案：<strong id="outputName">—</strong>（約 <strong id="outputSize">—</strong>）</p>
-        </div>
-
-        <div class="preview-wrap" id="previewWrap">
-          <video id="previewVideo" controls playsinline></video>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
+
+  <div class="sig-modal" id="sigModal" role="dialog" aria-modal="true" aria-labelledby="sigModalTitle">
+    <div class="sig-dialog">
+      <h3 id="sigModalTitle">✍️ 繪製電子簽名（透明無底色）</h3>
+      <div class="sig-pad-wrap">
+        <canvas id="sigPadCanvas" width="410" height="180"></canvas>
+      </div>
+      <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
+        <button type="button" class="btn btn-secondary btn-sm" id="sigClearBtn">清除重寫</button>
+        <div style="display:flex; gap:0.5rem;">
+          <button type="button" class="btn btn-secondary btn-sm" id="sigCancelBtn">取消</button>
+          <button type="button" class="btn btn-primary btn-sm" id="sigConfirmBtn">插入簽名</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <footer>
     <div class="container">
@@ -841,6 +643,72 @@
   </footer>
 
 <script type="module">
+/* ================= 導覽列與分頁切換 ================= */
+const toggle = document.getElementById('menuToggle');
+const links = document.getElementById('navLinks');
+const gamesNav = document.getElementById('gamesNav');
+const gamesToggle = document.getElementById('gamesToggle');
+const mainContainer = document.getElementById('mainContainer');
+
+if (toggle && links) {
+  toggle.addEventListener('click', () => {
+    links.classList.toggle('open');
+    if (!links.classList.contains('open') && gamesNav && gamesToggle) {
+      gamesNav.classList.remove('open');
+      gamesToggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+}
+if (gamesToggle && gamesNav) {
+  gamesToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = gamesNav.classList.toggle('open');
+    gamesToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('click', (e) => {
+    if (!gamesNav.contains(e.target)) {
+      gamesNav.classList.remove('open');
+      gamesToggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+}
+if (links) {
+  links.querySelectorAll('a').forEach((a) => {
+    a.addEventListener('click', () => {
+      links.classList.remove('open');
+      if (gamesNav && gamesToggle) {
+        gamesNav.classList.remove('open');
+        gamesToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+}
+
+const tabBtns = document.querySelectorAll('.tool-tab-btn');
+const tabPanels = document.querySelectorAll('.tool-panel');
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.tab;
+    tabBtns.forEach(b => {
+      const isAct = b === btn;
+      b.classList.toggle('active', isAct);
+      b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+    });
+    tabPanels.forEach(p => {
+      p.classList.toggle('active', p.id === 'panel-' + target);
+    });
+    if (target === 'pdf') {
+      mainContainer.classList.add('wide-mode');
+      if (pdfPages.length > 0) {
+        setTimeout(() => renderCurrentPage(), 60);
+      }
+    } else {
+      mainContainer.classList.remove('wide-mode');
+    }
+  });
+});
+
+/* ================= 工具 1：MOV 轉 MP4 ================= */
 const dropzone = document.getElementById('dropzone');
 const fileInput = document.getElementById('fileInput');
 const fileInfo = document.getElementById('fileInfo');
@@ -876,19 +744,16 @@ function formatBytes(bytes) {
   const i = Math.floor(Math.log(bytes) / Math.log(k));
   return (bytes / Math.pow(k, i)).toFixed(i === 0 ? 0 : 1) + ' ' + sizes[i];
 }
-
 function setStatus(msg, type) {
   statusMsg.textContent = msg || '';
   statusMsg.className = 'status-msg' + (type ? ' ' + type : '');
 }
-
 function setProgress(ratio, text) {
   const pct = Math.min(100, Math.max(0, Math.round(Number(ratio) * 100)));
   progressFill.style.width = pct + '%';
   progressPercent.textContent = pct + '%';
   if (text) progressText.textContent = text;
 }
-
 function resetOutput() {
   outputBlob = null;
   outputFilename = '';
@@ -904,7 +769,6 @@ function resetOutput() {
   setProgress(0, '準備中…');
   setStatus('');
 }
-
 function updateFileUI(file) {
   selectedFile = file;
   resetOutput();
@@ -923,7 +787,6 @@ function updateFileUI(file) {
   clearBtn.disabled = false;
   setStatus('檔案已就緒，按下「開始轉換」即可。');
 }
-
 function onFiles(files) {
   if (!files || !files.length) return;
   const file = files[0];
@@ -933,26 +796,14 @@ function onFiles(files) {
     name.endsWith('.mov') || name.endsWith('.mp4') || name.endsWith('.m4v') ||
     name.endsWith('.avi') || name.endsWith('.mkv') || name.endsWith('.webm') ||
     type.startsWith('video/');
-  if (!ok) {
-    setStatus('請選擇影片檔案（建議 .mov）', 'error');
-    return;
-  }
+  if (!ok) { setStatus('請選擇影片檔案（建議 .mov）', 'error'); return; }
   updateFileUI(file);
 }
-
 dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
 dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
-dropzone.addEventListener('drop', (e) => {
-  e.preventDefault();
-  dropzone.classList.remove('dragover');
-  onFiles(e.dataTransfer.files);
-});
+dropzone.addEventListener('drop', (e) => { e.preventDefault(); dropzone.classList.remove('dragover'); onFiles(e.dataTransfer.files); });
 fileInput.addEventListener('change', () => onFiles(fileInput.files));
-clearBtn.addEventListener('click', () => {
-  if (isConverting) return;
-  fileInput.value = '';
-  updateFileUI(null);
-});
+clearBtn.addEventListener('click', () => { if (isConverting) return; fileInput.value = ''; updateFileUI(null); });
 downloadBtn.addEventListener('click', () => {
   if (!outputBlob) return;
   const a = document.createElement('a');
@@ -962,11 +813,9 @@ downloadBtn.addEventListener('click', () => {
   a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800);
 });
-
 if (location.protocol === 'file:') {
   setStatus('請用 GitHub Pages 的 https:// 網址開啟。', 'error');
 }
-
 async function fetchAsBlobURL(url, mime, onProgress) {
   const res = await fetch(url);
   if (!res.ok) throw new Error('下載失敗 ' + res.status);
@@ -988,59 +837,30 @@ async function fetchAsBlobURL(url, mime, onProgress) {
   }
   return URL.createObjectURL(new Blob(chunks, { type: mime }));
 }
-
-/**
- * UMD + classic Worker（社群驗證可在純靜態站運作）
- * 參考：ffmpeg.wasm discussion #580
- */
 async function loadFFmpeg() {
   if (ffmpegLoaded && ffmpeg) return ffmpeg;
-
-  if (location.protocol === 'file:') {
-    throw new Error('請用 HTTPS（GitHub Pages）開啟。');
-  }
-
+  if (location.protocol === 'file:') throw new Error('請用 HTTPS（GitHub Pages）開啟。');
   setStatus('載入轉換引擎（首次約 30MB，請稍候）…');
   progressWrap.classList.add('show');
   setProgress(0.03, '準備中…');
-
   const utilMod = await import('https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/esm/index.js');
   fetchFileFn = utilMod.fetchFile;
-
   const baseFF = 'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd';
   const baseCore = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd';
-
-  // 1) 下載並 patch UMD
-  //    - 修正 blob 載入時 Automatic publicPath 錯誤
-  //    - Worker 改用我們提供的 classic worker blob
   setProgress(0.05, '載入 FFmpeg UMD…');
   const umdResp = await fetch(baseFF + '/ffmpeg.js');
   if (!umdResp.ok) throw new Error('無法下載 ffmpeg.js');
   let umdCode = await umdResp.text();
-
-  // publicPath：blob 載入時沒有 script src，變數名可能是 e 或 t
   const cdnScript = baseFF + '/ffmpeg.js';
   umdCode = umdCode.replace(
     /if\(!([a-z])\)throw new Error\(["']Automatic publicPath is not supported in this browser["']\)/g,
-    function (_, varName) {
-      return 'if(!' + varName + ')' + varName + '="' + cdnScript + '"';
-    }
+    (_, varName) => 'if(!' + varName + ')' + varName + '="' + cdnScript + '"'
   );
   if (umdCode.includes('Automatic publicPath is not supported in this browser')) {
-    // 最後手段：直接刪掉 throw
-    umdCode = umdCode.replace(
-      /throw new Error\(["']Automatic publicPath is not supported in this browser["']\)/g,
-      'void 0'
-    );
-    // 並強制設定 publicPath（webpack 常見 r.p 或 e.p）
+    umdCode = umdCode.replace(/throw new Error\(["']Automatic publicPath is not supported in this browser["']\)/g, 'void 0');
     umdCode = 'self.__ffmpegPublicPath="' + baseFF + '/";\n' + umdCode;
-    umdCode = umdCode.replace(
-      /([a-z])\.p=([a-z])\.replace\(/,
-      '$1.p=(typeof self.__ffmpegPublicPath==="string"?self.__ffmpegPublicPath:$2.replace('
-    );
+    umdCode = umdCode.replace(/([a-z])\.p=([a-z])\.replace\(/, '$1.p=(typeof self.__ffmpegPublicPath==="string"?self.__ffmpegPublicPath:$2.replace(');
   }
-
-  // Worker：改用傳入的 workerURL（blob）
   const workerPatterns = [
     'new Worker(new URL(e.p+e.u(814),e.b),{type:void 0})',
     'new Worker(new URL(r.p+r.u(814),r.b),{type:void 0})',
@@ -1060,17 +880,10 @@ async function loadFFmpeg() {
       workerPatched = true;
     }
   }
-  if (!workerPatched) {
-    throw new Error('FFmpeg UMD Worker 格式不符，請稍後再試。');
-  }
-
-    const umdBlobURL = URL.createObjectURL(new Blob([umdCode], { type: 'text/javascript' }));
+  if (!workerPatched) throw new Error('FFmpeg UMD Worker 格式不符，請稍後再試。');
+  const umdBlobURL = URL.createObjectURL(new Blob([umdCode], { type: 'text/javascript' }));
   await import(umdBlobURL);
-
-  if (!globalThis.FFmpegWASM || !globalThis.FFmpegWASM.FFmpeg) {
-    throw new Error('FFmpegWASM 載入失敗');
-  }
-
+  if (!globalThis.FFmpegWASM || !globalThis.FFmpegWASM.FFmpeg) throw new Error('FFmpegWASM 載入失敗');
   ffmpeg = new globalThis.FFmpegWASM.FFmpeg();
   ffmpeg.on('log', () => {});
   ffmpeg.on('progress', ({ progress }) => {
@@ -1078,83 +891,44 @@ async function loadFFmpeg() {
       setProgress(0.28 + progress * 0.67, '轉換中 ' + Math.round(progress * 100) + '%');
     }
   });
-
-  // 2) classic worker chunk
   setProgress(0.08, '載入 Worker…');
   const workerURL = await fetchAsBlobURL(baseFF + '/814.ffmpeg.js', 'text/javascript');
-
-  // 3) core JS
   setProgress(0.10, '下載核心…');
-  const coreURL = await fetchAsBlobURL(
-    baseCore + '/ffmpeg-core.js',
-    'text/javascript',
-    (p) => setProgress(0.10 + p * 0.04, '下載核心…')
-  );
-
-  // 4) wasm ~30MB
+  const coreURL = await fetchAsBlobURL(baseCore + '/ffmpeg-core.js', 'text/javascript', (p) => setProgress(0.10 + p * 0.04, '下載核心…'));
   setProgress(0.14, '下載 WASM…');
-  const wasmURL = await fetchAsBlobURL(
-    baseCore + '/ffmpeg-core.wasm',
-    'application/wasm',
-    (p) => {
-      setProgress(0.14 + p * 0.10, '下載 WASM ' + Math.round(p * 100) + '%');
-      setStatus('下載引擎 ' + Math.round(p * 100) + '%（約 30MB，請稍候）…');
-    }
-  );
-
-  // 5) 初始化（WASM 編譯可能需 15–60 秒，顯示心跳）
+  const wasmURL = await fetchAsBlobURL(baseCore + '/ffmpeg-core.wasm', 'application/wasm', (p) => {
+    setProgress(0.14 + p * 0.10, '下載 WASM ' + Math.round(p * 100) + '%');
+    setStatus('下載引擎 ' + Math.round(p * 100) + '%（約 30MB，請稍候）…');
+  });
   setProgress(0.25, '初始化引擎…');
   setStatus('正在初始化引擎（編譯 WASM，可能需要 15–60 秒，請勿關閉）…');
-
   let dots = 0;
   const heartbeat = setInterval(() => {
     dots = (dots + 1) % 4;
-    const bar = 0.25 + Math.min(0.02, dots * 0.005);
-    setProgress(bar, '初始化引擎' + '.'.repeat(dots + 1));
-    setStatus('正在初始化引擎（編譯 WASM，可能需要 15–60 秒，請勿關閉）' + '.'.repeat(dots + 1));
+    setProgress(0.25 + Math.min(0.02, dots * 0.005), '初始化引擎' + '.'.repeat(dots + 1));
   }, 1000);
-
   try {
-    const loadP = ffmpeg.load({
-      coreURL,
-      wasmURL,
-      workerURL,
-    });
-    const timeoutP = new Promise((_, rej) =>
-      setTimeout(() => rej(new Error('初始化逾時。請重新整理後再試，或改選「僅轉容器」。')), 180000)
-    );
-    await Promise.race([loadP, timeoutP]);
+    await Promise.race([
+      ffmpeg.load({ coreURL, wasmURL, workerURL }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error('初始化逾時。請重新整理後再試，或改選「僅轉容器」。')), 180000))
+    ]);
   } finally {
     clearInterval(heartbeat);
   }
-
   ffmpegLoaded = true;
   setProgress(0.28, '引擎就緒');
   setStatus('引擎就緒，開始轉換…');
   return ffmpeg;
 }
-
 function qualityArgs(mode) {
   if (mode === 'copy') return ['-c', 'copy'];
-  const map = {
-    high: { crf: '18', preset: 'medium' },
-    medium: { crf: '23', preset: 'fast' },
-    low: { crf: '28', preset: 'veryfast' },
-  };
+  const map = { high: { crf: '18', preset: 'medium' }, medium: { crf: '23', preset: 'fast' }, low: { crf: '28', preset: 'veryfast' } };
   const p = map[mode] || map.medium;
-  return [
-    '-c:v', 'libx264', '-preset', p.preset, '-crf', p.crf,
-    '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart',
-  ];
+  return ['-c:v', 'libx264', '-preset', p.preset, '-crf', p.crf, '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart'];
 }
-
 convertBtn.addEventListener('click', async () => {
-  if (!selectedFile) {
-    setStatus('請先選擇影片檔案。', 'error');
-    return;
-  }
+  if (!selectedFile) { setStatus('請先選擇影片檔案。', 'error'); return; }
   if (isConverting) return;
-
   isConverting = true;
   convertBtn.disabled = true;
   clearBtn.disabled = true;
@@ -1165,30 +939,23 @@ convertBtn.addEventListener('click', async () => {
   progressWrap.classList.add('show');
   setProgress(0.01, '開始…');
   setStatus('開始處理…');
-
   const ext = (selectedFile.name.match(/\.[^.]+$/) || ['.mov'])[0].toLowerCase();
   const inputName = 'input' + ext;
   const outName = (selectedFile.name.replace(/\.[^.]+$/, '') || 'video') + '.mp4';
   outputFilename = outName;
-
   try {
     const ff = await loadFFmpeg();
-
     setStatus('寫入檔案…');
     setProgress(0.27, '寫入檔案…');
     await ff.writeFile(inputName, await fetchFileFn(selectedFile));
-
     setStatus('轉換中…');
     setProgress(0.28, '轉換中…');
     await ff.exec(['-i', inputName, ...qualityArgs(qualitySelect.value), outName]);
-
     setProgress(0.96, '讀取結果…');
     const data = await ff.readFile(outName);
     outputBlob = new Blob([data.buffer], { type: 'video/mp4' });
-
     try { await ff.deleteFile(inputName); } catch (_) {}
     try { await ff.deleteFile(outName); } catch (_) {}
-
     setProgress(1, '完成');
     setStatus('轉換成功！請下載 MP4。', 'success');
     outputNameEl.textContent = outName;
@@ -1200,17 +967,7 @@ convertBtn.addEventListener('click', async () => {
   } catch (err) {
     console.error(err);
     const m = err && err.message ? String(err.message) : String(err);
-    let msg = '轉換失敗：' + m;
-    if (/memory|OOM|Array buffer/i.test(m)) {
-      msg = '記憶體不足，請改選「僅轉容器」或換較小檔案。';
-    } else if (/逾時|timeout/i.test(m)) {
-      msg = m;
-    } else if (/Failed to fetch|下載失敗|network/i.test(m)) {
-      msg = '網路錯誤，無法下載引擎。請檢查網路後重試。';
-    } else if (/Worker|UMD|FFmpegWASM/i.test(m)) {
-      msg = '引擎啟動失敗：' + m;
-    }
-    setStatus(msg, 'error');
+    setStatus('轉換失敗：' + m, 'error');
     setProgress(0, '失敗');
   } finally {
     isConverting = false;
@@ -1220,43 +977,1912 @@ convertBtn.addEventListener('click', async () => {
   }
 });
 
-const toggle = document.getElementById('menuToggle');
-const links = document.getElementById('navLinks');
-const gamesNav = document.getElementById('gamesNav');
-const gamesToggle = document.getElementById('gamesToggle');
-if (toggle && links) {
-  toggle.addEventListener('click', () => {
-    links.classList.toggle('open');
-    if (!links.classList.contains('open') && gamesNav && gamesToggle) {
-      gamesNav.classList.remove('open');
-      gamesToggle.setAttribute('aria-expanded', 'false');
-    }
-  });
+/* ================= 工具 2：PDF 檢視編輯器 ================= */
+if (window.pdfjsLib) {
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 }
-if (gamesToggle && gamesNav) {
-  gamesToggle.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const open = gamesNav.classList.toggle('open');
-    gamesToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+
+const pdfDropzone = document.getElementById('pdfDropzone');
+const pdfFileInput = document.getElementById('pdfFileInput');
+const pdfAppendInput = document.getElementById('pdfAppendInput');
+const pdfStatusMsg = document.getElementById('pdfStatusMsg');
+const pdfWorkspace = document.getElementById('pdfWorkspace');
+const pdfThumbsList = document.getElementById('pdfThumbsList');
+const pdfPageCountBadge = document.getElementById('pdfPageCountBadge');
+const pdfCurrentPageLabel = document.getElementById('pdfCurrentPageLabel');
+const pdfStagePanel = document.getElementById('pdfStagePanel');
+const pdfCanvasContainer = document.getElementById('pdfCanvasContainer');
+const pdfBaseCanvas = document.getElementById('pdfBaseCanvas');
+const pdfDrawCanvas = document.getElementById('pdfDrawCanvas');
+const pdfNativeTextLayer = document.getElementById('pdfNativeTextLayer');
+const pdfOverlayLayer = document.getElementById('pdfOverlayLayer');
+
+const pdfToolColor = document.getElementById('pdfToolColor');
+const pdfFontFamily = document.getElementById('pdfFontFamily');
+const pdfFontSizeInput = document.getElementById('pdfFontSizeInput');
+const pdfFontWeightSelect = document.getElementById('pdfFontWeightSelect');
+const pdfStrokeWidth = document.getElementById('pdfStrokeWidth');
+const pdfInsertImgInput = document.getElementById('pdfInsertImgInput');
+const zoomLevelText = document.getElementById('zoomLevelText');
+const pdfUndoBtn = document.getElementById('pdfUndoBtn');
+
+const textPropsCluster = document.getElementById('textPropsCluster');
+const strokeWidthCluster = document.getElementById('strokeWidthCluster');
+
+let pdfDocs = [];
+let pdfPages = [];
+let currentPageIdx = 0;
+let currentMode = 'select';
+let isDrawing = false;
+let activeStroke = null;
+let dragThumbIdx = null;
+let firstFileName = 'edited_document';
+let selectedAnnoId = null;
+let userZoomFactor = 1.0;
+let activeTextAlign = 'left';
+
+let undoStack = [];
+const MAX_UNDO = 40;
+
+function pushUndoState() {
+  const snapshot = JSON.stringify({
+    currentPageIdx,
+    pages: pdfPages.map(p => ({
+      id: p.id,
+      docIndex: p.docIndex,
+      pageIndex: p.pageIndex,
+      rotation: p.rotation,
+      baseW: p.baseW,
+      baseH: p.baseH,
+      thumbUrl: p.thumbUrl,
+      thumbBakedRot: p.thumbBakedRot,
+      strokes: p.strokes,
+      annotations: p.annotations
+    }))
   });
-  document.addEventListener('click', (e) => {
-    if (!gamesNav.contains(e.target)) {
-      gamesNav.classList.remove('open');
-      gamesToggle.setAttribute('aria-expanded', 'false');
-    }
-  });
+  if (undoStack.length > 0 && undoStack[undoStack.length - 1] === snapshot) return;
+  undoStack.push(snapshot);
+  if (undoStack.length > MAX_UNDO) undoStack.shift();
+  pdfUndoBtn.disabled = undoStack.length === 0;
 }
-if (links) {
-  links.querySelectorAll('a').forEach((a) => {
-    a.addEventListener('click', () => {
-      links.classList.remove('open');
-      if (gamesNav && gamesToggle) {
-        gamesNav.classList.remove('open');
-        gamesToggle.setAttribute('aria-expanded', 'false');
+
+async function performUndo() {
+  if (undoStack.length === 0) return;
+  const prevJson = undoStack.pop();
+  pdfUndoBtn.disabled = undoStack.length === 0;
+  try {
+    const state = JSON.parse(prevJson);
+    pdfPages = state.pages;
+    currentPageIdx = Math.min(state.currentPageIdx, Math.max(0, pdfPages.length - 1));
+    selectedAnnoId = null;
+    renderThumbs();
+    await renderCurrentPage();
+    await updateCurrentPageThumbnail();
+    setPdfStatus('已復原上一步驟', 'success');
+    setTimeout(() => setPdfStatus(''), 1500);
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+pdfUndoBtn.addEventListener('click', performUndo);
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) {
+    if (document.activeElement && document.activeElement.isContentEditable) return;
+    if (document.getElementById('panel-pdf').classList.contains('active') && pdfPages.length > 0) {
+      e.preventDefault();
+      performUndo();
+    }
+  }
+});
+
+function setPdfStatus(msg, type) {
+  pdfStatusMsg.textContent = msg || '';
+  pdfStatusMsg.className = 'status-msg' + (type ? ' ' + type : '');
+}
+
+async function loadPdfFiles(fileList, append = false) {
+  if (!fileList || !fileList.length) return;
+  if (!window.pdfjsLib || !window.PDFLib) {
+    setPdfStatus('PDF 函式庫載入中，請稍候再試。', 'error');
+    return;
+  }
+
+  setPdfStatus('正在讀取 PDF 檔案…');
+  try {
+    if (append && pdfPages.length > 0) {
+      pushUndoState();
+    }
+    if (!append) {
+      pdfDocs = [];
+      pdfPages = [];
+      undoStack = [];
+      pdfUndoBtn.disabled = true;
+      currentPageIdx = 0;
+      selectedAnnoId = null;
+      userZoomFactor = 1.0;
+      firstFileName = (fileList[0].name || 'document').replace(/\.pdf$/i, '');
+    }
+
+    for (const file of fileList) {
+      const buf = await file.arrayBuffer();
+      const bytes = new Uint8Array(buf);
+      const loadingTask = pdfjsLib.getDocument({ data: bytes.slice() });
+      const pdfjsDoc = await loadingTask.promise;
+      const docIndex = pdfDocs.length;
+      pdfDocs.push({ name: file.name, bytes, pdfjsDoc });
+
+      for (let p = 1; p <= pdfjsDoc.numPages; p++) {
+        const page = await pdfjsDoc.getPage(p);
+        const baseVp = page.getViewport({ scale: 1 });
+        const vp = page.getViewport({ scale: 0.35 });
+        const tCanvas = document.createElement('canvas');
+        tCanvas.width = vp.width;
+        tCanvas.height = vp.height;
+        await page.render({ canvasContext: tCanvas.getContext('2d'), viewport: vp }).promise;
+
+        pdfPages.push({
+          id: 'pg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          docIndex,
+          pageIndex: p - 1,
+          rotation: 0,
+          baseW: baseVp.width,
+          baseH: baseVp.height,
+          thumbUrl: tCanvas.toDataURL('image/jpeg', 0.82),
+          thumbBakedRot: true,
+          strokes: [],
+          annotations: []
+        });
       }
+    }
+
+    pdfDropzone.style.display = 'none';
+    pdfWorkspace.classList.add('show');
+    setPdfStatus('');
+    renderThumbs();
+    await renderCurrentPage();
+  } catch (err) {
+    console.error(err);
+    setPdfStatus('無法讀取 PDF 檔案，請確認檔案未損壞或未加密。', 'error');
+  }
+}
+
+pdfDropzone.addEventListener('dragover', (e) => { e.preventDefault(); pdfDropzone.classList.add('dragover'); });
+pdfDropzone.addEventListener('dragleave', () => pdfDropzone.classList.remove('dragover'));
+pdfDropzone.addEventListener('drop', (e) => { e.preventDefault(); pdfDropzone.classList.remove('dragover'); loadPdfFiles(e.dataTransfer.files, false); });
+pdfFileInput.addEventListener('change', () => { loadPdfFiles(pdfFileInput.files, false); pdfFileInput.value = ''; });
+pdfAppendInput.addEventListener('change', () => { loadPdfFiles(pdfAppendInput.files, true); pdfAppendInput.value = ''; });
+
+document.getElementById('pdfResetBtn').addEventListener('click', () => {
+  pdfDocs = [];
+  pdfPages = [];
+  undoStack = [];
+  pdfUndoBtn.disabled = true;
+  currentPageIdx = 0;
+  selectedAnnoId = null;
+  pdfWorkspace.classList.remove('show');
+  pdfDropzone.style.display = 'block';
+  setPdfStatus('');
+});
+
+document.getElementById('zoomInBtn').addEventListener('click', async () => {
+  userZoomFactor = Math.min(2.2, +(userZoomFactor + 0.15).toFixed(2));
+  await renderCurrentPage();
+});
+document.getElementById('zoomOutBtn').addEventListener('click', async () => {
+  userZoomFactor = Math.max(0.5, +(userZoomFactor - 0.15).toFixed(2));
+  await renderCurrentPage();
+});
+document.getElementById('zoomFitBtn').addEventListener('click', async () => {
+  userZoomFactor = 1.0;
+  await renderCurrentPage();
+});
+
+function setActiveToolMode(mode) {
+  currentMode = mode;
+  document.querySelectorAll('.tool-mode-btn[data-mode]').forEach(b => {
+    b.classList.toggle('active', b.dataset.mode === mode);
+  });
+
+  const isStrokeMode = (mode === 'pen' || mode === 'highlighter');
+  strokeWidthCluster.style.display = isStrokeMode ? 'inline-flex' : 'none';
+  textPropsCluster.style.display = isStrokeMode ? 'none' : 'inline-flex';
+
+  updateLayerInteraction();
+}
+document.querySelectorAll('.tool-mode-btn[data-mode]').forEach(btn => {
+  btn.addEventListener('click', () => setActiveToolMode(btn.dataset.mode));
+});
+
+function updateLayerInteraction() {
+  pdfNativeTextLayer.classList.remove('active-edit');
+  if (currentMode === 'pen' || currentMode === 'highlighter') {
+    pdfOverlayLayer.classList.remove('interactive');
+    pdfDrawCanvas.style.cursor = 'crosshair';
+  } else if (currentMode === 'editNative') {
+    pdfOverlayLayer.classList.remove('interactive');
+    pdfNativeTextLayer.classList.add('active-edit');
+  } else if (currentMode === 'text') {
+    pdfOverlayLayer.classList.add('interactive');
+    pdfOverlayLayer.style.cursor = 'text';
+  } else {
+    pdfOverlayLayer.classList.add('interactive');
+    pdfOverlayLayer.style.cursor = 'default';
+  }
+}
+
+/* ================= 獨立屬性控制 ================= */
+function getSelectedAnnotation() {
+  const pg = pdfPages[currentPageIdx];
+  if (!pg || !selectedAnnoId) return null;
+  return pg.annotations.find(a => a.id === selectedAnnoId) || null;
+}
+
+pdfFontFamily.addEventListener('change', async () => {
+  const anno = getSelectedAnnotation();
+  if (anno && (anno.type === 'text' || anno.type === 'nativeEdit')) {
+    pushUndoState();
+    anno.fontFamily = pdfFontFamily.value;
+    renderAnnotations();
+    await updateCurrentPageThumbnail();
+  }
+});
+
+pdfFontSizeInput.addEventListener('change', async () => {
+  const val = Math.max(6, Math.min(200, Number(pdfFontSizeInput.value) || 18));
+  pdfFontSizeInput.value = val;
+  const anno = getSelectedAnnotation();
+  if (anno && (anno.type === 'text' || anno.type === 'nativeEdit')) {
+    pushUndoState();
+    anno.fontSize = val;
+    renderAnnotations();
+    await updateCurrentPageThumbnail();
+  }
+});
+
+pdfFontWeightSelect.addEventListener('change', async () => {
+  const anno = getSelectedAnnotation();
+  if (anno && (anno.type === 'text' || anno.type === 'nativeEdit')) {
+    pushUndoState();
+    anno.fontWeight = pdfFontWeightSelect.value;
+    renderAnnotations();
+    await updateCurrentPageThumbnail();
+  }
+});
+
+document.querySelectorAll('[data-text-align]').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    activeTextAlign = btn.dataset.textAlign;
+    document.querySelectorAll('[data-text-align]').forEach(b => {
+      b.classList.toggle('active', b.dataset.textAlign === activeTextAlign);
     });
+    const anno = getSelectedAnnotation();
+    if (anno && (anno.type === 'text' || anno.type === 'nativeEdit')) {
+      pushUndoState();
+      anno.textAlign = activeTextAlign;
+      renderAnnotations();
+      await updateCurrentPageThumbnail();
+    }
+  });
+});
+
+document.querySelectorAll('[data-page-align]').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const anno = getSelectedAnnotation();
+    if (!anno) {
+      setPdfStatus('請先在畫面上點選要對齊的物件。', 'error');
+      setTimeout(() => setPdfStatus(''), 2000);
+      return;
+    }
+    const el = document.querySelector(`.pdf-anno-item[data-id="${anno.id}"]`);
+    const cw = pdfCanvasContainer.clientWidth;
+    const ch = pdfCanvasContainer.clientHeight;
+    const itemW = el ? (el.offsetWidth / cw) : anno.w;
+    const itemH = el ? (el.offsetHeight / ch) : (anno.h || 0.05);
+
+    pushUndoState();
+    const dir = btn.dataset.pageAlign;
+    if (dir === 'left') anno.x = 0.03;
+    else if (dir === 'centerX') anno.x = Math.max(0, (1 - itemW) / 2);
+    else if (dir === 'right') anno.x = Math.max(0, 0.97 - itemW);
+    else if (dir === 'top') anno.y = 0.03;
+    else if (dir === 'centerY') anno.y = Math.max(0, (1 - itemH) / 2);
+    else if (dir === 'bottom') anno.y = Math.max(0, 0.97 - itemH);
+
+    renderAnnotations();
+    await updateCurrentPageThumbnail();
+  });
+});
+
+let colorUndoPushed = false;
+pdfToolColor.addEventListener('pointerdown', () => { colorUndoPushed = false; });
+pdfToolColor.addEventListener('input', async () => {
+  const newColor = pdfToolColor.value;
+  const anno = getSelectedAnnotation();
+  if (anno) {
+    if (!colorUndoPushed) { pushUndoState(); colorUndoPushed = true; }
+    if (anno.type === 'text' || anno.type === 'nativeEdit') {
+      anno.color = newColor;
+      renderAnnotations();
+      await updateCurrentPageThumbnail();
+    } else if (anno.type === 'signature') {
+      anno.color = newColor;
+      recolorSignatureDataUrl(anno.rawDataUrl, newColor).then(async coloredUrl => {
+        anno.dataUrl = coloredUrl;
+        renderAnnotations();
+        await updateCurrentPageThumbnail();
+      });
+    }
+    return;
+  }
+  const pg = pdfPages[currentPageIdx];
+  if (pg && pg.strokes.length > 0 && (currentMode === 'pen' || currentMode === 'highlighter')) {
+    if (!colorUndoPushed) { pushUndoState(); colorUndoPushed = true; }
+    pg.strokes[pg.strokes.length - 1].color = newColor;
+    redrawStrokes();
+    await updateCurrentPageThumbnail();
+  }
+});
+
+pdfOverlayLayer.addEventListener('pointerdown', (e) => {
+  if (e.target === pdfOverlayLayer && currentMode === 'select') {
+    selectedAnnoId = null;
+    document.querySelectorAll('.pdf-anno-item').forEach(i => i.classList.remove('selected'));
+  }
+});
+
+function recolorSignatureDataUrl(rawUrl, hexColor) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      c.width = img.width;
+      c.height = img.height;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+      ctx.globalCompositeOperation = 'source-in';
+      ctx.fillStyle = hexColor;
+      ctx.fillRect(0, 0, c.width, c.height);
+      resolve(c.toDataURL('image/png'));
+    };
+    img.src = rawUrl;
   });
 }
+
+/* ================= 頁面旋轉 90° 時同步轉換所有物件、原字隱藏熱區與手繪筆跡 ================= */
+function getPageVisualAspect(pg) {
+  const isSwapped = (pg.rotation === 90 || pg.rotation === 270);
+  const w = isSwapped ? (pg.baseH || 842) : (pg.baseW || 595);
+  const h = isSwapped ? (pg.baseW || 595) : (pg.baseH || 842);
+  return { w, h };
+}
+
+function rotatePointNorm90(pt, deltaDeg) {
+  if (deltaDeg === 90) {
+    return { x: 1 - pt.y, y: pt.x };
+  }
+  return { x: pt.y, y: 1 - pt.x };
+}
+
+function rotateRectNorm90(rect, deltaDeg) {
+  // 頁面旋轉 90° 時，元素外框（未旋轉的 DOM bounding box）不交換寬高，
+  // 而是直接將矩形的四個角點做旋轉映射後取新的 min/max 軸對齊包圍盒！
+  const corners = [
+    { x: rect.x, y: rect.y },
+    { x: rect.x + rect.w, y: rect.y },
+    { x: rect.x, y: rect.y + rect.h },
+    { x: rect.x + rect.w, y: rect.y + rect.h }
+  ].map(p => rotatePointNorm90(p, deltaDeg));
+
+  const xs = corners.map(p => p.x);
+  const ys = corners.map(p => p.y);
+  const minX = Math.min(...xs);
+  const maxX = Math.max(...xs);
+  const minY = Math.min(...ys);
+  const maxY = Math.max(...ys);
+
+  return {
+    x: minX,
+    y: minY,
+    w: maxX - minX,
+    h: maxY - minY
+  };
+}
+
+function rotatePageData(pg, deltaDeg) {
+  const normDelta = ((deltaDeg % 360) + 360) % 360; // 90 或 270
+  if (normDelta !== 90 && normDelta !== 270) return;
+
+  const { w: oldW, h: oldH } = getPageVisualAspect(pg);
+  const aspectRatio = oldW / oldH;
+
+  // 1. 旋轉所有註解與取代文字物件
+  for (const anno of pg.annotations) {
+    // 計算旋轉前文字框的實際正規化高度
+    let curH = anno.h || 0.04;
+    if ((anno.type === 'text' || anno.type === 'nativeEdit') && pdfCanvasContainer.clientHeight > 0) {
+      const domEl = document.querySelector(`.pdf-anno-item[data-id="${anno.id}"]`);
+      if (domEl && domEl.offsetHeight > 0) {
+        curH = domEl.offsetHeight / pdfCanvasContainer.clientHeight;
+      } else {
+        const lineCount = (anno.text || '').split('\n').length;
+        const fSizePx = anno.fontSize * (oldW / 600);
+        curH = Math.max(curH, (fSizePx * 1.25 * lineCount + 4) / oldH);
+      }
+    }
+
+    // 關鍵修正：CSS transform: rotate(deg) 是以元素的未旋轉中心 (cx, cy) 為原點旋轉，
+    // 元素的寬度 anno.w 與高度 curH 是「未旋轉時（本地座標系）」的尺寸！
+    // 因此頁面旋轉 90° 時：
+    // 1) 元素中心點 (cx, cy) 跟著頁面旋轉 90°
+    // 2) 元素本身的旋轉角度 rotation += 90°
+    // 3) 元素本地寬度 anno.w 仍對應文字排版的方向（不交換 w 與 h），只需依新畫布寬度做比例換算 (anno.w * aspectRatio)！
+    const cx = anno.x + anno.w / 2;
+    const cy = anno.y + curH / 2;
+    const newCenter = rotatePointNorm90({ x: cx, y: cy }, normDelta);
+
+    const newW = anno.w * aspectRatio;
+    const newH = curH / aspectRatio;
+
+    anno.x = newCenter.x - newW / 2;
+    anno.y = newCenter.y - newH / 2;
+    anno.w = newW;
+    anno.h = newH;
+    anno.rotation = (((anno.rotation || 0) + normDelta) % 360 + 360) % 360;
+
+    // 同步調整 fontSize 相對基準（fontSize 繪製時乘以 visualW / 600，頁面寬度由 oldW 變為 oldH）
+    if (anno.type === 'text' || anno.type === 'nativeEdit') {
+      anno.fontSize = anno.fontSize * aspectRatio;
+    }
+
+    // 同步旋轉底層原文字隱藏熱區 boxNorm（axis-aligned 座標直接對四角點做 90° 旋轉）
+    if (anno.boxNorm) {
+      anno.boxNorm = rotateRectNorm90(anno.boxNorm, normDelta);
+    }
+  }
+
+  // 2. 旋轉手繪與螢光筆筆跡點位
+  for (const s of pg.strokes) {
+    if (!s.points) continue;
+    s.points = s.points.map(pt => rotatePointNorm90(pt, normDelta));
+    s.size = s.size * aspectRatio;
+  }
+
+  pg.rotation = (pg.rotation + normDelta) % 360;
+  pg.thumbBakedRot = false;
+}
+
+/* ================= 左側縮圖即時同步與頁面管理 ================= */
+async function updateCurrentPageThumbnail() {
+  const pg = pdfPages[currentPageIdx];
+  if (!pg || !pdfBaseCanvas.width || !pdfBaseCanvas.height) return;
+
+  const targetW = 240;
+  const scale = targetW / pdfBaseCanvas.width;
+  const targetH = Math.max(1, Math.round(pdfBaseCanvas.height * scale));
+
+  const tCanvas = document.createElement('canvas');
+  tCanvas.width = targetW;
+  tCanvas.height = targetH;
+  const ctx = tCanvas.getContext('2d');
+
+  ctx.drawImage(pdfBaseCanvas, 0, 0, targetW, targetH);
+  ctx.drawImage(pdfDrawCanvas, 0, 0, targetW, targetH);
+
+  const cw = pdfBaseCanvas.width;
+
+  for (const anno of pg.annotations) {
+    const ax = anno.x * targetW;
+    const ay = anno.y * targetH;
+    const aw = anno.w * targetW;
+    const rotRad = ((anno.rotation || 0) * Math.PI) / 180;
+
+    if (anno.type === 'text' || anno.type === 'nativeEdit') {
+      const fSize = (anno.fontSize * (cw / 600)) * scale;
+      const fFamily = anno.fontFamily || '"Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif';
+      const fWeight = anno.fontWeight || '600';
+      const align = anno.textAlign || 'left';
+      const lines = (anno.text || '').split('\n');
+      const lineH = fSize * 1.25;
+      const boxH = Math.max(lineH * lines.length + 4 * scale, (anno.h || 0.04) * targetH);
+
+      ctx.save();
+      ctx.translate(ax + aw / 2, ay + boxH / 2);
+      ctx.rotate(rotRad);
+      ctx.font = `${fWeight} ${fSize}px ${fFamily}`;
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = anno.color;
+      ctx.textAlign = align;
+
+      let textX = -aw / 2 + 4 * scale;
+      if (align === 'center') textX = 0;
+      else if (align === 'right') textX = aw / 2 - 4 * scale;
+
+      lines.forEach((line, idx) => {
+        ctx.fillText(line, textX, -boxH / 2 + 2 * scale + idx * lineH);
+      });
+      ctx.restore();
+    } else if ((anno.type === 'image' || anno.type === 'signature') && anno.dataUrl) {
+      const ah = anno.h * targetH;
+      const imgEl = await new Promise((res) => {
+        const im = new Image();
+        im.onload = () => res(im);
+        im.onerror = () => res(null);
+        im.src = anno.dataUrl;
+      });
+      if (imgEl) {
+        ctx.save();
+        ctx.translate(ax + aw / 2, ay + ah / 2);
+        ctx.rotate(rotRad);
+        ctx.drawImage(imgEl, -aw / 2, -ah / 2, aw, ah);
+        ctx.restore();
+      }
+    }
+  }
+
+  pg.thumbUrl = tCanvas.toDataURL('image/jpeg', 0.82);
+  pg.thumbBakedRot = true;
+  const thumbItems = pdfThumbsList.querySelectorAll('.pdf-thumb-item');
+  if (thumbItems[currentPageIdx]) {
+    const imgTag = thumbItems[currentPageIdx].querySelector('.thumb-img-box img');
+    if (imgTag) {
+      imgTag.src = pg.thumbUrl;
+      imgTag.style.transform = 'none';
+    }
+  } else {
+    renderThumbs();
+  }
+}
+
+function renderThumbs() {
+  pdfPageCountBadge.textContent = `共 ${pdfPages.length} 頁`;
+  pdfThumbsList.innerHTML = '';
+
+  pdfPages.forEach((pg, idx) => {
+    const item = document.createElement('div');
+    item.className = 'pdf-thumb-item' + (idx === currentPageIdx ? ' active' : '');
+    item.draggable = true;
+
+    const imgTransform = pg.thumbBakedRot ? 'none' : 'rotate(90deg)';
+
+    item.innerHTML = `
+      <div class="thumb-img-box">
+        <img src="${pg.thumbUrl}" alt="第 ${idx + 1} 頁" style="transform: ${imgTransform};">
+      </div>
+      <div class="thumb-footer">
+        <span>第 ${idx + 1} 頁</span>
+        <div class="thumb-mini-btns">
+          <button type="button" data-act="rot" title="右轉 90°">↻</button>
+          <button type="button" data-act="del" class="del-btn" title="刪除">✕</button>
+        </div>
+      </div>
+    `;
+
+    item.addEventListener('click', async (e) => {
+      const actBtn = e.target.closest('button');
+      if (actBtn) {
+        e.stopPropagation();
+        if (actBtn.dataset.act === 'rot') {
+          pushUndoState();
+          rotatePageData(pg, 90);
+          if (idx === currentPageIdx) {
+            await renderCurrentPage();
+            await updateCurrentPageThumbnail();
+          } else {
+            await renderOffscreenPageThumbnail(pg);
+          }
+          renderThumbs();
+        } else if (actBtn.dataset.act === 'del') {
+          deletePageAt(idx);
+        }
+        return;
+      }
+      currentPageIdx = idx;
+      selectedAnnoId = null;
+      renderThumbs();
+      await renderCurrentPage();
+    });
+
+    item.addEventListener('dragstart', () => { dragThumbIdx = idx; });
+    item.addEventListener('dragover', (e) => { e.preventDefault(); item.classList.add('drag-target'); });
+    item.addEventListener('dragleave', () => item.classList.remove('drag-target'));
+    item.addEventListener('drop', async (e) => {
+      e.preventDefault();
+      item.classList.remove('drag-target');
+      if (dragThumbIdx === null || dragThumbIdx === idx) return;
+      pushUndoState();
+      const moved = pdfPages.splice(dragThumbIdx, 1)[0];
+      pdfPages.splice(idx, 0, moved);
+      currentPageIdx = idx;
+      dragThumbIdx = null;
+      renderThumbs();
+      await renderCurrentPage();
+    });
+
+    pdfThumbsList.appendChild(item);
+  });
+}
+
+async function renderOffscreenPageThumbnail(pg) {
+  const docObj = pdfDocs[pg.docIndex];
+  const pdfjsPage = await docObj.pdfjsDoc.getPage(pg.pageIndex + 1);
+  const totalRot = ((pdfjsPage.rotate || 0) + pg.rotation) % 360;
+  const vp = pdfjsPage.getViewport({ scale: 0.4, rotation: totalRot });
+  const c = document.createElement('canvas');
+  c.width = vp.width;
+  c.height = vp.height;
+  const ctx = c.getContext('2d');
+
+  await renderPageWithoutEditedNativeText(pdfjsPage, vp, ctx, pg);
+
+  const targetW = vp.width;
+  const targetH = vp.height;
+  for (const s of pg.strokes) {
+    if (!s.points || s.points.length < 1) continue;
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = s.color;
+    ctx.lineWidth = s.size * (targetW / 600);
+    if (s.type === 'highlighter') {
+      ctx.globalAlpha = 0.35;
+      ctx.lineWidth = s.size * 2.8 * (targetW / 600);
+    }
+    ctx.beginPath();
+    ctx.moveTo(s.points[0].x * targetW, s.points[0].y * targetH);
+    for (let i = 1; i < s.points.length; i++) {
+      ctx.lineTo(s.points[i].x * targetW, s.points[i].y * targetH);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  for (const anno of pg.annotations) {
+    const ax = anno.x * targetW;
+    const ay = anno.y * targetH;
+    const aw = anno.w * targetW;
+    const rotRad = ((anno.rotation || 0) * Math.PI) / 180;
+    if (anno.type === 'text' || anno.type === 'nativeEdit') {
+      const fSize = anno.fontSize * (targetW / 600);
+      const fFamily = anno.fontFamily || '"Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif';
+      const fWeight = anno.fontWeight || '600';
+      const align = anno.textAlign || 'left';
+      const lines = (anno.text || '').split('\n');
+      const lineH = fSize * 1.25;
+      const boxH = Math.max(lineH * lines.length + 2, (anno.h || 0.04) * targetH);
+      ctx.save();
+      ctx.translate(ax + aw / 2, ay + boxH / 2);
+      ctx.rotate(rotRad);
+      ctx.font = `${fWeight} ${fSize}px ${fFamily}`;
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = anno.color;
+      ctx.textAlign = align;
+      let textX = -aw / 2 + 2;
+      if (align === 'center') textX = 0;
+      else if (align === 'right') textX = aw / 2 - 2;
+      lines.forEach((line, idx) => ctx.fillText(line, textX, -boxH / 2 + 1 + idx * lineH));
+      ctx.restore();
+    } else if ((anno.type === 'image' || anno.type === 'signature') && anno.dataUrl) {
+      const ah = anno.h * targetH;
+      const imgEl = await new Promise((res) => {
+        const im = new Image();
+        im.onload = () => res(im);
+        im.onerror = () => res(null);
+        im.src = anno.dataUrl;
+      });
+      if (imgEl) {
+        ctx.save();
+        ctx.translate(ax + aw / 2, ay + ah / 2);
+        ctx.rotate(rotRad);
+        ctx.drawImage(imgEl, -aw / 2, -ah / 2, aw, ah);
+        ctx.restore();
+      }
+    }
+  }
+
+  pg.thumbUrl = c.toDataURL('image/jpeg', 0.82);
+  pg.thumbBakedRot = true;
+}
+
+async function deletePageAt(idx) {
+  if (pdfPages.length <= 1) {
+    setPdfStatus('至少需保留 1 個頁面。', 'error');
+    setTimeout(() => setPdfStatus(''), 2500);
+    return;
+  }
+  pushUndoState();
+  pdfPages.splice(idx, 1);
+  if (currentPageIdx >= pdfPages.length) currentPageIdx = pdfPages.length - 1;
+  selectedAnnoId = null;
+  renderThumbs();
+  await renderCurrentPage();
+}
+
+document.getElementById('pageRotateLeftBtn').addEventListener('click', async () => {
+  if (!pdfPages.length) return;
+  pushUndoState();
+  rotatePageData(pdfPages[currentPageIdx], 270);
+  renderThumbs();
+  await renderCurrentPage();
+  await updateCurrentPageThumbnail();
+});
+document.getElementById('pageRotateRightBtn').addEventListener('click', async () => {
+  if (!pdfPages.length) return;
+  pushUndoState();
+  rotatePageData(pdfPages[currentPageIdx], 90);
+  renderThumbs();
+  await renderCurrentPage();
+  await updateCurrentPageThumbnail();
+});
+document.getElementById('pageMoveUpBtn').addEventListener('click', async () => {
+  if (currentPageIdx <= 0) return;
+  pushUndoState();
+  const tmp = pdfPages[currentPageIdx];
+  pdfPages[currentPageIdx] = pdfPages[currentPageIdx - 1];
+  pdfPages[currentPageIdx - 1] = tmp;
+  currentPageIdx--;
+  renderThumbs();
+  await renderCurrentPage();
+});
+document.getElementById('pageMoveDownBtn').addEventListener('click', async () => {
+  if (currentPageIdx >= pdfPages.length - 1) return;
+  pushUndoState();
+  const tmp = pdfPages[currentPageIdx];
+  pdfPages[currentPageIdx] = pdfPages[currentPageIdx + 1];
+  pdfPages[currentPageIdx + 1] = tmp;
+  currentPageIdx++;
+  renderThumbs();
+  await renderCurrentPage();
+});
+document.getElementById('pageDeleteBtn').addEventListener('click', () => {
+  if (!pdfPages.length) return;
+  deletePageAt(currentPageIdx);
+});
+
+/* ================= 無遮罩渲染：直接從底層繪圖管線精準移除原始文字（含逐字中心判定，不誤殺相鄰字） ================= */
+function rgbToHex(r, g, b) {
+  return '#' + [r, g, b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+}
+
+function detectOriginalTextColor(ctx, x, y, w, h) {
+  const cw = ctx.canvas.width;
+  const ch = ctx.canvas.height;
+  const x0 = Math.max(0, Math.floor(x));
+  const y0 = Math.max(0, Math.floor(y));
+  const x1 = Math.min(cw - 1, Math.ceil(x + w));
+  const y1 = Math.min(ch - 1, Math.ceil(y + h));
+
+  const pts = [
+    [Math.max(0, x0 - 2), Math.max(0, y0 - 2)],
+    [Math.min(cw - 1, x1 + 2), Math.max(0, y0 - 2)],
+    [Math.max(0, x0 - 2), Math.min(ch - 1, y1 + 2)],
+    [Math.min(cw - 1, x1 + 2), Math.min(ch - 1, y1 + 2)]
+  ];
+  let sr = 0, sg = 0, sb = 0;
+  for (const [px, py] of pts) {
+    const d = ctx.getImageData(px, py, 1, 1).data;
+    sr += d[0]; sg += d[1]; sb += d[2];
+  }
+  const br = Math.round(sr / 4);
+  const bg = Math.round(sg / 4);
+  const bb = Math.round(sb / 4);
+
+  let bestColor = '#000000';
+  let maxDist = 0;
+  const bw = Math.max(1, x1 - x0);
+  const bh = Math.max(1, y1 - y0);
+  if (bw > 0 && bh > 0) {
+    const imgData = ctx.getImageData(x0, y0, bw, bh).data;
+    for (let i = 0; i < imgData.length; i += 4) {
+      if (imgData[i + 3] < 128) continue;
+      const r = imgData[i], g = imgData[i + 1], b = imgData[i + 2];
+      const dist = Math.hypot(r - br, g - bg, b - bb);
+      if (dist > maxDist) {
+        maxDist = dist;
+        bestColor = rgbToHex(r, g, b);
+      }
+    }
+  }
+  return maxDist > 25 ? bestColor : '#000000';
+}
+
+function isGlyphInSuppressedZones(cx, cy, zones) {
+  for (const z of zones) {
+    if (cx >= z.left && cx <= z.right && cy >= z.top && cy <= z.bottom) {
+      return true;
+    }
+  }
+  return false;
+}
+
+async function renderPageWithoutEditedNativeText(pdfjsPage, viewport, baseCtx, pg) {
+  const editedAnnos = pg.annotations.filter(a => a.type === 'nativeEdit' && a.boxNorm);
+  if (editedAnnos.length === 0) {
+    await pdfjsPage.render({ canvasContext: baseCtx, viewport }).promise;
+    return;
+  }
+
+  const cw = viewport.width;
+  const ch = viewport.height;
+  // 每個隱藏熱區僅擴張極小的 1.5px 容差，避免與前後相鄰文字重疊導致誤刪
+  const zones = editedAnnos.map(a => ({
+    left: a.boxNorm.x * cw - 1.5,
+    top: a.boxNorm.y * ch - 1.5,
+    right: (a.boxNorm.x + a.boxNorm.w) * cw + 1.5,
+    bottom: (a.boxNorm.y + a.boxNorm.h) * ch + 1.5
+  }));
+
+  const origFillText = baseCtx.fillText.bind(baseCtx);
+  const origStrokeText = baseCtx.strokeText.bind(baseCtx);
+
+  // 計算字形的幾何中心點（不受頁面旋轉 0°/90°/180°/270° 基線方向影響）
+  function computeGlyphCenter(text, x, y) {
+    const m = baseCtx.getTransform();
+    const metrics = baseCtx.measureText(text || '');
+    const advW = metrics.width || 0;
+    const asc = metrics.actualBoundingBoxAscent || parseFloat(baseCtx.font) * 0.75 || 8;
+    const desc = metrics.actualBoundingBoxDescent || parseFloat(baseCtx.font) * 0.2 || 2;
+    const localCx = x + advW * 0.5;
+    const localCy = y - (asc - desc) * 0.5;
+    return {
+      cx: m.a * localCx + m.c * localCy + m.e,
+      cy: m.b * localCx + m.d * localCy + m.f
+    };
+  }
+
+  baseCtx.fillText = function(text, x, y, maxWidth) {
+    const { cx, cy } = computeGlyphCenter(text, x, y);
+    if (isGlyphInSuppressedZones(cx, cy, zones)) {
+      return;
+    }
+    if (maxWidth !== undefined) return origFillText(text, x, y, maxWidth);
+    return origFillText(text, x, y);
+  };
+
+  baseCtx.strokeText = function(text, x, y, maxWidth) {
+    const { cx, cy } = computeGlyphCenter(text, x, y);
+    if (isGlyphInSuppressedZones(cx, cy, zones)) {
+      return;
+    }
+    if (maxWidth !== undefined) return origStrokeText(text, x, y, maxWidth);
+    return origStrokeText(text, x, y);
+  };
+
+  try {
+    await pdfjsPage.render({ canvasContext: baseCtx, viewport }).promise;
+  } finally {
+    baseCtx.fillText = origFillText;
+    baseCtx.strokeText = origStrokeText;
+  }
+}
+
+async function renderCurrentPage() {
+  if (!pdfPages.length) return;
+  const pg = pdfPages[currentPageIdx];
+  pdfCurrentPageLabel.textContent = `第 ${currentPageIdx + 1} / ${pdfPages.length} 頁`;
+
+  const docObj = pdfDocs[pg.docIndex];
+  const pdfjsPage = await docObj.pdfjsDoc.getPage(pg.pageIndex + 1);
+  const totalRot = ((pdfjsPage.rotate || 0) + pg.rotation) % 360;
+
+  const stageAvailableW = Math.max(320, pdfStagePanel.clientWidth - 36);
+  const baseVp = pdfjsPage.getViewport({ scale: 1, rotation: totalRot });
+  const fitScale = stageAvailableW / baseVp.width;
+  const finalScale = fitScale * userZoomFactor;
+
+  zoomLevelText.textContent = Math.round(userZoomFactor * 100) + '%';
+
+  const viewport = pdfjsPage.getViewport({ scale: finalScale, rotation: totalRot });
+
+  pdfCanvasContainer.style.width = viewport.width + 'px';
+  pdfCanvasContainer.style.height = viewport.height + 'px';
+
+  pdfBaseCanvas.width = viewport.width;
+  pdfBaseCanvas.height = viewport.height;
+  pdfDrawCanvas.width = viewport.width;
+  pdfDrawCanvas.height = viewport.height;
+
+  const baseCtx = pdfBaseCanvas.getContext('2d');
+  await renderPageWithoutEditedNativeText(pdfjsPage, viewport, baseCtx, pg);
+
+  await buildNativeTextLayer(pdfjsPage, viewport, baseCtx, pg);
+
+  redrawStrokes();
+  renderAnnotations();
+  updateLayerInteraction();
+  pg.thumbBakedRot = true;
+}
+
+async function buildNativeTextLayer(pdfjsPage, viewport, baseCtx, pg) {
+  pdfNativeTextLayer.innerHTML = '';
+  const textContent = await pdfjsPage.getTextContent();
+  const cw = viewport.width;
+  const ch = viewport.height;
+
+  textContent.items.forEach((item, idx) => {
+    const str = item.str;
+    if (!str || !str.trim()) return;
+
+    const itemKey = `nt_${idx}`;
+    if (pg.annotations.some(a => a.nativeKey === itemKey)) return;
+
+    const tx = pdfjsLib.Util.transform(viewport.transform, item.transform);
+    const angleRad = Math.atan2(tx[1], tx[0]);
+    const angleDeg = Math.round((angleRad * 180) / Math.PI);
+    const fontHeight = Math.hypot(tx[2], tx[3]);
+    const runLen = Math.max(item.width * viewport.scale, fontHeight * 0.8);
+
+    let boxLeft, boxTop, boxW, boxH;
+    const normDeg = ((angleDeg % 360) + 360) % 360;
+    if (normDeg >= 45 && normDeg < 135) {
+      boxLeft = tx[4] - fontHeight * 0.25;
+      boxTop = tx[5];
+      boxW = fontHeight * 1.15;
+      boxH = runLen;
+    } else if (normDeg >= 225 && normDeg < 315) {
+      boxLeft = tx[4] - fontHeight * 0.85;
+      boxTop = tx[5] - runLen;
+      boxW = fontHeight * 1.15;
+      boxH = runLen;
+    } else if (normDeg >= 135 && normDeg < 225) {
+      boxLeft = tx[4] - runLen;
+      boxTop = tx[5] - fontHeight * 0.25;
+      boxW = runLen;
+      boxH = fontHeight * 1.15;
+    } else {
+      boxLeft = tx[4];
+      boxTop = tx[5] - fontHeight * 0.85;
+      boxW = runLen;
+      boxH = fontHeight * 1.18;
+    }
+
+    const span = document.createElement('div');
+    span.className = 'native-text-span';
+    span.style.left = boxLeft + 'px';
+    span.style.top = boxTop + 'px';
+    span.style.width = Math.max(boxW, 14) + 'px';
+    span.style.height = Math.max(boxH, 14) + 'px';
+    span.title = `點擊直接取代編輯「${str}」`;
+
+    span.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      pushUndoState();
+
+      const detectedTextColor = detectOriginalTextColor(baseCtx, boxLeft, boxTop, boxW, boxH);
+      const normFontSize = Math.max(10, Math.round(fontHeight * (600 / cw)));
+
+      const isVertical = (normDeg >= 45 && normDeg < 135) || (normDeg >= 225 && normDeg < 315);
+      const centerX = boxLeft + boxW / 2;
+      const centerY = boxTop + boxH / 2;
+      const targetW = isVertical ? Math.max(boxH + 24, 60) : Math.max(boxW + 24, 40);
+      const targetH = fontHeight * 1.25;
+      const initLeft = isVertical ? (centerX - targetW / 2) : boxLeft;
+      const initTop = isVertical ? (centerY - targetH / 2) : boxTop;
+
+      const newAnno = {
+        id: 'an_' + Date.now() + '_' + idx,
+        type: 'nativeEdit',
+        nativeKey: itemKey,
+        origStr: str,
+        boxNorm: {
+          x: boxLeft / cw,
+          y: boxTop / ch,
+          w: boxW / cw,
+          h: boxH / ch
+        },
+        pdfTx: item.transform.slice(),
+        pdfWidthPt: item.width,
+        x: Math.max(0, Math.min(0.95, initLeft / cw)),
+        y: Math.max(0, Math.min(0.95, initTop / ch)),
+        w: Math.max(0.06, Math.min(0.96, targetW / cw)),
+        h: targetH / ch,
+        rotation: angleDeg,
+        text: str,
+        color: detectedTextColor,
+        fontSize: normFontSize,
+        fontFamily: pdfFontFamily.value,
+        fontWeight: '600',
+        textAlign: 'left'
+      };
+
+      pg.annotations.push(newAnno);
+      selectedAnnoId = newAnno.id;
+
+      setActiveToolMode('select');
+      await renderCurrentPage();
+      renderAnnotations(newAnno.id, true);
+      await updateCurrentPageThumbnail();
+    });
+
+    pdfNativeTextLayer.appendChild(span);
+  });
+}
+
+/* ================= 畫筆與螢光筆塗鴉 ================= */
+function redrawStrokes() {
+  const ctx = pdfDrawCanvas.getContext('2d');
+  const w = pdfDrawCanvas.width;
+  const h = pdfDrawCanvas.height;
+  ctx.clearRect(0, 0, w, h);
+
+  const pg = pdfPages[currentPageIdx];
+  if (!pg) return;
+
+  for (const s of pg.strokes) {
+    if (!s.points || s.points.length < 1) continue;
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = s.color;
+    ctx.lineWidth = s.size * (w / 600);
+    if (s.type === 'highlighter') {
+      ctx.globalAlpha = 0.35;
+      ctx.lineWidth = s.size * 2.8 * (w / 600);
+    }
+    ctx.beginPath();
+    ctx.moveTo(s.points[0].x * w, s.points[0].y * h);
+    for (let i = 1; i < s.points.length; i++) {
+      ctx.lineTo(s.points[i].x * w, s.points[i].y * h);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+}
+
+function getRelPos(e, el) {
+  const rect = el.getBoundingClientRect();
+  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+  return {
+    x: Math.max(0, Math.min(1, (clientX - rect.left) / rect.width)),
+    y: Math.max(0, Math.min(1, (clientY - rect.top) / rect.height))
+  };
+}
+
+pdfDrawCanvas.addEventListener('pointerdown', (e) => {
+  if (currentMode !== 'pen' && currentMode !== 'highlighter') return;
+  pushUndoState();
+  isDrawing = true;
+  pdfDrawCanvas.setPointerCapture(e.pointerId);
+  const pos = getRelPos(e, pdfDrawCanvas);
+  activeStroke = {
+    type: currentMode,
+    color: pdfToolColor.value,
+    size: Number(pdfStrokeWidth.value) || 4,
+    points: [pos]
+  };
+  pdfPages[currentPageIdx].strokes.push(activeStroke);
+  redrawStrokes();
+});
+pdfDrawCanvas.addEventListener('pointermove', (e) => {
+  if (!isDrawing || !activeStroke) return;
+  const pos = getRelPos(e, pdfDrawCanvas);
+  activeStroke.points.push(pos);
+  redrawStrokes();
+});
+pdfDrawCanvas.addEventListener('pointerup', async () => {
+  if (isDrawing) {
+    isDrawing = false;
+    activeStroke = null;
+    await updateCurrentPageThumbnail();
+  }
+});
+
+/* ================= 加入無框無底色文字 ================= */
+pdfOverlayLayer.addEventListener('click', async (e) => {
+  if (e.target !== pdfOverlayLayer) return;
+  if (currentMode !== 'text') return;
+
+  pushUndoState();
+  const pos = getRelPos(e, pdfOverlayLayer);
+  const fontSize = Math.max(6, Math.min(200, Number(pdfFontSizeInput.value) || 18));
+
+  const anno = {
+    id: 'an_' + Date.now(),
+    type: 'text',
+    x: pos.x,
+    y: pos.y,
+    w: 0.26,
+    h: 0.05,
+    rotation: 0,
+    text: '輸入文字',
+    color: pdfToolColor.value,
+    fontSize,
+    fontFamily: pdfFontFamily.value,
+    fontWeight: pdfFontWeightSelect.value,
+    textAlign: activeTextAlign
+  };
+  pdfPages[currentPageIdx].annotations.push(anno);
+  selectedAnnoId = anno.id;
+  setActiveToolMode('select');
+  renderAnnotations(anno.id, true);
+  await updateCurrentPageThumbnail();
+});
+
+/* ================= 插入圖片與無底色電子簽名 ================= */
+pdfInsertImgInput.addEventListener('change', async () => {
+  const file = pdfInsertImgInput.files[0];
+  if (!file || !pdfPages.length) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = async () => {
+      pushUndoState();
+      const ratio = img.height / img.width;
+      const w = 0.28;
+      const stageRatio = pdfCanvasContainer.clientWidth / pdfCanvasContainer.clientHeight;
+      const anno = {
+        id: 'img_' + Date.now(),
+        type: 'image',
+        x: 0.35,
+        y: 0.35,
+        w,
+        h: w * ratio * stageRatio,
+        rotation: 0,
+        dataUrl: reader.result
+      };
+      pdfPages[currentPageIdx].annotations.push(anno);
+      selectedAnnoId = anno.id;
+      setActiveToolMode('select');
+      renderAnnotations(anno.id);
+      await updateCurrentPageThumbnail();
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+  pdfInsertImgInput.value = '';
+});
+
+const sigModal = document.getElementById('sigModal');
+const sigPadCanvas = document.getElementById('sigPadCanvas');
+const sigCtx = sigPadCanvas.getContext('2d');
+let sigDrawing = false;
+
+document.getElementById('pdfOpenSigBtn').addEventListener('click', () => {
+  sigCtx.clearRect(0, 0, sigPadCanvas.width, sigPadCanvas.height);
+  sigModal.classList.add('open');
+});
+document.getElementById('sigCancelBtn').addEventListener('click', () => sigModal.classList.remove('open'));
+document.getElementById('sigClearBtn').addEventListener('click', () => {
+  sigCtx.clearRect(0, 0, sigPadCanvas.width, sigPadCanvas.height);
+});
+
+function getSigPos(e) {
+  const rect = sigPadCanvas.getBoundingClientRect();
+  return {
+    x: (e.clientX - rect.left) * (sigPadCanvas.width / rect.width),
+    y: (e.clientY - rect.top) * (sigPadCanvas.height / rect.height)
+  };
+}
+sigPadCanvas.addEventListener('pointerdown', (e) => {
+  sigDrawing = true;
+  sigPadCanvas.setPointerCapture(e.pointerId);
+  const p = getSigPos(e);
+  sigCtx.strokeStyle = pdfToolColor.value || '#111827';
+  sigCtx.lineWidth = 3.4;
+  sigCtx.lineCap = 'round';
+  sigCtx.lineJoin = 'round';
+  sigCtx.beginPath();
+  sigCtx.moveTo(p.x, p.y);
+});
+sigPadCanvas.addEventListener('pointermove', (e) => {
+  if (!sigDrawing) return;
+  const p = getSigPos(e);
+  sigCtx.lineTo(p.x, p.y);
+  sigCtx.stroke();
+});
+sigPadCanvas.addEventListener('pointerup', () => { sigDrawing = false; });
+
+document.getElementById('sigConfirmBtn').addEventListener('click', async () => {
+  if (!pdfPages.length) return;
+  pushUndoState();
+  const rawDataUrl = sigPadCanvas.toDataURL('image/png');
+  const currentColor = pdfToolColor.value;
+  const coloredDataUrl = await recolorSignatureDataUrl(rawDataUrl, currentColor);
+
+  const anno = {
+    id: 'sig_' + Date.now(),
+    type: 'signature',
+    x: 0.55,
+    y: 0.72,
+    w: 0.28,
+    h: 0.11,
+    rotation: 0,
+    color: currentColor,
+    rawDataUrl,
+    dataUrl: coloredDataUrl
+  };
+  pdfPages[currentPageIdx].annotations.push(anno);
+  selectedAnnoId = anno.id;
+  sigModal.classList.remove('open');
+  setActiveToolMode('select');
+  renderAnnotations(anno.id);
+  await updateCurrentPageThumbnail();
+});
+
+/* ================= 渲染註解層（完全透明無底色無框線） ================= */
+function syncToolbarToSelected(anno) {
+  if (!anno) return;
+  if (anno.color) pdfToolColor.value = anno.color;
+  if (anno.fontFamily) pdfFontFamily.value = anno.fontFamily;
+  if (anno.fontSize) pdfFontSizeInput.value = Math.round(anno.fontSize);
+  if (anno.fontWeight) pdfFontWeightSelect.value = anno.fontWeight;
+  if (anno.textAlign) {
+    activeTextAlign = anno.textAlign;
+    document.querySelectorAll('[data-text-align]').forEach(b => {
+      b.classList.toggle('active', b.dataset.textAlign === activeTextAlign);
+    });
+  }
+}
+
+function renderAnnotations(forceSelectId = null, autoFocusEdit = false) {
+  if (forceSelectId) selectedAnnoId = forceSelectId;
+  pdfOverlayLayer.innerHTML = '';
+  const pg = pdfPages[currentPageIdx];
+  if (!pg) return;
+
+  const cw = pdfCanvasContainer.clientWidth;
+  const ch = pdfCanvasContainer.clientHeight;
+
+  pg.annotations.forEach(anno => {
+    const isSelected = anno.id === selectedAnnoId;
+    if (isSelected) syncToolbarToSelected(anno);
+
+    const rotDeg = anno.rotation || 0;
+    const el = document.createElement('div');
+    el.className = 'pdf-anno-item' + (isSelected ? ' selected' : '');
+    el.dataset.id = anno.id;
+    el.style.left = (anno.x * cw) + 'px';
+    el.style.top = (anno.y * ch) + 'px';
+    el.style.width = (anno.w * cw) + 'px';
+    el.style.transform = `rotate(${rotDeg}deg)`;
+    if (anno.type === 'image' || anno.type === 'signature') {
+      el.style.height = (anno.h * ch) + 'px';
+    }
+
+    if (anno.type === 'text' || anno.type === 'nativeEdit') {
+      const box = document.createElement('div');
+      box.className = 'pdf-anno-text';
+      box.textContent = anno.text;
+      box.style.color = anno.color;
+      box.style.fontFamily = anno.fontFamily || pdfFontFamily.value;
+      box.style.fontSize = (anno.fontSize * (cw / 600)) + 'px';
+      box.style.fontWeight = anno.fontWeight || '600';
+      box.style.textAlign = anno.textAlign || 'left';
+
+      const enterEditMode = () => {
+        pushUndoState();
+        box.contentEditable = 'true';
+        box.focus();
+        const range = document.createRange();
+        range.selectNodeContents(box);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      };
+
+      el.addEventListener('dblclick', (e) => {
+        e.stopPropagation();
+        enterEditMode();
+      });
+      box.addEventListener('blur', async () => {
+        box.contentEditable = 'false';
+        anno.text = box.textContent;
+        anno.h = el.offsetHeight / ch;
+        await updateCurrentPageThumbnail();
+      });
+      box.addEventListener('input', () => {
+        anno.text = box.textContent;
+        anno.h = el.offsetHeight / ch;
+      });
+
+      el.appendChild(box);
+      if (autoFocusEdit && isSelected) {
+        setTimeout(() => enterEditMode(), 20);
+      }
+    } else if (anno.type === 'image' || anno.type === 'signature') {
+      el.classList.add('pdf-anno-img');
+      const img = document.createElement('img');
+      img.src = anno.dataUrl;
+      el.appendChild(img);
+    }
+
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'anno-ctrl-del';
+    delBtn.textContent = '✕';
+    delBtn.title = '刪除此物件';
+    delBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
+    delBtn.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      pushUndoState();
+      const wasNative = anno.type === 'nativeEdit';
+      pg.annotations = pg.annotations.filter(a => a.id !== anno.id);
+      if (selectedAnnoId === anno.id) selectedAnnoId = null;
+      if (wasNative) await renderCurrentPage();
+      else renderAnnotations();
+      await updateCurrentPageThumbnail();
+    });
+    el.appendChild(delBtn);
+
+    const rotHandle = document.createElement('div');
+    rotHandle.className = 'anno-ctrl-rotate';
+    rotHandle.textContent = '↻';
+    rotHandle.title = '拖曳旋轉角度（按住 Shift 吸附 15°）';
+    rotHandle.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      rotHandle.setPointerCapture(e.pointerId);
+      pushUndoState();
+      const rect = el.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+
+      const onMove = (ev) => {
+        let deg = Math.round((Math.atan2(ev.clientY - cy, ev.clientX - cx) * 180) / Math.PI) + 90;
+        if (ev.shiftKey) deg = Math.round(deg / 15) * 15;
+        anno.rotation = ((deg % 360) + 360) % 360;
+        el.style.transform = `rotate(${anno.rotation}deg)`;
+      };
+      const onUp = async () => {
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        await updateCurrentPageThumbnail();
+      };
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+    });
+    el.appendChild(rotHandle);
+
+    const resizeHandle = document.createElement('div');
+    resizeHandle.className = 'anno-ctrl-resize';
+    resizeHandle.title = '拖曳調整大小（按住 Shift 固定比例縮放）';
+    resizeHandle.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      resizeHandle.setPointerCapture(e.pointerId);
+      pushUndoState();
+      const startX = e.clientX;
+      const startY = e.clientY;
+      const startW = anno.w;
+      const startH = anno.h || 0.05;
+      const startFontSize = anno.fontSize || 18;
+      const aspectRatio = startH / startW;
+
+      const onMove = (ev) => {
+        const dx = (ev.clientX - startX) / cw;
+        const dy = (ev.clientY - startY) / ch;
+        const newW = Math.max(0.04, Math.min(0.96, startW + dx));
+        anno.w = newW;
+        el.style.width = (anno.w * cw) + 'px';
+
+        if (anno.type === 'image' || anno.type === 'signature') {
+          if (ev.shiftKey) {
+            anno.h = Math.max(0.02, Math.min(0.96, newW * aspectRatio));
+          } else {
+            anno.h = Math.max(0.02, Math.min(0.96, startH + dy));
+          }
+          el.style.height = (anno.h * ch) + 'px';
+        } else if (ev.shiftKey && (anno.type === 'text' || anno.type === 'nativeEdit')) {
+          const scaleRatio = newW / startW;
+          anno.fontSize = Math.max(6, Math.min(200, Math.round(startFontSize * scaleRatio)));
+          pdfFontSizeInput.value = anno.fontSize;
+          const textEl = el.querySelector('.pdf-anno-text');
+          if (textEl) textEl.style.fontSize = (anno.fontSize * (cw / 600)) + 'px';
+        }
+        if (anno.type === 'text' || anno.type === 'nativeEdit') {
+          anno.h = el.offsetHeight / ch;
+        }
+      };
+      const onUp = async () => {
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        await updateCurrentPageThumbnail();
+      };
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+    });
+    el.appendChild(resizeHandle);
+
+    el.addEventListener('pointerdown', (e) => {
+      if (e.target.isContentEditable) return;
+      e.stopPropagation();
+      selectedAnnoId = anno.id;
+      syncToolbarToSelected(anno);
+      document.querySelectorAll('.pdf-anno-item').forEach(i => i.classList.remove('selected'));
+      el.classList.add('selected');
+
+      const startX = e.clientX;
+      const startY = e.clientY;
+      const origX = anno.x;
+      const origY = anno.y;
+      let moved = false;
+
+      const onMove = (ev) => {
+        let rawDx = ev.clientX - startX;
+        let rawDy = ev.clientY - startY;
+        if (!moved && (Math.abs(rawDx) > 2 || Math.abs(rawDy) > 2)) {
+          pushUndoState();
+          moved = true;
+        }
+        if (ev.shiftKey) {
+          if (Math.abs(rawDx) > Math.abs(rawDy)) rawDy = 0;
+          else rawDx = 0;
+        }
+        const dx = rawDx / cw;
+        const dy = rawDy / ch;
+        anno.x = Math.max(-0.2, Math.min(0.96, origX + dx));
+        anno.y = Math.max(-0.2, Math.min(0.96, origY + dy));
+        el.style.left = (anno.x * cw) + 'px';
+        el.style.top = (anno.y * ch) + 'px';
+      };
+      const onUp = async () => {
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        if (moved) await updateCurrentPageThumbnail();
+      };
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+    });
+
+    pdfOverlayLayer.appendChild(el);
+    if (anno.type === 'text' || anno.type === 'nativeEdit') {
+      anno.h = el.offsetHeight / ch;
+    }
+  });
+}
+
+/* ================= 方案 B 強化版：完整 PDF Token 狀態機清除原字（支援單行多運算子、cm 矩陣與 Form XObject） ================= */
+function mulPdfMat(m1, m2) {
+  return [
+    m1[0] * m2[0] + m1[1] * m2[2],
+    m1[0] * m2[1] + m1[1] * m2[3],
+    m1[2] * m2[0] + m1[3] * m2[2],
+    m1[2] * m2[1] + m1[3] * m2[3],
+    m1[4] * m2[0] + m1[5] * m2[2] + m2[4],
+    m1[4] * m2[1] + m1[5] * m2[3] + m2[5]
+  ];
+}
+
+function tokenizePdfStream(str) {
+  const tokens = [];
+  let i = 0;
+  const n = str.length;
+
+  while (i < n) {
+    const ch = str[i];
+    if (/\s/.test(ch)) {
+      i++;
+      continue;
+    }
+    if (ch === '%') {
+      while (i < n && str[i] !== '\n' && str[i] !== '\r') i++;
+      continue;
+    }
+    if (ch === '(') {
+      const start = i;
+      let depth = 1;
+      i++;
+      while (i < n && depth > 0) {
+        if (str[i] === '\\') { i += 2; continue; }
+        if (str[i] === '(') depth++;
+        else if (str[i] === ')') depth--;
+        i++;
+      }
+      tokens.push({ type: 'literalStr', raw: str.slice(start, i), start, end: i });
+      continue;
+    }
+    if (ch === '<') {
+      if (str[i + 1] === '<') {
+        tokens.push({ type: 'delim', raw: '<<', start: i, end: i + 2 });
+        i += 2;
+      } else {
+        const start = i;
+        i++;
+        while (i < n && str[i] !== '>') i++;
+        if (i < n) i++;
+        tokens.push({ type: 'hexStr', raw: str.slice(start, i), start, end: i });
+      }
+      continue;
+    }
+    if (ch === '>') {
+      if (str[i + 1] === '>') {
+        tokens.push({ type: 'delim', raw: '>>', start: i, end: i + 2 });
+        i += 2;
+      } else {
+        tokens.push({ type: 'delim', raw: '>', start: i, end: i + 1 });
+        i++;
+      }
+      continue;
+    }
+    if (ch === '[' || ch === ']') {
+      tokens.push({ type: 'delim', raw: ch, start: i, end: i + 1 });
+      i++;
+      continue;
+    }
+    if (ch === '/') {
+      const start = i;
+      i++;
+      while (i < n && !/[\s()<>[\]{}/%]/.test(str[i])) i++;
+      tokens.push({ type: 'name', raw: str.slice(start, i), start, end: i });
+      continue;
+    }
+    const start = i;
+    while (i < n && !/[\s()<>[\]{}/%]/.test(str[i])) i++;
+    const raw = str.slice(start, i);
+    const isNum = /^[-+]?(\d+\.?\d*|\.\d+)$/.test(raw);
+    tokens.push({ type: isNum ? 'num' : 'op', val: isNum ? Number(raw) : raw, raw, start, end: i });
+  }
+  return tokens;
+}
+
+function stripEditedTextFromPdfContentStream(contentStr, nativeAnnos, baseCtm = [1, 0, 0, 1, 0, 0]) {
+  if (!nativeAnnos.length) return contentStr;
+
+  const targets = nativeAnnos.map(a => ({
+    x: a.pdfTx ? a.pdfTx[4] : null,
+    y: a.pdfTx ? a.pdfTx[5] : null,
+    wPt: a.pdfWidthPt || 40
+  }));
+
+  const tokens = tokenizePdfStream(contentStr);
+  const removeRanges = [];
+
+  let ctm = baseCtm.slice();
+  const ctmStack = [];
+  let tm = [1, 0, 0, 1, 0, 0];
+  let tlm = [1, 0, 0, 1, 0, 0];
+  let leading = 0;
+  let fontSize = 12;
+  let horizScale = 1;
+  let operandStack = [];
+
+  for (let idx = 0; idx < tokens.length; idx++) {
+    const tok = tokens[idx];
+
+    if (tok.type !== 'op') {
+      operandStack.push(tok);
+      continue;
+    }
+
+    const op = tok.raw;
+
+    if (op === 'q') {
+      ctmStack.push(ctm.slice());
+    } else if (op === 'Q') {
+      if (ctmStack.length > 0) ctm = ctmStack.pop();
+    } else if (op === 'cm') {
+      if (operandStack.length >= 6) {
+        const m = operandStack.slice(-6).map(t => t.val);
+        ctm = mulPdfMat(m, ctm);
+      }
+    } else if (op === 'BT') {
+      tm = [1, 0, 0, 1, 0, 0];
+      tlm = [1, 0, 0, 1, 0, 0];
+    } else if (op === 'ET') {
+      // 結束文字區塊
+    } else if (op === 'Tf') {
+      if (operandStack.length >= 2) {
+        fontSize = Number(operandStack[operandStack.length - 1].val) || 12;
+      }
+    } else if (op === 'Tz') {
+      if (operandStack.length >= 1) {
+        horizScale = (Number(operandStack[operandStack.length - 1].val) || 100) / 100;
+      }
+    } else if (op === 'TL') {
+      if (operandStack.length >= 1) {
+        leading = Number(operandStack[operandStack.length - 1].val) || 0;
+      }
+    } else if (op === 'Tm') {
+      if (operandStack.length >= 6) {
+        tm = operandStack.slice(-6).map(t => Number(t.val) || 0);
+        tlm = tm.slice();
+      }
+    } else if (op === 'Td' || op === 'TD') {
+      if (operandStack.length >= 2) {
+        const tx = Number(operandStack[operandStack.length - 2].val) || 0;
+        const ty = Number(operandStack[operandStack.length - 1].val) || 0;
+        if (op === 'TD') leading = -ty;
+        tlm = mulPdfMat([1, 0, 0, 1, tx, ty], tlm);
+        tm = tlm.slice();
+      }
+    } else if (op === 'T*') {
+      tlm = mulPdfMat([1, 0, 0, 1, 0, -leading], tlm);
+      tm = tlm.slice();
+    } else if (op === 'Tj' || op === "'" || op === '"' || op === 'TJ') {
+      if (op === "'") {
+        tlm = mulPdfMat([1, 0, 0, 1, 0, -leading], tlm);
+        tm = tlm.slice();
+      } else if (op === '"' && operandStack.length >= 3) {
+        tlm = mulPdfMat([1, 0, 0, 1, 0, -leading], tlm);
+        tm = tlm.slice();
+      }
+
+      const worldTm = mulPdfMat(tm, ctm);
+      const curX = worldTm[4];
+      const curY = worldTm[5];
+
+      let shouldStrip = false;
+      for (const t of targets) {
+        if (t.x !== null && t.y !== null) {
+          const xMin = t.x - 4;
+          const xMax = t.x + Math.max(t.wPt, 6) + 4;
+          if (curX >= xMin && curX <= xMax && Math.abs(curY - t.y) < 6) {
+            shouldStrip = true;
+            break;
+          }
+        }
+      }
+
+      if (shouldStrip && operandStack.length > 0) {
+        let firstArgIdx = operandStack.length - 1;
+        if (op === 'TJ') {
+          for (let k = operandStack.length - 1; k >= 0; k--) {
+            if (operandStack[k].raw === '[') {
+              firstArgIdx = k;
+              break;
+            }
+          }
+        } else if (op === '"' && operandStack.length >= 3) {
+          firstArgIdx = operandStack.length - 3;
+        }
+        removeRanges.push({
+          start: operandStack[firstArgIdx].start,
+          end: tok.end
+        });
+      }
+
+      if (op === 'TJ') {
+        let totalGlyphs = 0;
+        let tjAdjust = 0;
+        for (let k = operandStack.length - 1; k >= 0; k--) {
+          const item = operandStack[k];
+          if (item.raw === '[') break;
+          if (item.type === 'literalStr') totalGlyphs += Math.max(1, item.raw.length - 2);
+          else if (item.type === 'hexStr') totalGlyphs += Math.max(1, (item.raw.length - 2) / 4);
+          else if (item.type === 'num') tjAdjust += item.val;
+        }
+        const approxAdv = (totalGlyphs * 0.55 - tjAdjust / 1000) * fontSize * horizScale;
+        tm = mulPdfMat([1, 0, 0, 1, Math.max(0, approxAdv), 0], tm);
+      } else if (operandStack.length >= 1) {
+        const strTok = operandStack[operandStack.length - 1];
+        const len = strTok.type === 'hexStr'
+          ? Math.max(1, (strTok.raw.length - 2) / 4)
+          : Math.max(1, strTok.raw.length - 2);
+        const approxAdv = len * 0.55 * fontSize * horizScale;
+        tm = mulPdfMat([1, 0, 0, 1, approxAdv, 0], tm);
+      }
+    }
+
+    operandStack = [];
+  }
+
+  if (removeRanges.length === 0) return contentStr;
+
+  removeRanges.sort((a, b) => b.start - a.start);
+  let out = contentStr;
+  for (const r of removeRanges) {
+    out = out.slice(0, r.start) + ' ' + out.slice(r.end);
+  }
+  return out;
+}
+
+function processSingleRawStream(outPdf, ref, streamObj, nativeAnnos, visitedRefs) {
+  const { PDFName, PDFRawStream } = PDFLib;
+  if (!(streamObj instanceof PDFRawStream)) return;
+  const refKey = ref ? ref.toString() : null;
+  if (refKey && visitedRefs.has(refKey)) return;
+  if (refKey) visitedRefs.add(refKey);
+
+  const filter = streamObj.dict.get(PDFName.of('Filter'));
+  const filterStr = filter ? filter.toString() : '';
+  const isFlate = filterStr === '/FlateDecode';
+  if (filter && !isFlate) return;
+
+  try {
+    const rawBytes = streamObj.contents;
+    const inflated = isFlate ? pako.inflate(rawBytes) : rawBytes;
+    const decodedStr = new TextDecoder('latin1').decode(inflated);
+    const modifiedStr = stripEditedTextFromPdfContentStream(decodedStr, nativeAnnos);
+
+    if (modifiedStr !== decodedStr) {
+      const encodedBytes = new Uint8Array(modifiedStr.length);
+      for (let k = 0; k < modifiedStr.length; k++) {
+        encodedBytes[k] = modifiedStr.charCodeAt(k) & 0xff;
+      }
+      const finalBytes = isFlate ? pako.deflate(encodedBytes) : encodedBytes;
+      const newDict = streamObj.dict.clone(outPdf.context);
+      newDict.set(PDFName.of('Length'), outPdf.context.obj(finalBytes.length));
+      const newStream = PDFRawStream.of(newDict, finalBytes);
+      if (ref) {
+        outPdf.context.assign(ref, newStream);
+      }
+    }
+  } catch (e) {
+    console.warn('底層串流解析略過：', e);
+  }
+}
+
+async function removeEditedNativeTextFromPdfPage(outPdf, copiedPage, nativeAnnos) {
+  if (!nativeAnnos.length || !window.pako) return;
+  const { PDFName, PDFArray, PDFDict, PDFRawStream } = PDFLib;
+  const visitedRefs = new Set();
+
+  const contents = copiedPage.node.Contents();
+  if (contents) {
+    const refs = [];
+    if (contents instanceof PDFArray) {
+      for (let i = 0; i < contents.size(); i++) refs.push(contents.get(i));
+    } else {
+      refs.push(copiedPage.node.get(PDFName.of('Contents')));
+    }
+    for (const ref of refs) {
+      const obj = outPdf.context.lookup(ref);
+      processSingleRawStream(outPdf, ref, obj, nativeAnnos, visitedRefs);
+    }
+  }
+
+  function scanResourcesForXObjects(resObj) {
+    const resDict = outPdf.context.lookup(resObj);
+    if (!(resDict instanceof PDFDict)) return;
+    const xobjEntry = resDict.get(PDFName.of('XObject'));
+    const xobjDict = outPdf.context.lookup(xobjEntry);
+    if (!(xobjDict instanceof PDFDict)) return;
+
+    for (const [, valRef] of xobjDict.entries()) {
+      const xobj = outPdf.context.lookup(valRef);
+      if (xobj instanceof PDFRawStream) {
+        const subtype = xobj.dict.get(PDFName.of('Subtype'));
+        if (subtype && subtype.toString() === '/Form') {
+          processSingleRawStream(outPdf, valRef, xobj, nativeAnnos, visitedRefs);
+          const subRes = xobj.dict.get(PDFName.of('Resources'));
+          if (subRes) scanResourcesForXObjects(subRes);
+        }
+      }
+    }
+  }
+
+  const pageRes = copiedPage.node.get(PDFName.of('Resources'));
+  if (pageRes) scanResourcesForXObjects(pageRes);
+}
+
+/* ================= 匯出合成新 PDF（無遮罩、無框線底色） ================= */
+document.getElementById('pdfExportBtn').addEventListener('click', async () => {
+  if (!pdfPages.length) return;
+  const exportBtn = document.getElementById('pdfExportBtn');
+  exportBtn.disabled = true;
+  setPdfStatus('正在合成並匯出 PDF，請稍候…');
+
+  try {
+    const { PDFDocument, degrees } = PDFLib;
+    const outPdf = await PDFDocument.create();
+    const loadedPdfLibs = [];
+
+    for (const d of pdfDocs) {
+      loadedPdfLibs.push(await PDFDocument.load(d.bytes));
+    }
+
+    for (let i = 0; i < pdfPages.length; i++) {
+      const pg = pdfPages[i];
+      const srcDoc = loadedPdfLibs[pg.docIndex];
+      const [copiedPage] = await outPdf.copyPages(srcDoc, [pg.pageIndex]);
+
+      const currentRot = copiedPage.getRotation().angle;
+      const finalRot = (currentRot + pg.rotation) % 360;
+      copiedPage.setRotation(degrees(finalRot));
+      outPdf.addPage(copiedPage);
+
+      const nativeAnnos = pg.annotations.filter(a => a.type === 'nativeEdit');
+      if (nativeAnnos.length > 0) {
+        await removeEditedNativeTextFromPdfPage(outPdf, copiedPage, nativeAnnos);
+      }
+
+      if (pg.strokes.length > 0 || pg.annotations.length > 0) {
+        const { width, height } = copiedPage.getSize();
+        const isSwapped = (finalRot === 90 || finalRot === 270);
+        const visualW = isSwapped ? height : width;
+        const visualH = isSwapped ? width : height;
+
+        const scale = 2.5;
+        const compCanvas = document.createElement('canvas');
+        compCanvas.width = visualW * scale;
+        compCanvas.height = visualH * scale;
+        const ctx = compCanvas.getContext('2d');
+        ctx.clearRect(0, 0, compCanvas.width, compCanvas.height);
+        ctx.scale(scale, scale);
+
+        for (const s of pg.strokes) {
+          if (!s.points || s.points.length < 1) continue;
+          ctx.save();
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.strokeStyle = s.color;
+          ctx.lineWidth = s.size * (visualW / 600);
+          if (s.type === 'highlighter') {
+            ctx.globalAlpha = 0.35;
+            ctx.lineWidth = s.size * 2.8 * (visualW / 600);
+          }
+          ctx.beginPath();
+          ctx.moveTo(s.points[0].x * visualW, s.points[0].y * visualH);
+          for (let k = 1; k < s.points.length; k++) {
+            ctx.lineTo(s.points[k].x * visualW, s.points[k].y * visualH);
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        for (const anno of pg.annotations) {
+          const ax = anno.x * visualW;
+          const ay = anno.y * visualH;
+          const aw = anno.w * visualW;
+          const rotRad = ((anno.rotation || 0) * Math.PI) / 180;
+
+          if (anno.type === 'text' || anno.type === 'nativeEdit') {
+            const fSize = anno.fontSize * (visualW / 600);
+            const fFamily = anno.fontFamily || '"Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif';
+            const fWeight = anno.fontWeight || '600';
+            const align = anno.textAlign || 'left';
+            const lines = (anno.text || '').split('\n');
+            const lineH = fSize * 1.25;
+            const boxH = Math.max(lineH * lines.length + 4, (anno.h || 0.04) * visualH);
+
+            ctx.save();
+            ctx.translate(ax + aw / 2, ay + boxH / 2);
+            ctx.rotate(rotRad);
+            ctx.font = `${fWeight} ${fSize}px ${fFamily}`;
+            ctx.textBaseline = 'top';
+            ctx.fillStyle = anno.color;
+            ctx.textAlign = align;
+
+            let textX = -aw / 2 + 4;
+            if (align === 'center') textX = 0;
+            else if (align === 'right') textX = aw / 2 - 4;
+
+            lines.forEach((line, idx) => {
+              ctx.fillText(line, textX, -boxH / 2 + 2 + idx * lineH);
+            });
+            ctx.restore();
+          } else if ((anno.type === 'image' || anno.type === 'signature') && anno.dataUrl) {
+            const ah = anno.h * visualH;
+            const imgEl = await new Promise((res) => {
+              const im = new Image();
+              im.onload = () => res(im);
+              im.src = anno.dataUrl;
+            });
+            ctx.save();
+            ctx.translate(ax + aw / 2, ay + ah / 2);
+            ctx.rotate(rotRad);
+            ctx.drawImage(imgEl, -aw / 2, -ah / 2, aw, ah);
+            ctx.restore();
+          }
+        }
+
+        const pngBytes = await fetch(compCanvas.toDataURL('image/png')).then(r => r.arrayBuffer());
+        const pngImage = await outPdf.embedPng(pngBytes);
+
+        let drawOpts = { x: 0, y: 0, width: visualW, height: visualH, rotate: degrees(0) };
+        if (finalRot === 90) drawOpts = { x: width, y: 0, width: visualW, height: visualH, rotate: degrees(90) };
+        else if (finalRot === 180) drawOpts = { x: width, y: height, width: visualW, height: visualH, rotate: degrees(180) };
+        else if (finalRot === 270) drawOpts = { x: 0, y: height, width: visualW, height: visualH, rotate: degrees(270) };
+        copiedPage.drawImage(pngImage, drawOpts);
+      }
+    }
+
+    const pdfBytes = await outPdf.save();
+    const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${firstFileName}_edited.pdf`;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+
+    setPdfStatus('PDF 匯出成功！已開始下載。', 'success');
+  } catch (err) {
+    console.error(err);
+    setPdfStatus('匯出失敗：' + (err.message || '請稍後再試'), 'error');
+  } finally {
+    exportBtn.disabled = false;
+  }
+});
 </script>
 </body>
 </html>
