@@ -1,138 +1,168 @@
 {
-  "updated": "2026-12-07T06:55:34Z",
+  "updated": "2026-12-08T10:14:13Z",
   "source": "Google Alerts",
   "sources": [
     {
       "id": "virtual-character",
       "name": "虛擬角色",
-      "count": 9,
+      "count": 5,
       "items": [
         {
-          "title": "\"Why Quit a Perfectly Good Job?\" Mom's Scolding Helps Virtual Comedian Hit 13 Million ...",
-          "link": "https://www.asiae.co.kr/en/article/2026120710563109625",
-          "published": "2026-12-07T02:36:19Z",
-          "summary": "She is building an everyday life and a fictional world around the character so viewers feel close to her as if she were a real person. AI technology ..."
+          "title": "Fortnite: Drake concert draws more than 19 million | heise online",
+          "link": "https://www.heise.de/en/news/Fortnite-Drake-concert-draws-more-than-19-million-11552047.html",
+          "published": "2026-12-07T15:10:04Z",
+          "summary": "Rapper Drake performed a concert in Fortnite as a playable character. (Image: Epic Games / Screnshot: heise medien)."
         },
         {
-          "title": "Major Korean Game Publishers Skip G-Star in Favor of AGF - The Elec Inc.",
-          "link": "https://www.thelec.net/news/articleView.html?idxno=16188",
-          "published": "2026-12-07T00:56:39Z",
-          "summary": "... virtual streamers, IP-based content production and character merchandise. G-Star continues to dwarf AGF in overall scale. According to the G-Star ..."
+          "title": "Curvy GTA siren has hijacked our blokes and killed our sex lives- we can't compete while in ...",
+          "link": "https://www.thesun.co.uk/fabulous/41264253/gta-character-ruined-our-sex-lives/",
+          "published": "2026-12-07T14:26:13Z",
+          "summary": "But while blokes are busy showering virtual character Lucia Caminos with flowers, cash for nail appointments and DIY upgrades, their real-life ..."
         },
         {
-          "title": "Actress Brinda Dixit Meets Her AI Character Nora | Wisevoter",
-          "link": "https://wisevoter.com/world/us/2026/12/07/brinda-dixit-meets-nora-ai",
-          "published": "2026-12-07T00:17:44Z",
-          "summary": "... character and spent hours filming facial expressions for the real-time virtual character. In the reel, Nora AI said she sees a resemblance to ..."
+          "title": "The heartbroken female lead in a Vietnamese music video is not a real person. - Vietnam.vn",
+          "link": "https://www.vietnam.vn/en/nu-chinh-that-tinh-trong-mv-nhac-viet-khong-phai-nguoi-that",
+          "published": "2026-12-07T12:07:35Z",
+          "summary": "TPO - The virtual singer AI/T (Ai Trinh) is the only character in the music video \"The One Who Causes Heartache\" by musician Thai Nguyen, ..."
         },
         {
-          "title": "Brinda Dixit Meets Nora AI, the Character Designed In Her Likeness - Complex",
-          "link": "https://www.complex.com/pop-culture/a/jaelaniturnerwilliams/brinda-dixit-nora-ai-nuance-labs-video",
-          "published": "2026-12-07T00:13:52Z",
-          "summary": "... virtual character. Brinda Dixit came face-toface with the AI character created from her own face and voice. In an Instagram reel posted Sunday ..."
+          "title": "Virtual rookie Ari, debut single 'HINT' music video surpasses 1 million views·TikTok Shorts ...",
+          "link": "https://sports.khan.co.kr/en/article/202612072005007",
+          "published": "2026-12-07T11:11:02Z",
+          "summary": "Based on integrated production capabilities spanning virtual IP planning, character development, music, real-time live, and AI and XR content ..."
         },
         {
-          "title": "This Week in Geek (12/7/2026–12/13/2026) | Twin Cities Geek",
-          "link": "https://twincitiesgeek.com/2026/12/this-week-in-geek-12-7-2026-12-13-2026/",
-          "published": "2026-12-06T20:03:32Z",
-          "summary": "Jump to: In-Person Events Virtual Events Welcome to This Week in Geek, your guide to events of interest to the Minnesota geek community for the ..."
-        },
-        {
-          "title": "Virtual singers and the story of the future of music. - Vietnam.vn",
-          "link": "https://www.vietnam.vn/en/ca-si-ao-va-cau-chuyen-ve-tuong-lai-am-nhac",
-          "published": "2026-12-06T16:06:38Z",
-          "summary": "Technology is increasingly involved in the creative process, production, character building, image development, and music content development across ..."
-        },
-        {
-          "title": "Cover Corporation Invests in Korean Virtual Idol Agency VRECORD - Anime News Network",
-          "link": "https://www.animenewsnetwork.com/news/2026-12-06/cover-corporation-invests-in-korean-virtual-idol-agency-vrecord/.244465",
-          "published": "2026-12-06T14:28:46Z",
-          "summary": "VRECORD produces MW:MEU using a character-rendering pipeline built on Unreal Engine 5. The five-member virtual girl group — consisting of Ji-han ..."
-        },
-        {
-          "title": "Lonely Men Are Turning to Porn Sites To Find Love as Nearly Half Their Chats ... - Fashion Times UK",
-          "link": "https://www.fashiontimes.co.uk/sxxxai-ai-girlfriends-nonsexual-messages-emotional-dependence-1769174",
-          "published": "2026-12-06T13:35:34Z",
-          "summary": "The British adult star's new project allows fans to connect with a virtual version of her without needing her to be online. ... The virtual character is ..."
-        },
-        {
-          "title": "Vietnamese musician develops virtual singer project. - Vietnam.vn",
-          "link": "https://www.vietnam.vn/en/nhac-si-viet-phat-trien-du-an-ca-si-ao",
-          "published": "2026-12-06T11:20:05Z",
-          "summary": "In this trend, musician Thai Nguyen has chosen to develop the AI/T (Ai Trinh) virtual singer project as a recurring character throughout his works."
+          "title": "Drake's Fortnite Concert Draws More Than 19 Million Players, Sets Virtual Performance Record",
+          "link": "https://radioandmusic.com/news-entertainment/drakes-fortnite-concert-draws-more-than-19-million-players-sets-virtual-performance-record/",
+          "published": "2026-12-07T06:32:58Z",
+          "summary": "Using Epic Games' MetaHuman technology, the rapper's digital character recreated his facial expressions and movements, giving audiences an immersive ..."
         }
       ]
     },
     {
       "id": "83tian",
       "name": "八三夭",
-      "count": 11,
+      "count": 20,
       "items": [
         {
-          "title": "「臺北最HIGH新年城-2027跨年晚會」 集結海內外獨家黃金陣容超強卡司一次公開！",
-          "link": "https://life.tw/article/%E8%87%BA%E5%8C%97%E6%9C%80high%E6%96%B0%E5%B9%B4%E5%9F%8E-2027%E8%B7%A8%E5%B9%B4%E6%99%9A%E6%9C%83-%E9%9B%86%E7%B5%90%E6%B5%B7%E5%85%A7%E5%A4%96%E7%8D%A8%E5%AE%B6%E9%BB%83%E9%87%91%E9%99%A3-3252135",
-          "published": "2026-12-07T04:02:43Z",
-          "summary": "YENA憑藉其歌曲《Catch Catch》獲得2026 Melon Music Awards的「最佳女Solo歌手」獎，以及2026MAMA Awards的「最佳女子個人舞蹈表演獎」。 亞洲天團5566和八三夭 ..."
+          "title": "隔30年再穿〈心太軟〉戰袍任賢齊被下令「別再幫朋友買票」 - LIFE 生活網",
+          "link": "https://life.tw/article/%E9%9A%9430%E5%B9%B4%E5%86%8D%E7%A9%BF-%E5%BF%83%E5%A4%AA%E8%BB%9F-%E6%88%B0%E8%A2%8D-%E4%BB%BB%E8%B3%A2%E9%BD%8A%E8%A2%AB%E4%B8%8B%E4%BB%A4-%E5%88%A5%E5%86%8D%E5%B9%AB%E6%9C%8B%E5%8F%8B%E8%B2%B7%E7%A5%A8-3254267",
+          "published": "2026-12-08T07:02:07Z",
+          "summary": "風向轉彎2／采子雙劈重創形象八三夭邀當嘉賓被罵翻. CCTWANT 2026-12-08 06 ... 對此八三夭在受訪時表示他們沒有特別預設立場，認為跟歌迷見面是最重要 ..."
         },
         {
-          "title": "阿信深夜急奔醫院！吉他手墜台傷勢曝光「骨盆裂了」 - 中時新聞網",
-          "link": "https://www.chinatimes.com/realtimenews/20261207001509-260404",
-          "published": "2026-12-07T03:33:55Z",
-          "summary": "... 八三夭阿璞住家超驚人！SJ圭賢一看認了想在台灣買房. 19:392026/12/01. 娛樂. 將中時新聞網. 加入Google偏好來源. 娛樂熱門新聞. 挑戰千年一遇！「H級頂級新人」 ..."
+          "title": "宋祖兒不叫宋祖兒了！官方社群全面改本名「孫凡清」告別20年藝名",
+          "link": "https://star.ettoday.net/news/3285192",
+          "published": "2026-12-08T06:41:51Z",
+          "summary": "采子雙劈翻車「八三夭邀當嘉賓被罵翻」！ 3偷吃藝人遭抵制難翻身. 6小時前 ..."
         },
         {
-          "title": "臺北冬季三大活動熱鬧登場聯手國際IP《威利在哪裡?》 12月來臺北玩翻聖誕迎跨年",
-          "link": "https://www.travel.taipei/zh-tw/news/details/68473",
-          "published": "2026-12-07T02:11:23Z",
-          "summary": "... 三金天王盧廣仲、亞洲天團5566、搖滾天團八三夭、金曲樂團麋先生MIXER、鐵肺天后戴愛玲、金曲歌后孫盛希，以及新生代饒舌代表Gummy B 等重量級陣容輪番登台 ..."
+          "title": "北海道雪地拍到「情侶浪漫求婚」！日網發文急尋主角認證：真的是台灣人 - 民視新聞",
+          "link": "https://www.ftvnews.com.tw/news/detail/2026C08W0194",
+          "published": "2026-12-08T05:44:53Z",
+          "summary": "風向轉彎1／潑油事件後合體黃少谷五熊掀 ..."
         },
         {
-          "title": "「臺北最HIGH新年城-2027跨年晚會」集結海內外獨家黃金陣容超強卡司一次公開！",
-          "link": "https://life.tw/article/%E8%87%BA%E5%8C%97%E6%9C%80high%E6%96%B0%E5%B9%B4%E5%9F%8E-2027%E8%B7%A8%E5%B9%B4%E6%99%9A%E6%9C%83-%E9%9B%86%E7%B5%90%E6%B5%B7%E5%85%A7%E5%A4%96%E7%8D%A8%E5%AE%B6%E9%BB%83%E9%87%91%E9%99%A3-3251878",
-          "published": "2026-12-07T02:04:24Z",
-          "summary": "以代表作《想見你想見你想見你》紅遍亞洲的搖滾天團「八三夭」，對於即將再度站上跨年舞台也相當興奮，兩組團體都期待透過演出與大家度過熱血又難忘的跨年夜。"
+          "title": "孫燕姿戴女兒親手製手環開唱廣州最終場淚灑舞台暖心告白歌迷- 娛樂新聞 - PCHOME NEWS",
+          "link": "https://news.pchome.com.tw/entertainment/m00361/20261208/index-79670240791647361006.html",
+          "published": "2026-12-08T04:50:42Z",
+          "summary": "2026-12-08 | 周刊王. 孫燕姿戴女兒親手製手環開唱廣州最終場淚灑舞台 ... 風向轉彎2／采子雙劈重創形象八三夭邀當嘉賓被罵翻. 7 小時前 · 郭家瑋星國開唱 ..."
         },
         {
-          "title": "「臺北最HIGH新年城-2027跨年晚會」集結海內外獨家黃金陣容超強卡司一次公開！ - 旅奇傳媒",
-          "link": "https://www.tromnimedia.com/Article/Info/8196",
-          "published": "2026-12-07T01:02:08Z",
-          "summary": "... 三金天王盧廣仲、亞洲天團5566、最沸騰搖滾天團八三夭、金曲樂團麋先生MIXER、鐵肺天后戴愛玲、金曲歌后孫盛希、新生代饒舌代表Gummy B 等，邀請大家來臺北 ..."
+          "title": "B.A.D解散21年震撼合體！他家全台擁10間醫院3團員超狂近況曝光 - ETtoday星光雲",
+          "link": "https://star.ettoday.net/news/3285230",
+          "published": "2026-12-08T04:46:40Z",
+          "summary": "采子雙劈翻車「八三夭邀當嘉賓被罵翻」！ 3偷吃藝人遭抵制難翻身. 5小時前 ..."
         },
         {
-          "title": "阿信生日獨自攻蛋！賈永婕高調示愛「五月天沒缺席」不忍質問：好玩嗎 - Yahoo新聞",
-          "link": "https://tw.news.yahoo.com/%E9%98%BF%E4%BF%A1%E7%94%9F%E6%97%A5%E7%8D%A8%E8%87%AA%E6%94%BB%E8%9B%8B-%E4%BA%94%E6%9C%88%E5%A4%A9%E6%B2%92%E7%BC%BA%E5%B8%AD-%E5%A1%9E%E7%88%86%E5%BE%8C%E5%8F%B0-%E4%BB%96%E4%B8%8D%E5%BF%8D%E8%B3%AA%E5%95%8F-%E5%A5%BD%E7%8E%A9%E5%97%8E-105100940.html",
-          "published": "2026-12-06T13:56:50Z",
-          "summary": "祝福他演出圓滿成功。張清芳、邱瓈寬（寬姐）、賈永婕、蕭敬騰、陳綺貞、光良、林俊傑、八三夭等好友也都送上花籃祝賀， ..."
+          "title": "獨／前NCT黃旭熙瘋傳結婚…娶「香港米線千金」 經紀人揭真實現況 - ETtoday星光雲",
+          "link": "https://star.ettoday.net/news/3285265",
+          "published": "2026-12-08T04:25:17Z",
+          "summary": "采子雙劈翻車「八三夭邀當嘉賓被罵翻」！ 3偷吃藝人遭抵制難翻身. 4小時前 ..."
         },
         {
-          "title": "阿信51歲生日攻蛋吐內心話！自問「我憑什麼」想挖地道躲起來少了五月天團員嘆：才知道他們多可貴",
-          "link": "https://www.mirrordaily.news/story/102368",
-          "published": "2026-12-06T12:44:16Z",
-          "summary": "精彩不散場」；林俊傑則巧妙呼應兩人合作的歌曲〈黑暗騎士〉，喊話「加油黑暗騎士！」此外，張清芳、八三夭等歌壇好友也紛紛送花祝賀，其中八三夭更親暱稱呼阿信 ..."
+          "title": "2027跨年去哪玩？全台跨年晚會卡司、地點、時間總整理，北中南東跨年活動一次看| 數位時代",
+          "link": "https://today.line.me/tw/v3/article/gzWEj5p",
+          "published": "2026-12-08T04:16:27Z",
+          "summary": "... 八三夭、孫盛希、麋先生、Gummy B; 跨年煙火：台北101午夜煙火; 入場方式 ... 八三夭、楊乃文、安心亞等。 桃園跨年交通、免費接駁車. 桃園機場捷運將從12 ..."
         },
         {
-          "title": "阿信51歲生日獨自攻蛋！ 五月天成員輪番吐槽...賈永婕也發聲 - ETtoday星光雲",
-          "link": "https://star.ettoday.net/news/3284402",
-          "published": "2026-12-06T11:55:21Z",
-          "summary": "創作現場｜不見不散》，在演藝圈擁有好人緣的他，後台被花籃塞滿，張清芳、林俊傑、蕭敬騰、光良、韋禮安、八三夭、賈永婕及陳綺貞等大咖好友都送花祝賀 ..."
+          "title": "張震嶽「找幾個妹子」挨轟！遭起底已婚有小孩老婆是A-Lin表妹| 音樂| 三立新聞網SETN.COM",
+          "link": "https://www.setn.com/news/1951420",
+          "published": "2026-12-08T04:15:39Z",
+          "summary": "... 采子偷吃好友男友八三夭邀當嘉賓被罵翻. 4小時前 · 五熊潑油合體黃少谷掀回憶殺獲好評. 4小時前 ..."
         },
         {
-          "title": "阿信今晚自己唱！4團員送花籃祝賀冠佑留言吐槽：這樣好玩嗎？ | 音樂",
-          "link": "https://www.nownews.com/news/6898683",
-          "published": "2026-12-06T11:44:04Z",
-          "summary": "蕭敬騰、八三夭、陳綺貞、光良、韋禮安、JJ林俊傑、賈永婕、張清芳等人也都透過花籃祝福個人演唱會成功！"
+          "title": "高雄同志大遊行彩虹飄揚80家友善旅宿打造多元觀光城市 - PCHOME NEWS",
+          "link": "https://news.pchome.com.tw/entertainment/newstaiwandigi/20261208/index-79670116492114279006.html",
+          "published": "2026-12-08T04:04:24Z",
+          "summary": "2026-12-08 | 台灣好報. 高雄同志大遊行彩虹飄揚80家友善旅宿打造多元觀光 ... 風向轉彎2／采子雙劈重創形象八三夭邀當嘉賓被罵翻. (6 小時前). 延伸閱讀 ..."
         },
         {
-          "title": "阿信51歲生日獨攻蛋！賈永婕花籃高調示愛團員竟吐槽：我還要送花… - TVBS新聞",
-          "link": "https://news.tvbs.com.tw/entertainment/music/4061618",
-          "published": "2026-12-06T10:59:01Z",
-          "summary": "現場花籃賀牌星光熠熠，包括張清芳、林俊傑、蕭敬騰、光良、韋禮安、八三夭、賈永婕及陳綺貞等人都紛紛送上祝福。其中台北101董事長賈永婕熱情署名為「愛你 ..."
+          "title": "2027台南好YOUNG》超人力霸王降臨、玉澤演獻唱親子活動、演唱會卡司一次看 - 民報",
+          "link": "https://www.peoplenews.tw/articles/sports-recreation/72111",
+          "published": "2026-12-08T03:36:25Z",
+          "summary": "此外，19日與24日將接力舉辦兩場大型演唱會「南瀛草地音樂會」及「搖滾耶誕演唱會」，集結玉澤演、周湯豪、彭佳慧與八三夭等歌手輪番開唱。 超人力霸王領軍 ..."
         },
         {
-          "title": "桃機暖心快閃！視障鋼琴家黃裕翔獻琴音旅客聽見回家的聲音 - TVBS新聞",
-          "link": "https://news.tvbs.com.tw/local/4061469",
-          "published": "2026-12-06T10:04:02Z",
-          "summary": "八三夭出面解開父女心結完成感人遺願."
+          "title": "吳宣儀現身「臉腫到認不出」 遭疑醫美恢復期發文自嘲：腫成豬樣",
+          "link": "https://star.ettoday.net/news/3284965",
+          "published": "2026-12-08T03:27:07Z",
+          "summary": "采子雙劈翻車「八三夭邀當嘉賓被罵翻」！ 3偷吃藝人遭抵制難翻身. 3小時前 ..."
+        },
+        {
+          "title": "【采子雙劈翻車「八三夭邀當嘉賓被罵翻」！ 3偷吃藝人遭抵制難翻身】 「雙劈」導致形象重創 ...",
+          "link": "https://www.facebook.com/ETtoday/posts/%E9%87%87%E5%AD%90%E9%9B%99%E5%8A%88%E7%BF%BB%E8%BB%8A%E5%85%AB%E4%B8%89%E5%A4%AD%E9%82%80%E7%95%B6%E5%98%89%E8%B3%93%E8%A2%AB%E7%BD%B5%E7%BF%BB-3%E5%81%B7%E5%90%83%E8%97%9D%E4%BA%BA%E9%81%AD%E6%8A%B5%E5%88%B6%E9%9B%A3%E7%BF%BB%E8%BA%AB-%E9%9B%99%E5%8A%88%E5%B0%8E%E8%87%B4%E5%BD%A2%E8%B1%A1%E9%87%8D%E5%89%B5-%E8%B1%AC%E9%A0%AD%E7%9A%AE/1662667299225682/",
+          "published": "2026-12-08T02:51:28Z",
+          "summary": "采子雙劈翻車「八三夭邀當嘉賓被罵翻」！ 3偷吃藝人遭抵制難翻身】 「雙劈」導致形象重創... （#豬頭皮）"
+        },
+        {
+          "title": "Wing Stars新成員在恩、有京初登場！韓籍啦啦隊員SOLO大秀舞藝| LIFE生活網",
+          "link": "https://life.tw/article/wing-stars%E6%96%B0%E6%88%90%E5%93%A1%E5%9C%A8%E6%81%A9-%E6%9C%89%E4%BA%AC%E5%88%9D%E7%99%BB%E5%A0%B4-%E9%9F%93%E7%B1%8D%E5%95%A6%E5%95%A6%E9%9A%8A%E5%93%A1so-3253336",
+          "published": "2026-12-08T02:40:48Z",
+          "summary": "風向轉彎2／采子雙劈重創形象八三夭邀當嘉賓. CTWANT. 風向轉彎2／采子雙劈重創形象八三夭邀當嘉賓被罵翻. 4小時前. 熱門文章. 1. 告五人首度征戰韓國AAA盛典 ..."
+        },
+        {
+          "title": "「抽脂教父」爆醜聞！經紀人帶AV女優整鼻名醫：做愛抵整形費",
+          "link": "https://star.ettoday.net/news/3285024",
+          "published": "2026-12-08T02:26:57Z",
+          "summary": "采子雙劈翻車「八三夭邀當嘉賓被罵翻」！ 3偷吃藝人遭抵制難翻身. 2小時前 ..."
+        },
+        {
+          "title": "黃仁勳眾院遭質詢「主力戰將」起底！《七夜怪談》童星還是哈佛學霸 - LIFE 生活網",
+          "link": "https://life.tw/article/%E9%BB%83%E4%BB%81%E5%8B%B3%E7%9C%BE%E9%99%A2%E9%81%AD%E8%B3%AA%E8%A9%A2-%E4%B8%BB%E5%8A%9B%E6%88%B0%E5%B0%87-%E8%B5%B7%E5%BA%95-%E4%B8%83%E5%A4%9C%E6%80%AA%E8%AB%87-%E7%AB%A5%E6%98%9F-%E9%82%84%E6%98%AF%E5%93%88%E4%BD%9B%E5%AD%B8-3253619",
+          "published": "2026-12-08T02:05:37Z",
+          "summary": "風向轉彎2／采子雙劈重創形象八三夭邀當嘉賓. CTWANT. 風向轉彎2／采子雙劈重創形象八三夭邀當嘉賓被罵翻. 4小時前. 風向轉彎1／潑油事件後合體黃少谷五熊掀回憶 ..."
+        },
+        {
+          "title": "金球獎入圍揭曉！Christopher Nolan《The Odyssey》獲9項提名領跑 - 民視新聞",
+          "link": "https://www.ftvnews.com.tw/news/detail/2026C07W0699",
+          "published": "2026-12-08T01:45:53Z",
+          "summary": "08:24 · 12/10汐止區公所11樓 ..."
+        },
+        {
+          "title": "以色列新政府組閣陷兩難爭取極端正統派免役協議惹議 - 民視新聞",
+          "link": "https://www.ftvnews.com.tw/news/detail/2026C07W0696",
+          "published": "2026-12-08T01:39:22Z",
+          "summary": "08:40 · 棋盤串起每一步，珍珠串聯每 ..."
+        },
+        {
+          "title": "快新聞／「全台第1名縣長」將轉戰立委？驚傳恐披綠袍參加補選在地議員這樣說",
+          "link": "https://www.ftvnews.com.tw/news/detail/2026C07W0474",
+          "published": "2026-12-08T01:37:19Z",
+          "summary": "風向轉彎2／采子雙劈重創形象八三夭邀當 ..."
+        },
+        {
+          "title": "《俠盜獵車手VI》線上模式傳獨立販售開賣首日狂掃近40 億美元引爆關注 - PCHOME NEWS",
+          "link": "https://news.m.pchome.com.tw/science/sunmedia/20261208/index-79669111774148329005.html",
+          "published": "2026-12-08T01:36:03Z",
+          "summary": "2026-12-08 | 商傳媒. 《俠盜獵車手VI》線上模式傳獨立販售開賣首日狂 ... 風向轉彎2／采子雙劈重創形象八三夭邀當嘉賓被罵翻. 4 小時前 · 冬季旅遊怕踩雷 ..."
+        },
+        {
+          "title": "華人廚師遭圍毆身亡！「大咖港星」罕見動怒批紐約市府心痛喊：亞裔需挺身而出 - 四季線上",
+          "link": "https://www.4gtv.tv/article/2026120704000014",
+          "published": "2026-12-08T01:35:44Z",
+          "summary": "風向轉彎1／潑油事件後合體黃少谷五熊掀回憶殺評價大反轉. 2026-12-08 08:32 · 風向轉彎2／采子雙劈重創形象八三夭邀當嘉賓被罵翻. 2026-12-08 08:36. 提示圖."
         }
       ]
     },
@@ -142,124 +172,124 @@
       "count": 20,
       "items": [
         {
-          "title": "兩女童玩爛「脆皮捏捏樂」店家公開訓斥引熱議網民：無家教、未俾錢開包裝都唔啱 - 星島頭條",
-          "link": "https://www.stheadline.com/ohpama/3645186/%E5%85%A9%E5%A5%B3%E7%AB%A5%E7%8E%A9%E7%88%9B%E8%84%86%E7%9A%AE%E6%8D%8F%E6%8D%8F%E6%A8%82%E5%BA%97%E5%AE%B6%E5%85%AC%E9%96%8B%E8%A8%93%E6%96%A5%E5%BC%95%E7%86%B1%E8%AD%B0-%E7%B6%B2%E6%B0%91%E7%84%A1%E5%AE%B6%E6%95%99%E6%9C%AA%E4%BF%BE%E9%8C%A2%E9%96%8B%E5%8C%85%E8%A3%9D%E9%83%BD%E5%94%94%E5%95%B1",
-          "published": "2026-12-07T05:06:31Z",
-          "summary": "近年減壓玩具「捏捏樂」（Squishy）在中小學生界別大行其道，軟綿綿的觸感加上可愛造型，成為不少孩子的心頭好，更是各區「格仔舖」的熱賣商品。"
+          "title": "PLEX Great Saurus「王者基多拉復古橘Ver. 」軟膠模型，昭和感滿滿的亮眼橘色造型登場！",
+          "link": "https://www.toy-people.com/?p=117467",
+          "published": "2026-12-08T08:06:27Z",
+          "summary": "知名玩具廠商PLEX（株式会社プレックス）旗下復刻1970年代POPY（ポピー）公司經典大尺寸軟膠商品的「GreatSaurus」（グレートザウルス）系列推出東寶怪獸 ..."
         },
         {
-          "title": "吉伊卡哇、小八貓、兔兔坐在馬桶上可愛亮相！7-11 12 月9 日推出「Me Time 放鬆時刻」場景 ...",
-          "link": "https://sounova.com/anime/711-chiikawa-me-time",
-          "published": "2026-12-07T04:45:48Z",
-          "summary": "... 款《吉伊卡哇》系列新品，集結吉伊卡哇、小八貓與兔兔的「CHIIKAWA Me Time 放鬆時刻」馬桶場景公仔，以及「滑道遊戲組」與「販賣機遊戲組」兩款玩具。"
+          "title": "好讀周報／從1995年陪我們長大！《玩具總動員5》揭殘酷現實：玩具真的過時了",
+          "link": "https://udn.com/news/story/6904/9924005",
+          "published": "2026-12-08T07:48:51Z",
+          "summary": "電影《玩具總動員5》把熟悉的一群玩具再次召回銀幕，包括永遠少不了的胡迪、巴斯光年，以及一路陪著這個系列走到今天的幾個老朋友。對很多觀眾來說， ..."
         },
         {
-          "title": "丈夫掏槍！ 警對峙、開三槍示警「妻證實玩具槍」大義滅親－民視新聞 - YouTube",
-          "link": "https://www.youtube.com/shorts/MG_ouULQ_mE",
-          "published": "2026-12-07T04:39:06Z",
-          "summary": "丈夫掏槍！ 警對峙、開三槍示警「妻證實玩具槍」大義滅親－民視新聞. 4. 0. Share. Video unavailable. This content isn't available. Skip video."
+          "title": "泰勒絲Taylor Swift 現身《玩具總動員5》座談！談人生陪伴：「即使只走過一段也有意義！」",
+          "link": "https://www.juksy.com/article/157075",
+          "published": "2026-12-08T07:31:37Z",
+          "summary": "泰勒絲（Taylor Swift）近日出席《玩具總動員5》（Toy Story 5）座談會，分享與傑克安東諾夫（Jack Antonoff）合作電影歌曲的心情。談到故事帶給自己的體悟 ..."
         },
         {
-          "title": "台南夫妻失和！夫揚言持槍行兇警連開3槍壓制逮人 - Newtalk新聞",
-          "link": "https://newtalk.tw/news/view/2026-12-07/1075720",
-          "published": "2026-12-07T04:25:01Z",
-          "summary": "警方事後將查扣的長、短槍送交鑑識，確認兩把均為裝填BB彈的玩具槍，並非制式或改造火藥槍枝，所幸整起對峙過程均無任何人員受傷。全案經警方偵詢後，依殺人未遂 ..."
+          "title": "鋼彈玩具『GUNDAM MIXIMIZE』發表「陸戰型鋼彈」、「飛翼鋼彈」兩款新機！",
+          "link": "https://www.toy-people.com/?p=117461",
+          "published": "2026-12-08T07:30:07Z",
+          "summary": "由日本萬代玩具公司推出的《機動戰士鋼彈》主題組裝玩具『GUNDAMMIXIMIZE』系列，發表了兩款新機體「陸戰型鋼彈」、「飛翼鋼彈」預計於2026年12月26日發售的 ..."
         },
         {
-          "title": "波士頓華裔退伍軍人會募捐玩具社區樂助公益 - 大紀元",
-          "link": "https://www.epochtimes.com/b5/26/12/7/n14902438.htm",
-          "published": "2026-12-07T04:22:01Z",
-          "summary": "... 玩具。中華公所捐獻1000美元，由主席雷國輝（左3）交予會長Genie Boland（左5）。（劉景燁/大紀元）. 波士頓. 波士頓華裔退伍軍人會募捐玩具社區樂助公益. 更新 ..."
+          "title": "「Furyu 抽獎Minecraft 毛絨玩具禮盒」將於12 月19 日發售！",
+          "link": "https://saiganak.com/zh/product/minecraft-furyu-kuji-plush-mascot-box/",
+          "published": "2026-12-08T07:16:58Z",
+          "summary": "禮盒內含12 款不同的熱門角色毛絨玩具。 「FuRyu Kuji Minecraft 絨毛玩偶BOX」將於12月19日起陸續. 製品 ..."
         },
         {
-          "title": "醉夫揚言殺妻！ 持長短槍對峙警開3槍示警事後查BB玩具槍 - TVBS新聞",
-          "link": "https://news.tvbs.com.tw/local/4061799",
-          "published": "2026-12-07T04:21:49Z",
-          "summary": "陳男因酒後與妻子爭執，涉嫌持刀恐嚇並持玩具槍與員警對峙，警方已依殺人未遂、妨害公務及恐嚇罪嫌移送偵辦，相關案情仍待後續調查釐清。 TVBS新聞網. 投票 8 天 ..."
+          "title": "慶祝聖誕節12月12日8大道發禮物玩具| 世界新聞網",
+          "link": "https://www.worldjournal.com/wj/story/121390/9927018",
+          "published": "2026-12-08T06:33:40Z",
+          "summary": "美國繁榮華埠總會攜手美國布碌崙(布魯克林)端芬同鄉會共同主辦的的第四屆慶祝聖誕節派玩具及禮物活動將於12日(周六)下午舉行，活動地點是在8大道交65街的大 ..."
         },
         {
-          "title": "丈夫掏槍！ 警對峙、開三槍示警「妻證實玩具槍」大義滅親－民視新聞",
-          "link": "https://www.ftvnews.com.tw/shortvideo/detail/MG_ouULQ_mE",
-          "published": "2026-12-07T04:20:50Z",
-          "summary": "警對峙、開三槍示警「妻證實玩具槍」大義滅親－民視新聞. 2026/12/07 12:14:32. Line; Facebook; Twitter; Share. 其他短影音."
+          "title": "「拼豆」玩具安全隱患不容忽視- 有線寬頻i-CABLE",
+          "link": "https://www.i-cable.com/%E6%96%B0%E8%81%9E%E8%B3%87%E8%A8%8A/%E4%B8%AD%E5%9C%8B%E5%9C%A8%E7%B7%9A/532514/%E6%8B%BC%E8%B1%86-%E7%8E%A9%E5%85%B7%E5%AE%89%E5%85%A8%E9%9A%B1%E6%82%A3%E4%B8%8D%E5%AE%B9%E5%BF%BD%E8%A6%96",
+          "published": "2026-12-08T05:37:00Z",
+          "summary": "【有線新聞】內地興起「拼豆」潮流，但接連發生有人燙傷，或者起火爆炸事件，消防進行模擬測試，發現「拼豆」玩具存在高溫燙傷及觸電風險，提醒不要忽視當中 ..."
         },
         {
-          "title": "丈夫掏槍！ 警對峙、開三槍示警「妻證實玩具槍」大義滅親－民視新聞 - YouTube",
-          "link": "https://www.youtube.com/watch?v=rM3lmyn0O1w",
-          "published": "2026-12-07T04:12:57Z",
-          "summary": "警員到場時緊張萬分，甚至還開槍示警也沒用。最後是妻子說出，丈夫手持的是玩具 ... 警對峙、開三槍示警「妻證實玩具槍」大義滅親－民視新聞. @FTV_News No likes ..."
+          "title": "《夏目友人帳》喵先生矽膠手機殼將於12月上旬起發售! – Collabo Cafe",
+          "link": "https://collabo-cafe.com/zh-hant/events/collabo/natsume-capsule-toy-face-silicone-case-2026/?amp=1",
+          "published": "2026-12-08T05:26:20Z",
+          "summary": "電視動畫《夏目友人帳》的膠囊玩具「夏目友人帳臉型矽膠收納袋」,將由Takara Tomy Arts自2026年12月7日當週起陸續發售。 本系列共5款,將喵先生的各種表情與 ..."
         },
         {
-          "title": "午夜兒童房的賭命桌遊《Midnight Toybox》12 月9 日上Steam 猜錯士兵就掉腦袋",
-          "link": "https://www.ludens.com.tw/midnight-toybox-steam-release-december-9-2026/",
-          "published": "2026-12-07T04:12:24Z",
-          "summary": "玩家在午夜的兒童房裡被戴上特製項圈，和改造過的玩具對弈，輸的一方會被項圈上的刀片切斷脖子。 士兵外表都一樣吃掉才知道是步兵還是炸彈兵. 盤上的士兵看起來 ..."
+          "title": "工商發展處-聖誕節採買旺季到苗縣府提醒民眾留意商品標示",
+          "link": "https://www.miaoli.gov.tw/economic_development/News_Content.aspx?n=1028&sms=9766&s=1025015",
+          "published": "2026-12-08T05:11:21Z",
+          "summary": "聖誕燈飾、玩具怎麼挑？苗栗縣府提醒「購買前10秒看標示」 聖誕節將至，許多家庭開始添購燈串布置家中，也忙著為孩子挑選禮物。苗栗縣政府提醒民眾，選購前 ..."
         },
         {
-          "title": "台南工廠老闆持雙槍嗆殺妻！警開3槍嚇阻不了妻衝上拍掉槍 - 壹蘋新聞網",
-          "link": "https://news.nextapple.com/local/20261207/6114DFCE290CD2608D76E309CD04B385",
-          "published": "2026-12-07T03:40:38Z",
-          "summary": "六分局副分局長蔡佳璋表示，警方事後檢查發現，男子持有的長槍、短槍均為裝填BB彈的玩具槍，並非真槍，全案經警詢後，依殺人未遂、妨害公務及恐嚇等罪嫌，移送 ..."
+          "title": "Womanizer 史上最迷你愉悅玩具SNAP登場！ Womanizer原創Pleasure Air空氣吸啜技術",
+          "link": "https://girlstyle.com/tw/article/552951/womanizer-%E5%8F%B2%E4%B8%8A%E6%9C%80%E8%BF%B7%E4%BD%A0%E6%84%89%E6%82%85%E7%8E%A9%E5%85%B7snap%E7%99%BB%E5%A0%B4%EF%BC%81-womanizer%E5%8E%9F%E5%89%B5pleasure-air%E7%A9%BA%E6%B0%A3%E5%90%B8%E5%95%9C",
+          "published": "2026-12-08T04:39:33Z",
+          "summary": "極致愉悅，超乎想像的小巧. 全球女性性健康領導品牌Womanizer 宣布推出品牌有史以來最迷你的愉悅玩具－SNAP迷你吸吮愉悅器，讓愉悅不受時間與地點限制，隨時 ..."
         },
         {
-          "title": "小孩當然愛玩具昔日台港玩什麼 - YouTube",
-          "link": "https://www.youtube.com/watch?v=jcCTG3uP-GQ",
-          "published": "2026-12-07T03:13:01Z",
-          "summary": "不論是台灣還是香港，也不論你是男生還是女生，都一定會經過一個時期，這個時期就是兒童時期，兒童最愛當然就是玩，說到玩，當然離不開玩具，所以本集《香港 ..."
+          "title": "12月在這裡！拉拉熊x 楚帕丘普斯獎   | San-x網",
+          "link": "https://www.san-x.co.jp/zh-TW/blog/2026-12-post-0708440/",
+          "published": "2026-12-08T04:29:49Z",
+          "summary": "同一類別的相關資訊. 介紹配件毛絨玩具「Kiramekko」的拉拉熊系列！ 2026/12/08. 商品. 角落小夥伴鍵盤點擊器現已從天星座發售！ 2026/12/08. 商品. 介紹來自「 ..."
         },
         {
-          "title": "海港城訂製專屬車仔🏎️ | U Community 社群平台",
-          "link": "https://www.ulifestyle.com.hk/community/detailpost/344b1d84-2781-46f0-9d83-b2c7d7ff8d6b/%E9%A6%99%E6%B8%AF%E6%94%BB%E7%95%A5/Abi%E5%AA%BD%E5%9B%9B%E5%9C%8D%E8%B5%B0/804758",
-          "published": "2026-12-07T02:50:28Z",
-          "summary": "尖沙咀海港城玩具反斗城開設全港首間TOMICA FACTORY，親身體驗自選車身及座椅顏色，現場組裝專屬TOMICA車仔，更有駕駛證紀念冊等精緻配件，是車仔迷必到的 ..."
+          "title": "eBay、亞馬遜禁售AI 玩具，賣家改標「14 歲以上」照樣賣 - 資訊安全",
+          "link": "https://infosecu.technews.tw/2026/12/08/ai-toys-remain-easy-to-buy-despite-efforts-to-keep-them-from-children/",
+          "published": "2026-12-08T04:18:18Z",
+          "summary": "儘管eBay 與亞馬遜（Amazon）近期先後收緊對AI 聊天玩具的銷售規範，這類產品在市場上仍未真正消失。《紐約時報》報導指出，部分會與使用者對話的絨毛玩具與 ..."
         },
         {
-          "title": "能源與運費雙重夾擊美國玩具價格大漲13.2%創半世紀紀錄",
-          "link": "https://life.tw/article/%E8%83%BD%E6%BA%90%E8%88%87%E9%81%8B%E8%B2%BB%E9%9B%99%E9%87%8D%E5%A4%BE%E6%93%8A-%E7%BE%8E%E5%9C%8B%E7%8E%A9%E5%85%B7%E5%83%B9%E6%A0%BC%E5%A4%A7%E6%BC%B2132%E5%89%B5%E5%8D%8A%E4%B8%96%E7%B4%80%E7%B4%80%E9%8C%84-3251953",
-          "published": "2026-12-07T02:36:28Z",
-          "summary": "美國玩具價格在過去十個月內上漲了約13.2%，漲幅約為整體通膨率的三倍。"
+          "title": "桃園小兄妹義賣玩具化愛心！暖捐蘆竹消防救援器材盼幫助更多人 - 記者新聞網",
+          "link": "https://newsdaily.tw/news/w7hsww6xx48",
+          "published": "2026-12-08T04:15:58Z",
+          "summary": "趙姓兄妹的父母十分重視品格與生命教育，趁著整理孩子成長過程汰除的衣物與玩具時，帶著兄妹倆參與二手市集，藉此教導「愛物惜物」與「分享」的觀念，在討論 ..."
         },
         {
-          "title": "能源與運費雙重夾擊美國玩具價格大漲13.2%創半世紀紀錄 - Yahoo股市",
-          "link": "https://tw.stock.yahoo.com/news/%E8%83%BD%E6%BA%90%E8%88%87%E9%81%8B%E8%B2%BB%E9%9B%99%E9%87%8D%E5%A4%BE%E6%93%8A-%E7%BE%8E%E5%9C%8B%E7%8E%A9%E5%85%B7%E5%83%B9%E6%A0%BC%E5%A4%A7%E6%BC%B213-2-%E5%89%B5%E5%8D%8A%E4%B8%96%E7%B4%80%E7%B4%80%E9%8C%84-021640640.html",
-          "published": "2026-12-07T02:34:45Z",
-          "summary": "外媒指出，過去十個月內，美國玩具價格已大幅上漲約13.2%，漲幅約為整體通膨率的三倍之多。若這波漲勢持續到年底，將創下美國約50 年前開始將玩具列為獨立統計 ..."
+          "title": "桃園小兄妹義賣玩具化愛心！暖捐蘆竹消防救援器材盼幫助更多人",
+          "link": "https://life.tw/article/%E6%A1%83%E5%9C%92%E5%B0%8F%E5%85%84%E5%A6%B9%E7%BE%A9%E8%B3%A3%E7%8E%A9%E5%85%B7%E5%8C%96%E6%84%9B%E5%BF%83-%E6%9A%96%E6%8D%90%E8%98%86%E7%AB%B9%E6%B6%88%E9%98%B2%E6%95%91%E6%8F%B4%E5%99%A8%E6%9D%90%E7%9B%BC%E5%B9%AB%E5%8A%A9%E6%9B%B4%E5%A4%9A%E4%BA%BA-3253828",
+          "published": "2026-12-08T04:00:58Z",
+          "summary": "桃園一對年僅2、3歲的趙姓小兄妹，透過義賣二手玩具和衣物所得，捐贈繩索救援器材給蘆竹消防分隊。"
         },
         {
-          "title": "能源與運費雙重夾擊美國玩具價格大漲13.2%創半世紀紀錄 - 獨家報導",
-          "link": "https://www.scooptw.com/sunmedia/564390/%E8%83%BD%E6%BA%90%E8%88%87%E9%81%8B%E8%B2%BB%E9%9B%99%E9%87%8D%E5%A4%BE%E6%93%8A-%E7%BE%8E%E5%9C%8B%E7%8E%A9%E5%85%B7%E5%83%B9%E6%A0%BC%E5%A4%A7%E6%BC%B213-2%E5%89%B5%E5%8D%8A%E4%B8%96%E7%B4%80/",
-          "published": "2026-12-07T02:31:09Z",
-          "summary": "回顧歷史數據，自1990 年代起至COVID-19 疫情前，美國玩具價格每年大多呈現下滑趨勢。即使在2021 年美國整體通膨率飆至7% 之際，當時玩具價格也僅溫和上揚2.2%， ..."
+          "title": "超萌兄妹義賣玩具捐消防器材喊：「想幫助更多人」 童言暖哭消防員 - 中時新聞網",
+          "link": "https://www.chinatimes.com/realtimenews/20261208002211-260402",
+          "published": "2026-12-08T03:51:27Z",
+          "summary": "愛心不分年齡，2、3歲也能成為守護生命的小英雄！桃園市蘆竹區趙姓兄妹在父母陪伴下，將成長過程中不再使用的玩具、衣物拿到二手市集義賣，並將所得全數購置 ..."
         },
         {
-          "title": "能源與運費雙重夾擊美國玩具價格大漲13.2%創半世紀紀錄 - 商傳媒",
-          "link": "https://sunmedia.tw/news/finance/1796596749-%E8%83%BD%E6%BA%90%E8%88%87%E9%81%8B%E8%B2%BB%E9%9B%99%E9%87%8D%E5%A4%BE%E6%93%8A%E3%80%80%E7%BE%8E%E5%9C%8B%E7%8E%A9%E5%85%B7%E5%83%B9%E6%A0%BC%E5%A4%A7%E6%BC%B213.2%25%E5%89%B5%E5%8D%8A%E4%B8%96%E7%B4%80%E7%B4%80%E9%8C%84",
-          "published": "2026-12-07T02:17:59Z",
-          "summary": "美國過去十個月玩具價格大漲約13.2%，漲幅是整體通膨的三倍。由於中東衝突推升油價與海運成本，重創依賴塑膠原料的玩具業，年終玩具價格恐創下半世紀以來 ..."
+          "title": "Chiikawa聯名開心樂園餐玩具12月10日上市，17日推出第二波 - 다이어리포인트",
+          "link": "https://www.diarypoint.com/zh-hant/news/7933/chiikawa-happy-meal-toys-launch-dec-10-with-four-more-on-dec-17",
+          "published": "2026-12-08T03:45:49Z",
+          "summary": "韓國麥當勞將於12月10日推出4款Chiikawa開心樂園餐玩具，12月17日再推出4款。日本過去推出的相關玩具曾在兩天內於多家門市售罄。"
         },
         {
-          "title": "【爸爸都救你3次了】萌娃鑽進玩具廚房卡住沒想到又來第4次XD 影片授權：Threads - Facebook",
-          "link": "https://www.facebook.com/ETtoday/videos/%E7%88%B8%E7%88%B8%E9%83%BD%E6%95%91%E4%BD%A03%E6%AC%A1%E4%BA%86%E8%90%8C%E5%A8%83%E9%91%BD%E9%80%B2%E7%8E%A9%E5%85%B7%E5%BB%9A%E6%88%BF%E5%8D%A1%E4%BD%8F-%E6%B2%92%E6%83%B3%E5%88%B0%E5%8F%88%E4%BE%86%E7%AC%AC4%E6%AC%A1xd/1175477614978436/",
-          "published": "2026-12-06T18:04:46Z",
-          "summary": "A short home video shows a toddler in a yellow long-sleeve onesie interacting with a wooden toy kitchen set. Initially, the child is wedged ..."
+          "title": "桃園小兄妹義賣玩具化愛心！暖捐蘆竹消防救援器材盼幫助更多人",
+          "link": "https://tyenews.com/2026/12/1438857/",
+          "published": "2026-12-08T03:45:32Z",
+          "summary": "桃園市消防局第三大隊蘆竹分隊日前接獲一筆充滿溫度的捐贈案，捐贈者是年僅2、3歲的小兄妹趙栩樂與趙若羽，在父母的引導下，兄妹倆將汰換的玩具與衣物透過 ..."
         },
         {
-          "title": "【爸爸都救你3次了】萌娃鑽進玩具廚房卡住沒想到又來第4次XD 影片授權：Threads／k.ddueun",
-          "link": "https://www.facebook.com/ETtoday/posts/%E7%88%B8%E7%88%B8%E9%83%BD%E6%95%91%E4%BD%A03%E6%AC%A1%E4%BA%86%E8%90%8C%E5%A8%83%E9%91%BD%E9%80%B2%E7%8E%A9%E5%85%B7%E5%BB%9A%E6%88%BF%E5%8D%A1%E4%BD%8F-%E6%B2%92%E6%83%B3%E5%88%B0%E5%8F%88%E4%BE%86%E7%AC%AC4%E6%AC%A1xd-%E5%BD%B1%E7%89%87%E6%8E%88%E6%AC%8Athreadskddueun/1660696872756058/",
-          "published": "2026-12-06T18:04:42Z",
-          "summary": "【爸爸都救你3次了】萌娃鑽進玩具廚房卡住沒想到又來第4次XD 影片授權：Threads／k.ddueun."
+          "title": "兒童安全警報！亞馬遜緊急下架多款AI玩具- 健康新聞 - PCHOME NEWS",
+          "link": "https://news.pchome.com.tw/healthcare/grinews/20261208/index-79669764001482205009.html",
+          "published": "2026-12-08T03:36:23Z",
+          "summary": "隨著年底節慶購物季即將到來，亞馬遜近期正式展開行動，將平台上的多款人工智慧(AI)玩具從網路店面中下架。這項決策主要是為了回應一個由全球兒童專家與慈善 ..."
         },
         {
-          "title": "用AI 小玩具打開新市場Meta 推Muse Charm 期待什麼？ - 國泰證券",
-          "link": "https://www.cathaysec.com.tw/cathaysec/News/nContent.aspx?NewsDate=20261207&CSeqNO=E9923945",
-          "published": "2026-12-06T16:55:12Z",
-          "summary": "用AI 小玩具打開新市場Meta 推Muse Charm 期待什麼？ ... Meta日前開賣首款隨身AI代理硬體「Muse Charm」，定價299美元（約新台幣9,700元），主打無需掏出手機、一 ..."
+          "title": "鋼彈聖衣玩具『GUNDAM CROSS』新作「夏亞＆專用薩克」、「迪歐＆死神鋼彈」情報公開！",
+          "link": "https://www.toy-people.com/?p=117460",
+          "published": "2026-12-08T03:22:58Z",
+          "summary": "由日本萬代玩具公司推出的《機動戰士鋼彈》主題換裝玩具『GUNDAMCROSS』系列，正式發表了最新商品「夏亞・阿茲納布爾＆夏亞專用薩克」、「迪歐・麥斯威爾＆ ..."
         },
         {
-          "title": "痛失白曉燕是生意挾怨報復? 白冰冰批酸民造謠喊告| 民視新聞網 - LINE TODAY",
-          "link": "https://today.line.me/tw/v3/article/PGYWDY7",
-          "published": "2026-12-06T16:32:17Z",
-          "summary": "娛樂中心／綜合報導白冰冰痛失愛女，但坊間卻不斷傳聞，說她跟人合夥開電動玩具店，因為金錢糾紛，才會被挾怨報復，她上podcast節目也駁斥此..."
+          "title": "兒童安全警報！亞馬遜緊急下架多款AI玩具| 草根影響力新視野",
+          "link": "https://grinews.com/news/?p=222515",
+          "published": "2026-12-08T02:48:11Z",
+          "summary": "看似無害的會說話泰迪熊，可能使用原為成人設計的AI 模型，與孩子談論性、自我傷害，甚至建議點火柴。亞馬遜在專家施壓後下架多款玩具，但類似商品仍在其他 ..."
         }
       ]
     }
