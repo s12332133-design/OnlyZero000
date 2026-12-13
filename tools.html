@@ -288,6 +288,7 @@
       background: transparent !important;
       border: none !important;
     }
+    .pdf-anno-text.native-edit-text { padding:0; }
     .pdf-anno-text[contenteditable="true"] { cursor: text; background: transparent !important; }
     .pdf-anno-img { background: transparent !important; border: none !important; }
     .pdf-anno-img img { display: block; width: 100%; height: 100%; pointer-events: none; background: transparent; }
@@ -301,6 +302,126 @@
     .pdf-anno-item:hover .anno-ctrl-resize,
     .pdf-anno-item.selected .anno-ctrl-rotate,
     .pdf-anno-item:hover .anno-ctrl-rotate { display: flex; }
+
+
+    /* ── Acrobat-style PDF workspace ── */
+    .shortcut-chips { display:block; margin-top:.45rem; color:var(--text-muted); }
+    kbd { font-family:inherit; font-size:.72rem; background:#fff; border:1px solid rgba(26,63,151,.25); border-bottom-width:2px; border-radius:5px; padding:.05rem .32rem; color:var(--blue); }
+    body.pdf-editing .page-header, body.pdf-editing .tool-switcher, body.pdf-editing footer,
+    body.pdf-editing #panel-pdf .section-title, body.pdf-editing #panel-pdf .tool-note { display:none; }
+    body.pdf-editing main.container { max-width:min(1680px,98.5vw); padding:0 .55rem; }
+    body.pdf-editing nav { margin-bottom:.55rem; padding:.45rem 0; }
+    body.pdf-editing #panel-pdf .card { padding:.6rem; border-radius:16px; }
+    body.pdf-editing #panel-pdf section { margin-bottom:.4rem; }
+    #pdfStatusMsg { margin-top:.35rem; min-height:0; }
+    #pdfStatusMsg:empty { display:none; }
+    .pdf-workspace.show { display:flex; flex-direction:column; gap:.55rem; margin-top:0; }
+    .pdf-top-bar { margin:0; padding:.45rem .6rem; background:#fff; border:1px solid rgba(26,63,151,.14); border-radius:12px; box-shadow:0 2px 10px rgba(26,63,151,.06); flex-wrap:nowrap; }
+    .pdf-doc-identity { display:flex; align-items:center; gap:.6rem; min-width:0; flex:1 1 auto; }
+    .pdf-file-badge { flex:0 0 auto; background:#d92d20; color:#fff; font-size:.68rem; font-weight:800; letter-spacing:.06em; padding:.32rem .42rem; border-radius:6px; }
+    .pdf-doc-meta { display:flex; flex-direction:column; min-width:0; line-height:1.25; }
+    #pdfDocName { color:#172b52; font-size:.92rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:34vw; }
+    #pdfPageCountBadge { font-size:.74rem; color:var(--text-muted); font-weight:600; }
+    .pdf-top-actions { flex-wrap:nowrap; }
+    .pdf-top-actions .btn { white-space:nowrap; }
+    .command-btn { background:transparent; border:1px solid transparent; color:#344054; }
+    .command-btn:hover:not(:disabled) { background:rgba(26,63,151,.07); transform:none; }
+    body.pdf-dirty #pdfExportBtn { position:relative; }
+    body.pdf-dirty #pdfExportBtn::after { content:""; position:absolute; top:6px; right:8px; width:8px; height:8px; border-radius:50%; background:var(--yellow); border:1.5px solid #fff; }
+    .pdf-app-shell { display:grid; grid-template-columns:80px 172px minmax(0,1fr) 252px; gap:.55rem; align-items:stretch; height:calc(100dvh - 205px); min-height:540px; }
+    body.pdf-editing .pdf-app-shell { height:calc(100dvh - 172px); }
+    .pdf-app-shell.thumbs-hidden { grid-template-columns:80px minmax(0,1fr) 252px; }
+    .pdf-app-shell.thumbs-hidden .pdf-thumbs-wrap { display:none; }
+    .pdf-tool-rail { background:#fff; border:1px solid rgba(26,63,151,.13); border-radius:14px; padding:.5rem .4rem; display:flex; flex-direction:column; gap:.18rem; overflow-y:auto; }
+    .rail-label { font-size:.66rem; font-weight:800; letter-spacing:.14em; color:#98a2b3; text-align:center; margin:.35rem 0 .15rem; }
+    .rail-divider { height:1px; background:rgba(26,63,151,.12); margin:.45rem .3rem; }
+    .rail-spacer { flex:1; }
+    .pdf-tool-rail .tool-mode-btn { flex-direction:column; gap:.12rem; width:100%; min-height:56px; padding:.42rem .15rem; border-color:transparent; background:transparent; color:#475467; font-size:.72rem; border-radius:10px; }
+    .pdf-tool-rail .tool-mode-btn .tool-icon { font-size:1.18rem; line-height:1; font-weight:700; }
+    .pdf-tool-rail .tool-mode-btn:hover { background:rgba(26,63,151,.06); color:var(--blue); }
+    .pdf-tool-rail .tool-mode-btn.active { background:rgba(26,63,151,.11); color:var(--blue); border-color:rgba(26,63,151,.22); box-shadow:inset 3px 0 0 var(--blue); }
+    .pdf-thumbs-wrap { background:#f8fafc; border:1px solid rgba(26,63,151,.13); border-radius:14px; display:flex; flex-direction:column; min-height:0; overflow:hidden; }
+    .panel-head { display:flex; align-items:baseline; justify-content:space-between; gap:.5rem; padding:.65rem .75rem .45rem; }
+    .panel-head h3 { font-size:.86rem; color:#172b52; }
+    .panel-head span { font-size:.68rem; color:#98a2b3; }
+    .pdf-thumbs-panel { flex:1; max-height:none; min-height:0; border:none; border-radius:0; background:transparent; padding:.35rem .65rem .75rem; }
+    .pdf-thumb-item { border-radius:8px; padding:.35rem; }
+    .pdf-thumb-item.active { border-color:var(--blue); box-shadow:0 0 0 2px rgba(97,185,221,.35); }
+    .pdf-stage-wrap { position:relative; min-width:0; min-height:0; display:flex; }
+    .pdf-stage-panel { flex:1; max-height:none; min-height:0; padding:0; display:block; overflow:auto; background:#d9e0ec; border:1px solid rgba(26,63,151,.16); border-radius:14px; box-shadow:inset 0 1px 8px rgba(23,43,82,.12); }
+    .stage-scroll { min-height:100%; display:flex; flex-direction:column; align-items:safe center; padding:26px 26px 92px; }
+    .canvas-container { margin:auto; border-radius:2px; box-shadow:0 10px 34px rgba(23,43,82,.28), 0 2px 8px rgba(23,43,82,.18); }
+    .mode-hint { position:absolute; top:12px; left:12px; z-index:25; max-width:min(400px,56%); background:rgba(255,255,255,.94); border:1px solid rgba(26,63,151,.16); color:#344054; font-size:.78rem; font-weight:600; line-height:1.45; padding:.42rem .65rem; border-radius:999px; box-shadow:0 4px 16px rgba(23,43,82,.14); pointer-events:none; }
+    .mode-hint strong { color:var(--blue); }
+    .pdf-search-bar { position:absolute; top:12px; right:12px; z-index:30; display:flex; align-items:center; gap:.35rem; background:#fff; border:1px solid rgba(26,63,151,.2); border-radius:999px; padding:.32rem .45rem; box-shadow:0 8px 24px rgba(23,43,82,.2); }
+    .pdf-search-bar[hidden] { display:none; }
+    .pdf-search-bar input { border:none; outline:none; font-family:inherit; font-size:.86rem; width:170px; color:#172b52; padding-left:.45rem; }
+    .pdf-search-bar button { border:none; background:rgba(26,63,151,.07); color:var(--blue); width:28px; height:28px; border-radius:50%; cursor:pointer; font-weight:700; }
+    .pdf-search-bar button:hover { background:rgba(26,63,151,.15); }
+    #pdfSearchCount { font-size:.72rem; color:var(--text-muted); white-space:nowrap; }
+    .native-text-span.search-hit { background:rgba(244,210,31,.55); outline:1.5px solid rgba(214,164,0,.8); }
+    .floating-toolbar { position:absolute; left:50%; bottom:14px; transform:translateX(-50%); z-index:25; display:flex; align-items:center; gap:.28rem; background:rgba(255,255,255,.97); border:1px solid rgba(26,63,151,.18); border-radius:999px; padding:.34rem .5rem; box-shadow:0 10px 28px rgba(23,43,82,.22); white-space:nowrap; max-width:calc(100% - 20px); overflow-x:auto; }
+    .floating-toolbar button { border:none; background:transparent; color:var(--blue); font-family:inherit; font-weight:700; font-size:.82rem; min-width:30px; height:30px; padding:0 .42rem; border-radius:999px; cursor:pointer; }
+    .floating-toolbar button:hover:not(:disabled) { background:rgba(26,63,151,.09); }
+    .floating-toolbar button:disabled { opacity:.32; cursor:not-allowed; }
+    .floating-toolbar .tb-divider { width:1px; height:20px; background:rgba(26,63,151,.16); margin:0 .18rem; flex:0 0 auto; }
+    .page-jump { display:inline-flex; align-items:center; gap:.28rem; font-size:.8rem; color:var(--text-muted); font-weight:600; }
+    #pdfPageJumpInput { width:46px; text-align:center; font-family:inherit; font-size:.84rem; font-weight:700; color:var(--blue); border:1px solid rgba(26,63,151,.22); border-radius:7px; padding:.2rem .15rem; outline:none; }
+    #zoomLevelText { min-width:46px; text-align:center; font-size:.8rem; font-weight:700; color:#344054; }
+    #pdfZoomSelect { font-family:inherit; font-size:.78rem; color:var(--blue); border:1px solid rgba(26,63,151,.2); border-radius:999px; padding:.26rem .35rem; background:#fff; cursor:pointer; outline:none; }
+    .pdf-props-panel { background:#fff; border:1px solid rgba(26,63,151,.13); border-radius:14px; padding:.85rem; overflow-y:auto; min-height:0; }
+    .pdf-props-panel h3 { font-size:.95rem; color:#172b52; line-height:1.35; }
+    #pdfPropsHint { font-size:.78rem; color:var(--text-muted); line-height:1.55; margin:.25rem 0 .8rem; }
+    .props-section { border-top:1px solid rgba(26,63,151,.1); padding:.75rem 0; display:flex; flex-direction:column; gap:.65rem; }
+    .props-section:first-of-type { border-top:none; padding-top:0; }
+    .props-section > h4 { font-size:.72rem; letter-spacing:.1em; color:#98a2b3; }
+    #textPropsCluster { display:flex; flex-direction:column; gap:.65rem; align-items:stretch; }
+    .pdf-props-panel .tool-prop-group { display:flex; flex-direction:column; align-items:stretch; gap:.28rem; font-size:.76rem; }
+    .pdf-props-panel .tool-prop-group select, .pdf-props-panel .tool-prop-group input[type="number"] { width:100%; padding:.42rem .5rem; border-radius:8px; font-size:.84rem; }
+    .props-row { display:grid; grid-template-columns:1fr 1fr; gap:.55rem; }
+    .segmented { display:grid; grid-template-columns:repeat(3,1fr); gap:.3rem; }
+    .segmented .tool-mode-btn { padding:.38rem .2rem; }
+    .align-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:.28rem; }
+    .align-grid .tool-mode-btn { padding:.36rem 0; min-width:0; }
+    .color-row { display:flex; align-items:center; gap:.55rem; }
+    .color-row input[type="color"] { width:42px; height:34px; }
+    .swatches { display:flex; gap:.34rem; flex-wrap:wrap; }
+    .swatch { width:24px; height:24px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px rgba(23,43,82,.22); cursor:pointer; padding:0; }
+    .swatch:hover { transform:scale(1.12); }
+    .object-actions { display:grid; grid-template-columns:1fr 1fr; gap:.45rem; }
+    .object-actions button, .page-actions button { font-family:inherit; font-size:.8rem; font-weight:700; color:var(--blue); background:rgba(26,63,151,.06); border:1px solid rgba(26,63,151,.15); border-radius:9px; padding:.45rem .35rem; cursor:pointer; }
+    .object-actions button:hover:not(:disabled), .page-actions button:hover { background:rgba(26,63,151,.12); }
+    .object-actions button:disabled { opacity:.38; cursor:not-allowed; }
+    .page-actions { display:grid; grid-template-columns:1fr 1fr; gap:.45rem; }
+    .page-actions .danger { color:#c0392b; grid-column:1/-1; }
+    .shortcut-list { font-size:.74rem; color:var(--text-muted); line-height:2; }
+    .pdf-anno-item.selected { outline:2px solid var(--cyan); outline-offset:1px; }
+    .pdf-stage-panel.hand-mode, .pdf-stage-panel.hand-mode .canvas-container { cursor:grab; }
+    .pdf-stage-panel.hand-mode.panning, .pdf-stage-panel.hand-mode.panning .canvas-container { cursor:grabbing; }
+    button:focus-visible, input:focus-visible, select:focus-visible, label.tool-mode-btn:focus-within { outline:2px solid var(--cyan); outline-offset:2px; }
+    @media (max-width:1180px) {
+      .pdf-app-shell { grid-template-columns:72px 148px minmax(0,1fr) 222px; }
+      .pdf-app-shell.thumbs-hidden { grid-template-columns:72px minmax(0,1fr) 222px; }
+      #pdfDocName { max-width:22vw; }
+    }
+    @media (max-width:900px) {
+      .pdf-app-shell, .pdf-app-shell.thumbs-hidden { grid-template-columns:66px minmax(0,1fr) 205px; }
+      .pdf-thumbs-wrap { display:none; }
+      .pdf-app-shell:not(.thumbs-hidden) .pdf-thumbs-wrap { display:flex; position:fixed; z-index:60; left:82px; top:118px; bottom:18px; width:176px; box-shadow:0 16px 40px rgba(23,43,82,.28); }
+      .pdf-top-bar { flex-wrap:wrap; }
+      .pdf-doc-identity { flex-basis:100%; }
+      #pdfDocName { max-width:70vw; }
+    }
+    @media (max-width:680px) {
+      .pdf-app-shell, .pdf-app-shell.thumbs-hidden { grid-template-columns:58px minmax(0,1fr); height:auto; min-height:0; }
+      .pdf-stage-wrap { min-height:62dvh; }
+      .pdf-props-panel { grid-column:1/-1; max-height:300px; }
+      .pdf-tool-rail .tool-mode-btn { min-height:50px; font-size:.66rem; }
+      .mode-hint { display:none; }
+      .stage-scroll { padding:16px 12px 86px; }
+      .pdf-search-bar input { width:110px; }
+      .pdf-top-actions .btn .btn-label { display:none; }
+    }
 
     .sig-modal { display: none; position: fixed; inset: 0; background: rgba(13, 27, 58, 0.55); backdrop-filter: blur(4px); z-index: 300; align-items: center; justify-content: center; padding: 1rem; }
     .sig-modal.open { display: flex; }
@@ -459,7 +580,8 @@
         <div class="card">
           <h2 class="section-title">PDF 檢視編輯器</h2>
           <p class="tool-note">
-            支援 <strong>無遮罩直接取代 PDF 原檔文字（自動移除底層原始字串，不疊加色塊與框線）</strong>、<strong>獨立字型／字級／粗細設定</strong>、<strong>文字與畫面物件對齊</strong>、<strong>Ctrl+Z 復原</strong>，以及 <strong>Shift 固定比例縮放與正交移動</strong>。
+            像桌面 PDF 編輯器一樣操作：開啟檔案後，左側選工具、中間編輯頁面、右側調整屬性。支援<strong>直接改原檔文字</strong>、加入文字／圖片／簽名、畫筆與螢光筆、搜尋、頁面整理，全部在瀏覽器本地處理。
+            <span class="shortcut-chips"><kbd>Ctrl/⌘ O</kbd> 開啟　<kbd>Ctrl/⌘ S</kbd> 下載　<kbd>Ctrl/⌘ F</kbd> 搜尋　<kbd>Ctrl/⌘ Z</kbd> 復原</span>
           </p>
 
           <div class="dropzone" id="pdfDropzone">
@@ -480,48 +602,105 @@
 
           <div class="pdf-workspace" id="pdfWorkspace">
             <div class="pdf-top-bar">
-              <div class="pdf-top-actions">
-                <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
-                  ＋ 合併 / 追加 PDF
+              <div class="pdf-doc-identity">
+                <span class="pdf-file-badge" aria-hidden="true">PDF</span>
+                <span class="pdf-doc-meta">
+                  <strong id="pdfDocName">尚未開啟檔案</strong>
+                  <span id="pdfPageCountBadge">共 0 頁</span>
+                </span>
+              </div>
+              <div class="pdf-top-actions" aria-label="檔案操作">
+                <button type="button" class="btn btn-sm command-btn" id="pdfUndoBtn" disabled title="復原 (Ctrl/⌘ Z)">↶ <span class="btn-label">復原</span></button>
+                <button type="button" class="btn btn-sm command-btn" id="pdfRedoBtn" disabled title="重做 (Ctrl/⌘ Shift Z)">↷ <span class="btn-label">重做</span></button>
+                <label class="btn btn-sm command-btn" style="cursor:pointer;" title="把其他 PDF 的頁面加到目前文件後面">
+                  ＋ <span class="btn-label">合併 PDF</span>
                   <input type="file" id="pdfAppendInput" accept="application/pdf,.pdf" multiple style="display:none;">
                 </label>
-                <button type="button" class="btn btn-secondary btn-sm" id="pdfUndoBtn" disabled title="復原上一步驟 (Ctrl+Z / Cmd+Z)">↩️ 復原 (Ctrl+Z)</button>
-                <button type="button" class="btn btn-secondary btn-sm" id="pdfResetBtn">清空重來</button>
+                <button type="button" class="btn btn-sm command-btn pdf-search-toggle" title="搜尋文字 (Ctrl/⌘ F)">🔍 <span class="btn-label">搜尋</span></button>
               </div>
               <div class="pdf-top-actions">
-                <span style="font-size:0.85rem; color:var(--text-muted); font-weight:600;" id="pdfPageCountBadge">共 0 頁</span>
-                <button type="button" class="btn btn-download btn-sm" id="pdfExportBtn">⬇ 匯出下載 PDF</button>
+                <button type="button" class="btn btn-sm command-btn" id="pdfResetBtn" title="關閉目前文件，回到開啟畫面">關閉檔案</button>
+                <button type="button" class="btn btn-download btn-sm" id="pdfExportBtn" title="下載編輯後的 PDF (Ctrl/⌘ S)">⬇ 下載 PDF</button>
               </div>
             </div>
 
-            <div class="pdf-toolbar">
-              <div class="toolbar-row">
-                <button type="button" class="tool-mode-btn active" data-mode="select" title="選取、移動或旋轉物件（按住 Shift 可水平/垂直移動或等比例縮放）">✋ 選取/移動</button>
-                <button type="button" class="tool-mode-btn" data-mode="editNative" title="直接點擊 PDF 既有文字進行無遮罩取代編輯，自動移除原字並保留原色與旋轉角度">📝 編輯原檔文字</button>
-                <button type="button" class="tool-mode-btn" data-mode="text" title="點擊頁面新增無底色無框線文字">T 加入文字</button>
-                <button type="button" class="tool-mode-btn" data-mode="pen" title="自由手繪畫筆">✏️ 畫筆</button>
-                <button type="button" class="tool-mode-btn" data-mode="highlighter" title="半透明螢光筆">🖍️ 螢光筆</button>
-                <label class="tool-mode-btn" style="cursor:pointer;" title="插入 PNG/JPG 圖片">
-                  🖼️ 插入圖片
+            <div class="pdf-app-shell" id="pdfAppShell">
+              <nav class="pdf-tool-rail" aria-label="PDF 編輯工具">
+                <span class="rail-label">編輯</span>
+                <button type="button" class="tool-mode-btn active" data-mode="select" title="選取工具 (V)：點選、移動、縮放物件；雙擊原檔文字可直接編輯"><span class="tool-icon">↖</span><span>選取</span></button>
+                <button type="button" class="tool-mode-btn" data-mode="editNative" title="編輯文字 (E)：點一下 PDF 原有文字就能改"><span class="tool-icon">✎</span><span>改文字</span></button>
+                <button type="button" class="tool-mode-btn" data-mode="text" title="加入文字 (T)：在頁面上點一下放置文字"><span class="tool-icon">T</span><span>加文字</span></button>
+                <button type="button" class="tool-mode-btn" data-mode="pen" title="畫筆 (P)：自由手繪"><span class="tool-icon">✏️</span><span>畫筆</span></button>
+                <button type="button" class="tool-mode-btn" data-mode="highlighter" title="螢光筆 (M)：半透明標記"><span class="tool-icon">🖍️</span><span>螢光筆</span></button>
+                <label class="tool-mode-btn" style="cursor:pointer;" title="插入圖片：PNG / JPG / WebP，也可直接貼上圖片">
+                  <span class="tool-icon">🖼️</span><span>圖片</span>
                   <input type="file" id="pdfInsertImgInput" accept="image/png,image/jpeg,image/webp" style="display:none;">
                 </label>
-                <button type="button" class="tool-mode-btn" id="pdfOpenSigBtn" title="繪製無底色電子簽名">✍️ 電子簽名</button>
+                <button type="button" class="tool-mode-btn" id="pdfOpenSigBtn" title="電子簽名：手寫後插入頁面"><span class="tool-icon">✍️</span><span>簽名</span></button>
+                <div class="rail-divider"></div>
+                <span class="rail-label">檢視</span>
+                <button type="button" class="tool-mode-btn" data-mode="hand" title="手形工具 (H)：拖曳捲動頁面；按住空白鍵也可暫時使用"><span class="tool-icon">✋</span><span>手形</span></button>
+                <button type="button" class="tool-mode-btn" id="pdfThumbsToggleBtn" aria-pressed="true" title="顯示 / 隱藏頁面縮圖"><span class="tool-icon">▦</span><span>頁面</span></button>
+                <button type="button" class="tool-mode-btn pdf-search-toggle" title="搜尋文字 (Ctrl/⌘ F)"><span class="tool-icon">🔍</span><span>搜尋</span></button>
+                <div class="rail-spacer"></div>
+              </nav>
 
-                <div class="toolbar-divider"></div>
+              <aside class="pdf-thumbs-wrap" aria-label="頁面面板">
+                <div class="panel-head"><h3>頁面</h3><span>可拖曳排序</span></div>
+                <div class="pdf-thumbs-panel" id="pdfThumbsList" aria-label="頁面縮圖列表"></div>
+              </aside>
 
-                <div class="tool-prop-group" title="將選取的物件對齊頁面基準">
-                  <span>畫面對齊：</span>
-                  <button type="button" class="tool-mode-btn icon-only-btn" data-page-align="left" title="靠左對齊頁面">⇤</button>
-                  <button type="button" class="tool-mode-btn icon-only-btn" data-page-align="centerX" title="頁面水平置中">↔</button>
-                  <button type="button" class="tool-mode-btn icon-only-btn" data-page-align="right" title="靠右對齊頁面">⇥</button>
-                  <button type="button" class="tool-mode-btn icon-only-btn" data-page-align="top" title="靠上對齊頁面">⇡</button>
-                  <button type="button" class="tool-mode-btn icon-only-btn" data-page-align="centerY" title="頁面垂直置中">↕</button>
-                  <button type="button" class="tool-mode-btn icon-only-btn" data-page-align="bottom" title="靠下對齊頁面">⇣</button>
+              <div class="pdf-stage-wrap">
+                <div class="mode-hint" id="pdfModeHint" aria-live="polite"></div>
+                <div class="pdf-search-bar" id="pdfSearchBar" hidden>
+                  <input type="search" id="pdfSearchInput" placeholder="搜尋文件文字…" aria-label="搜尋文件文字">
+                  <span id="pdfSearchCount"></span>
+                  <button type="button" id="pdfSearchPrevBtn" title="上一個符合頁面 (Shift Enter)">‹</button>
+                  <button type="button" id="pdfSearchNextBtn" title="下一個符合頁面 (Enter)">›</button>
+                  <button type="button" id="pdfSearchCloseBtn" title="關閉搜尋 (Esc)">✕</button>
+                </div>
+                <div class="pdf-stage-panel" id="pdfStagePanel">
+                  <div class="stage-scroll">
+                    <div class="canvas-container" id="pdfCanvasContainer">
+                      <canvas id="pdfBaseCanvas"></canvas>
+                      <canvas id="pdfDrawCanvas"></canvas>
+                      <div id="pdfNativeTextLayer"></div>
+                      <div id="pdfOverlayLayer" class="interactive"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="floating-toolbar" aria-label="頁面與縮放控制">
+                  <button type="button" id="pdfPrevPageBtn" title="上一頁 (PageUp)" aria-label="上一頁">‹</button>
+                  <span class="page-jump">
+                    <input type="number" id="pdfPageJumpInput" min="1" value="1" aria-label="跳到第幾頁">
+                    <span>/ <span id="pdfPageTotal">1</span></span>
+                  </span>
+                  <button type="button" id="pdfNextPageBtn" title="下一頁 (PageDown)" aria-label="下一頁">›</button>
+                  <span id="pdfCurrentPageLabel" hidden>第 1 頁</span>
+                  <span class="tb-divider"></span>
+                  <button type="button" id="zoomOutBtn" title="縮小 (Ctrl/⌘ -)" aria-label="縮小">－</button>
+                  <span id="zoomLevelText">100%</span>
+                  <button type="button" id="zoomInBtn" title="放大 (Ctrl/⌘ +)" aria-label="放大">＋</button>
+                  <select id="pdfZoomSelect" aria-label="縮放比例" title="選擇縮放比例">
+                    <option value="">比例</option>
+                    <option value="0.5">50%</option>
+                    <option value="0.75">75%</option>
+                    <option value="1">100%</option>
+                    <option value="1.25">125%</option>
+                    <option value="1.5">150%</option>
+                    <option value="2">200%</option>
+                  </select>
+                  <button type="button" id="zoomFitBtn" title="適合寬度 (Ctrl/⌘ 0)">↔ 寬度</button>
+                  <button type="button" id="pdfFitPageBtn" title="適合頁面：整頁顯示">⛶ 整頁</button>
                 </div>
               </div>
 
-              <div class="toolbar-row">
-                <div id="textPropsCluster" style="display:inline-flex; flex-wrap:wrap; gap:0.45rem; align-items:center;">
+              <aside class="pdf-props-panel" aria-label="屬性面板">
+                <h3 id="pdfPropsTitle">選取工具</h3>
+                <p id="pdfPropsHint"></p>
+
+                <div class="props-section" id="textPropsCluster">
+                  <h4>文字</h4>
                   <div class="tool-prop-group">
                     <label for="pdfFontFamily">字型</label>
                     <select id="pdfFontFamily">
@@ -534,82 +713,96 @@
                       <option value='"Caveat", "BiauKai", cursive'>手寫風格字體</option>
                     </select>
                   </div>
-
-                  <div class="tool-prop-group">
-                    <label for="pdfFontSizeInput">字級</label>
-                    <input type="number" id="pdfFontSizeInput" value="18" min="6" max="160" step="1" title="文字大小 (px)">
-                  </div>
-
-                  <div class="tool-prop-group">
-                    <label for="pdfFontWeightSelect">粗細</label>
-                    <select id="pdfFontWeightSelect" title="文字字重粗細">
-                      <option value="300">細體 (Light)</option>
-                      <option value="400">標準 (Regular)</option>
-                      <option value="600" selected>中粗 (SemiBold)</option>
-                      <option value="700">粗體 (Bold)</option>
-                    </select>
-                  </div>
-
-                  <div class="tool-prop-group" title="文字段落對齊">
-                    <button type="button" class="tool-mode-btn icon-only-btn active" data-text-align="left" title="文字置左">⬅ 左</button>
-                    <button type="button" class="tool-mode-btn icon-only-btn" data-text-align="center" title="文字置中">↔ 中</button>
-                    <button type="button" class="tool-mode-btn icon-only-btn" data-text-align="right" title="文字置右">➡ 右</button>
-                  </div>
-
-                  <div class="toolbar-divider"></div>
-                </div>
-
-                <div class="tool-prop-group">
-                  <label for="pdfToolColor">顏色</label>
-                  <input type="color" id="pdfToolColor" value="#1A3F97" title="主動調整顏色（編輯原檔文字時預設自動繼承原字色彩）">
-                </div>
-
-                <div class="tool-prop-group" id="strokeWidthCluster" style="display:none;">
-                  <div class="toolbar-divider"></div>
-                  <label for="pdfStrokeWidth">畫筆粗細</label>
-                  <select id="pdfStrokeWidth" title="畫筆與螢光筆線條粗細">
-                    <option value="2">極細 (2px)</option>
-                    <option value="4" selected>標準 (4px)</option>
-                    <option value="7">粗 (7px)</option>
-                    <option value="12">特粗 (12px)</option>
-                  </select>
-                </div>
-              </div>
-            </div>
-
-            <div class="pdf-editor-grid">
-              <div class="pdf-thumbs-panel" id="pdfThumbsList" aria-label="頁面縮圖列表"></div>
-
-              <div class="pdf-stage-panel" id="pdfStagePanel">
-                <div class="stage-header-bar">
-                  <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
-                    <span id="pdfCurrentPageLabel">第 1 頁</span>
-                    <div class="zoom-controls" title="縮放檢視比例">
-                      <button type="button" id="zoomOutBtn" aria-label="縮小">－</button>
-                      <span id="zoomLevelText" style="min-width:44px; text-align:center; font-size:0.8rem;">100%</span>
-                      <button type="button" id="zoomInBtn" aria-label="放大">＋</button>
-                      <button type="button" id="zoomFitBtn" style="font-size:0.75rem; border-left:1px solid rgba(26,63,151,0.15); padding-left:0.5rem;">適合寬度</button>
+                  <div class="props-row">
+                    <div class="tool-prop-group">
+                      <label for="pdfFontSizeInput">字級</label>
+                      <input type="number" id="pdfFontSizeInput" value="18" min="1" max="200" step="0.1" title="文字大小">
+                    </div>
+                    <div class="tool-prop-group">
+                      <label for="pdfFontWeightSelect">粗細</label>
+                      <select id="pdfFontWeightSelect" title="文字字重粗細">
+                        <option value="300">細體</option>
+                        <option value="400">標準</option>
+                        <option value="600" selected>中粗</option>
+                        <option value="700">粗體</option>
+                      </select>
                     </div>
                   </div>
-                  <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
-                    <button type="button" class="btn btn-secondary btn-sm" id="pageRotateLeftBtn" title="向左旋轉 90°">↺ 左轉</button>
-                    <button type="button" class="btn btn-secondary btn-sm" id="pageRotateRightBtn" title="向右旋轉 90°">↻ 右轉</button>
-                    <button type="button" class="btn btn-secondary btn-sm" id="pageMoveUpBtn" title="往前移一頁">↑ 上移</button>
-                    <button type="button" class="btn btn-secondary btn-sm" id="pageMoveDownBtn" title="往後移一頁">↓ 下移</button>
-                    <button type="button" class="btn btn-secondary btn-sm" id="pageDeleteBtn" style="color:#c0392b;" title="刪除此頁">🗑 刪除此頁</button>
+                  <div class="tool-prop-group">
+                    <span>段落對齊</span>
+                    <div class="segmented">
+                      <button type="button" class="tool-mode-btn icon-only-btn active" data-text-align="left" title="文字置左">⬅ 左</button>
+                      <button type="button" class="tool-mode-btn icon-only-btn" data-text-align="center" title="文字置中">↔ 中</button>
+                      <button type="button" class="tool-mode-btn icon-only-btn" data-text-align="right" title="文字置右">➡ 右</button>
+                    </div>
                   </div>
                 </div>
 
-                <div class="canvas-container" id="pdfCanvasContainer">
-                  <canvas id="pdfBaseCanvas"></canvas>
-                  <canvas id="pdfDrawCanvas"></canvas>
-                  <div id="pdfNativeTextLayer"></div>
-                  <div id="pdfOverlayLayer" class="interactive"></div>
+                <div class="props-section" id="colorPropsSection">
+                  <h4>顏色</h4>
+                  <div class="color-row">
+                    <input type="color" id="pdfToolColor" value="#1A3F97" title="自訂顏色（改原檔文字時會先自動繼承原字色彩）" aria-label="自訂顏色">
+                    <div class="swatches" aria-label="常用顏色">
+                      <button type="button" class="swatch" data-swatch="#111827" style="background:#111827" title="黑色"></button>
+                      <button type="button" class="swatch" data-swatch="#1A3F97" style="background:#1A3F97" title="深藍"></button>
+                      <button type="button" class="swatch" data-swatch="#d92d20" style="background:#d92d20" title="紅色"></button>
+                      <button type="button" class="swatch" data-swatch="#1a7a4c" style="background:#1a7a4c" title="綠色"></button>
+                      <button type="button" class="swatch" data-swatch="#f79009" style="background:#f79009" title="橘色"></button>
+                      <button type="button" class="swatch" data-swatch="#f4d21f" style="background:#f4d21f" title="黃色"></button>
+                    </div>
+                  </div>
                 </div>
-                <p style="font-size:0.78rem; color:var(--text-muted); margin-top:0.65rem; text-align:center;">
-                  快捷鍵與操作：<strong>Ctrl+Z</strong> 回上一步驟；拖曳物件或控制點時按住 <strong>Shift</strong> 可鎖定水平/垂直移動或等比例縮放；拖曳物件上方黃色圓點可自由旋轉角度。
-                </p>
-              </div>
+
+                <div class="props-section" id="strokeWidthCluster" style="display:none;">
+                  <h4>筆觸</h4>
+                  <div class="tool-prop-group">
+                    <label for="pdfStrokeWidth">粗細</label>
+                    <select id="pdfStrokeWidth" title="畫筆與螢光筆線條粗細">
+                      <option value="2">極細</option>
+                      <option value="4" selected>標準</option>
+                      <option value="7">粗</option>
+                      <option value="12">特粗</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="props-section" id="objectPropsSection">
+                  <h4>選取的物件</h4>
+                  <div class="align-grid" title="對齊頁面">
+                    <button type="button" class="tool-mode-btn icon-only-btn" data-page-align="left" title="靠左對齊頁面">⇤</button>
+                    <button type="button" class="tool-mode-btn icon-only-btn" data-page-align="centerX" title="頁面水平置中">↔</button>
+                    <button type="button" class="tool-mode-btn icon-only-btn" data-page-align="right" title="靠右對齊頁面">⇥</button>
+                    <button type="button" class="tool-mode-btn icon-only-btn" data-page-align="top" title="靠上對齊頁面">⇡</button>
+                    <button type="button" class="tool-mode-btn icon-only-btn" data-page-align="centerY" title="頁面垂直置中">↕</button>
+                    <button type="button" class="tool-mode-btn icon-only-btn" data-page-align="bottom" title="靠下對齊頁面">⇣</button>
+                  </div>
+                  <div class="object-actions">
+                    <button type="button" id="pdfDuplicateBtn" disabled title="複製選取物件 (Ctrl/⌘ D)">⧉ 複製</button>
+                    <button type="button" id="pdfDeleteAnnoBtn" disabled title="刪除選取物件 (Delete)">🗑 刪除</button>
+                  </div>
+                </div>
+
+                <div class="props-section">
+                  <h4>目前頁面</h4>
+                  <div class="page-actions">
+                    <button type="button" id="pageRotateLeftBtn" title="向左旋轉 90°">↺ 左轉</button>
+                    <button type="button" id="pageRotateRightBtn" title="向右旋轉 90°">↻ 右轉</button>
+                    <button type="button" id="pageMoveUpBtn" title="往前移一頁">↑ 上移</button>
+                    <button type="button" id="pageMoveDownBtn" title="往後移一頁">↓ 下移</button>
+                    <button type="button" id="pageDeleteBtn" class="danger" title="刪除此頁">🗑 刪除此頁</button>
+                  </div>
+                </div>
+
+                <div class="props-section">
+                  <h4>快捷鍵</h4>
+                  <p class="shortcut-list">
+                    <kbd>V</kbd> 選取　<kbd>E</kbd> 改文字　<kbd>T</kbd> 加文字<br>
+                    <kbd>P</kbd> 畫筆　<kbd>M</kbd> 螢光筆　<kbd>H</kbd> 手形<br>
+                    <kbd>空白鍵</kbd> 暫時拖曳捲動　<kbd>Esc</kbd> 回到選取<br>
+                    <kbd>Delete</kbd> 刪除物件　<kbd>方向鍵</kbd> 微調位置
+                  </p>
+                </div>
+              </aside>
             </div>
           </div>
         </div>
@@ -1022,10 +1215,11 @@ let userZoomFactor = 1.0;
 let activeTextAlign = 'left';
 
 let undoStack = [];
+let redoStack = [];
 const MAX_UNDO = 40;
 
-function pushUndoState() {
-  const snapshot = JSON.stringify({
+function snapshotPdfState() {
+  return JSON.stringify({
     currentPageIdx,
     pages: pdfPages.map(p => ({
       id: p.id,
@@ -1040,40 +1234,64 @@ function pushUndoState() {
       annotations: p.annotations
     }))
   });
+}
+function updateUndoRedoButtons() {
+  pdfUndoBtn.disabled = undoStack.length === 0;
+  const redoBtn = document.getElementById('pdfRedoBtn');
+  if (redoBtn) redoBtn.disabled = redoStack.length === 0;
+}
+function pushUndoState() {
+  document.body.classList.add('pdf-dirty');
+  const snapshot = snapshotPdfState();
   if (undoStack.length > 0 && undoStack[undoStack.length - 1] === snapshot) return;
   undoStack.push(snapshot);
   if (undoStack.length > MAX_UNDO) undoStack.shift();
-  pdfUndoBtn.disabled = undoStack.length === 0;
+  redoStack = [];
+  updateUndoRedoButtons();
 }
-
+async function applyPdfState(json) {
+  const state = JSON.parse(json);
+  pdfPages = state.pages;
+  currentPageIdx = Math.min(state.currentPageIdx, Math.max(0, pdfPages.length - 1));
+  selectedAnnoId = null;
+  renderThumbs();
+  await renderCurrentPage();
+  await updateCurrentPageThumbnail();
+}
 async function performUndo() {
   if (undoStack.length === 0) return;
+  redoStack.push(snapshotPdfState());
   const prevJson = undoStack.pop();
-  pdfUndoBtn.disabled = undoStack.length === 0;
+  updateUndoRedoButtons();
   try {
-    const state = JSON.parse(prevJson);
-    pdfPages = state.pages;
-    currentPageIdx = Math.min(state.currentPageIdx, Math.max(0, pdfPages.length - 1));
-    selectedAnnoId = null;
-    renderThumbs();
-    await renderCurrentPage();
-    await updateCurrentPageThumbnail();
+    await applyPdfState(prevJson);
     setPdfStatus('已復原上一步驟', 'success');
     setTimeout(() => setPdfStatus(''), 1500);
-  } catch (e) {
-    console.error(e);
-  }
+  } catch (e) { console.error(e); }
+}
+async function performRedo() {
+  if (redoStack.length === 0) return;
+  undoStack.push(snapshotPdfState());
+  const nextJson = redoStack.pop();
+  updateUndoRedoButtons();
+  try {
+    await applyPdfState(nextJson);
+    setPdfStatus('已重做', 'success');
+    setTimeout(() => setPdfStatus(''), 1500);
+  } catch (e) { console.error(e); }
 }
 
 pdfUndoBtn.addEventListener('click', performUndo);
+document.getElementById('pdfRedoBtn').addEventListener('click', performRedo);
 document.addEventListener('keydown', (e) => {
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) {
-    if (document.activeElement && document.activeElement.isContentEditable) return;
-    if (document.getElementById('panel-pdf').classList.contains('active') && pdfPages.length > 0) {
-      e.preventDefault();
-      performUndo();
-    }
-  }
+  if (!(e.ctrlKey || e.metaKey)) return;
+  const key = e.key.toLowerCase();
+  if (key !== 'z' && key !== 'y') return;
+  if (document.activeElement && document.activeElement.isContentEditable) return;
+  if (!document.getElementById('panel-pdf').classList.contains('active') || pdfPages.length === 0) return;
+  e.preventDefault();
+  if (key === 'y' || e.shiftKey) performRedo();
+  else performUndo();
 });
 
 function setPdfStatus(msg, type) {
@@ -1097,7 +1315,9 @@ async function loadPdfFiles(fileList, append = false) {
       pdfDocs = [];
       pdfPages = [];
       undoStack = [];
-      pdfUndoBtn.disabled = true;
+      redoStack = [];
+      updateUndoRedoButtons();
+      document.body.classList.remove('pdf-dirty');
       currentPageIdx = 0;
       selectedAnnoId = null;
       userZoomFactor = 1.0;
@@ -1138,9 +1358,11 @@ async function loadPdfFiles(fileList, append = false) {
 
     pdfDropzone.style.display = 'none';
     pdfWorkspace.classList.add('show');
+    document.body.classList.add('pdf-editing');
     setPdfStatus('');
     renderThumbs();
     await renderCurrentPage();
+    syncPdfChrome();
   } catch (err) {
     console.error(err);
     setPdfStatus('無法讀取 PDF 檔案，請確認檔案未損壞或未加密。', 'error');
@@ -1157,7 +1379,9 @@ document.getElementById('pdfResetBtn').addEventListener('click', () => {
   pdfDocs = [];
   pdfPages = [];
   undoStack = [];
-  pdfUndoBtn.disabled = true;
+  redoStack = [];
+  updateUndoRedoButtons();
+  document.body.classList.remove('pdf-editing', 'pdf-dirty');
   currentPageIdx = 0;
   selectedAnnoId = null;
   pdfWorkspace.classList.remove('show');
@@ -1170,7 +1394,7 @@ document.getElementById('zoomInBtn').addEventListener('click', async () => {
   await renderCurrentPage();
 });
 document.getElementById('zoomOutBtn').addEventListener('click', async () => {
-  userZoomFactor = Math.max(0.5, +(userZoomFactor - 0.15).toFixed(2));
+  userZoomFactor = Math.max(0.3, +(userZoomFactor - 0.15).toFixed(2));
   await renderCurrentPage();
 });
 document.getElementById('zoomFitBtn').addEventListener('click', async () => {
@@ -1185,10 +1409,11 @@ function setActiveToolMode(mode) {
   });
 
   const isStrokeMode = (mode === 'pen' || mode === 'highlighter');
-  strokeWidthCluster.style.display = isStrokeMode ? 'inline-flex' : 'none';
-  textPropsCluster.style.display = isStrokeMode ? 'none' : 'inline-flex';
+  strokeWidthCluster.style.display = isStrokeMode ? '' : 'none';
+  textPropsCluster.style.display = (isStrokeMode || mode === 'hand') ? 'none' : '';
 
   updateLayerInteraction();
+  updatePdfModeUI(mode);
 }
 document.querySelectorAll('.tool-mode-btn[data-mode]').forEach(btn => {
   btn.addEventListener('click', () => setActiveToolMode(btn.dataset.mode));
@@ -1196,7 +1421,11 @@ document.querySelectorAll('.tool-mode-btn[data-mode]').forEach(btn => {
 
 function updateLayerInteraction() {
   pdfNativeTextLayer.classList.remove('active-edit');
-  if (currentMode === 'pen' || currentMode === 'highlighter') {
+  pdfStagePanel.classList.toggle('hand-mode', currentMode === 'hand');
+  if (currentMode === 'hand') {
+    pdfOverlayLayer.classList.remove('interactive');
+    pdfDrawCanvas.style.cursor = 'grab';
+  } else if (currentMode === 'pen' || currentMode === 'highlighter') {
     pdfOverlayLayer.classList.remove('interactive');
     pdfDrawCanvas.style.cursor = 'crosshair';
   } else if (currentMode === 'editNative') {
@@ -1229,7 +1458,7 @@ pdfFontFamily.addEventListener('change', async () => {
 });
 
 pdfFontSizeInput.addEventListener('change', async () => {
-  const val = Math.max(6, Math.min(200, Number(pdfFontSizeInput.value) || 18));
+  const val = Math.max(1, Math.min(200, Number(pdfFontSizeInput.value) || 18));
   pdfFontSizeInput.value = val;
   const anno = getSelectedAnnotation();
   if (anno && (anno.type === 'text' || anno.type === 'nativeEdit')) {
@@ -1328,6 +1557,7 @@ pdfOverlayLayer.addEventListener('pointerdown', (e) => {
   if (e.target === pdfOverlayLayer && currentMode === 'select') {
     selectedAnnoId = null;
     document.querySelectorAll('.pdf-anno-item').forEach(i => i.classList.remove('selected'));
+    updateSelectionUI();
   }
 });
 
@@ -1438,6 +1668,9 @@ function rotatePageData(pg, deltaDeg) {
     // 同步旋轉底層原文字隱藏熱區 boxNorm（axis-aligned 座標直接對四角點做 90° 旋轉）
     if (anno.boxNorm) {
       anno.boxNorm = rotateRectNorm90(anno.boxNorm, normDelta);
+    }
+    if (Array.isArray(anno.boxNorms)) {
+      anno.boxNorms = anno.boxNorms.map(b => rotateRectNorm90(b, normDelta));
     }
   }
 
@@ -1805,12 +2038,13 @@ async function renderPageWithoutEditedNativeText(pdfjsPage, viewport, baseCtx, p
   const cw = viewport.width;
   const ch = viewport.height;
   // 每個隱藏熱區僅擴張極小的 1.5px 容差，避免與前後相鄰文字重疊導致誤刪
-  const zones = editedAnnos.map(a => ({
-    left: a.boxNorm.x * cw - 1.5,
-    top: a.boxNorm.y * ch - 1.5,
-    right: (a.boxNorm.x + a.boxNorm.w) * cw + 1.5,
-    bottom: (a.boxNorm.y + a.boxNorm.h) * ch + 1.5
-  }));
+  const zones = editedAnnos.flatMap(a =>
+    (Array.isArray(a.boxNorms) && a.boxNorms.length ? a.boxNorms : [a.boxNorm]).map(b => ({
+      left: b.x * cw - 1.5,
+      top: b.y * ch - 1.5,
+      right: (b.x + b.w) * cw + 1.5,
+      bottom: (b.y + b.h) * ch + 1.5
+    })));
 
   const origFillText = baseCtx.fillText.bind(baseCtx);
   const origStrokeText = baseCtx.strokeText.bind(baseCtx);
@@ -1891,6 +2125,264 @@ async function renderCurrentPage() {
   renderAnnotations();
   updateLayerInteraction();
   pg.thumbBakedRot = true;
+  syncPdfChrome();
+  applySearchHighlights();
+}
+
+
+/* ===== 原檔文字段落分組：把逐字 text item 還原成行與段落 =====
+   許多 PDF（尤其 Google 翻譯 / PDFium 產生）每個中文字都是一個 text item，
+   直接以 item 為編輯單位會變成一次只能改一個字。這裡先以幾何位置分行、
+   再依字級、行距與欄位對齊分段，點一下即可整段編輯。 */
+function nativeFontInfo(fontName, style, realName) {
+  const name = String(realName || fontName || '');
+  const family = String((style && style.fontFamily) || '');
+  const probe = (name + ' ' + family).toLowerCase();
+  let fontFamily;
+  if (/kai|標楷/.test(probe)) fontFamily = '"BiauKai", "DFKai-SB", "標楷體", serif';
+  else if (/times/.test(probe)) fontFamily = '"Times New Roman", Times, serif';
+  else if (/courier|mono/.test(probe)) fontFamily = '"Courier New", Courier, monospace';
+  else if (/serif|song|ming|宋|明體/.test(probe) && !/sans/.test(probe)) fontFamily = '"Noto Serif TC", "PMingLiU", "新細明體", serif';
+  else if (/arial|helvetica/.test(probe)) fontFamily = 'Arial, Helvetica, "Noto Sans TC", sans-serif';
+  else fontFamily = '"Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif';
+  let fontWeight = '400';
+  if (/black|heavy|extrabold|ultra/.test(probe)) fontWeight = '700';
+  else if (/bold/.test(probe)) fontWeight = '700';
+  else if (/semibold|demibold/.test(probe)) fontWeight = '600';
+  else if (/medium/.test(probe)) fontWeight = '600';
+  else if (/light|thin/.test(probe)) fontWeight = '300';
+  const fontStyle = /italic|oblique/.test(probe) ? 'italic' : 'normal';
+  return { fontFamily, fontWeight, fontStyle };
+}
+
+function medianOf(nums) {
+  if (!nums.length) return 0;
+  const s = [...nums].sort((a, b) => a - b);
+  return s[Math.floor(s.length / 2)];
+}
+
+function assembleLineText(items) {
+  let text = '';
+  let prev = null;
+  for (const it of items) {
+    const s = it.str;
+    if (!s) continue;
+    if (prev && text && !/\s$/.test(text) && !/^\s/.test(s)) {
+      const gap = it.left - (prev.left + prev.width);
+      const em = Math.max(prev.fontPx, it.fontPx);
+      const prevCh = text.slice(-1);
+      const nextCh = s.charAt(0);
+      const cjk = /[\u2e80-\u9fff\uf900-\ufaff\u3000-\u303f\uff00-\uffef]/;
+      if (gap > em * 0.3 && !(cjk.test(prevCh) && cjk.test(nextCh))) text += ' ';
+    }
+    text += s;
+    prev = it;
+  }
+  return text.replace(/[ \t]+/g, ' ').trim();
+}
+
+function joinParagraphLines(lines) {
+  let text = '';
+  for (const line of lines) {
+    const s = line.text;
+    if (!s) continue;
+    if (!text) { text = s; continue; }
+    if (/-$/.test(text) && /^[a-z]/.test(s)) { text = text.slice(0, -1) + s; continue; }
+    const prevCh = text.slice(-1);
+    const nextCh = s.charAt(0);
+    const cjk = /[\u2e80-\u9fff\uf900-\ufaff\u3000-\u303f\uff00-\uffef]/;
+    if (cjk.test(prevCh) || cjk.test(nextCh) || /\s$/.test(text)) text += s;
+    else text += ' ' + s;
+  }
+  return text;
+}
+
+/* items: [{key,str,fontName,left,top,width,height,fontPx,baseline,angleDeg}]
+   只分組水平文字；旋轉/直排文字各自成段，維持原行為。 */
+function groupNativeTextParagraphs(rawItems) {
+  const items = rawItems.filter(it =>
+    it.str && it.fontPx > 0 &&
+    it.width < it.fontPx * 80 && /* 排除 Google 翻譯的超寬空白 item */
+    (it.str.trim() || it.width < it.fontPx * 3)); /* 保留正常寬度的空白，英文詞距靠它 */
+  const horizontal = items.filter(it => {
+    const d = ((it.angleDeg % 360) + 360) % 360;
+    return d < 45 || d > 315 || (d > 135 && d < 225);
+  });
+  const others = items.filter(it => !horizontal.includes(it));
+
+  /* 1) 分行：baseline 接近、字級相近者同行；同行內 x 間距過大（欄位/表格）切開 */
+  const sorted = [...horizontal].sort((a, b) =>
+    (a.baseline - b.baseline) || (a.left - b.left));
+  const rawLines = [];
+  for (const it of sorted) {
+    let best = null, bestScore = Infinity;
+    for (const line of rawLines) {
+      const baseDiff = Math.abs(it.baseline - line.baseline);
+      const sizeRatio = Math.max(it.fontPx, line.fontPx) / Math.min(it.fontPx, line.fontPx);
+      if (baseDiff > Math.max(it.fontPx, line.fontPx) * 0.45) continue;
+      if (sizeRatio > 1.6) continue; /* 上標小字仍可併入，靠 baseline 容差把關 */
+      const score = baseDiff + Math.abs(it.fontPx - line.fontPx);
+      if (score < bestScore) { bestScore = score; best = line; }
+    }
+    if (!best) {
+      best = { items: [], baseline: it.baseline, fontPx: it.fontPx };
+      rawLines.push(best);
+    }
+    best.items.push(it);
+    const main = best.items.filter(i => i.fontPx >= best.fontPx * 0.8);
+    best.baseline = medianOf(main.map(i => i.baseline));
+    best.fontPx = medianOf(best.items.map(i => i.fontPx).filter(v => v >= best.fontPx * 0.8)) || best.fontPx;
+  }
+
+  const lines = [];
+  for (const raw of rawLines) {
+    const its = [...raw.items].sort((a, b) => a.left - b.left);
+    let seg = [its[0]];
+    const flush = () => {
+      if (!seg.length) return;
+      const mainFont = medianOf(seg.map(i => i.fontPx)) || raw.fontPx;
+      const left = Math.min(...seg.map(i => i.left));
+      const right = Math.max(...seg.map(i => i.left + i.width));
+      const top = Math.min(...seg.map(i => i.top));
+      const bottom = Math.max(...seg.map(i => i.top + i.height));
+      lines.push({
+        items: seg, text: assembleLineText(seg),
+        left, right, top, bottom,
+        baseline: medianOf(seg.filter(i => i.fontPx >= mainFont * 0.8).map(i => i.baseline)),
+        fontPx: mainFont,
+        fontName: seg.slice().sort((a, b) =>
+          seg.filter(i => i.fontName === b.fontName).length -
+          seg.filter(i => i.fontName === a.fontName).length)[0].fontName
+      });
+      seg = [];
+    };
+    for (let i = 1; i < its.length; i++) {
+      const prev = its[i - 1], cur = its[i];
+      const gap = cur.left - (prev.left + prev.width);
+      if (gap > Math.max(prev.fontPx, cur.fontPx) * 1.7) { flush(); }
+      seg.push(cur);
+    }
+    flush();
+  }
+  lines.sort((a, b) => (a.top - b.top) || (a.left - b.left));
+
+  /* 2) 分段：字級/字型相近、行距合理、欄位對齊的相鄰行併為一段 */
+  const paragraphs = [];
+  for (const line of lines) {
+    let best = null, bestScore = Infinity;
+    for (const para of paragraphs) {
+      const last = para.lines[para.lines.length - 1];
+      const sizeRatio = Math.max(line.fontPx, para.fontPx) / Math.min(line.fontPx, para.fontPx);
+      if (sizeRatio > 1.60) continue;
+      const baselineGap = line.baseline - last.baseline;
+      if (baselineGap < line.fontPx * 0.75 || baselineGap > line.fontPx * 2.15) continue;
+      if (sizeRatio > 1.10) {
+        /* Google 翻譯會逐行縮放字級，同段相鄰行可差到約 1.5 倍
+           （實測參考文獻首行 8.45pt、續行 5.57pt）。只在行距緊密、
+           且這行是適度縮排的續行或寬度接近段落時才併，
+           避免標題併入內文、表題併入表格、跨欄誤併。 */
+        const paraW = para.right - para.left;
+        const lineW = line.right - line.left;
+        const indent = line.left - para.left;
+        const indented = indent > line.fontPx * 0.8 && indent < line.fontPx * 3.2;
+        if (!indented && (lineW < paraW * 0.55 || lineW > paraW * 1.2) && para.lines.length < 2) continue;
+        if (!indented && lineW > paraW * 1.6) continue;
+        if (baselineGap > Math.max(line.fontPx, para.fontPx) * 1.95) continue;
+      }
+      const overlap = Math.min(line.right, para.right) - Math.max(line.left, para.left);
+      const minW = Math.min(line.right - line.left, para.right - para.left);
+      const leftDiff = Math.abs(line.left - para.left);
+      const rightDiff = Math.abs(line.right - para.right);
+      const centerDiff = Math.abs((line.left + line.right) / 2 - (para.left + para.right) / 2);
+      const aligned = leftDiff < line.fontPx * 2.6 || rightDiff < line.fontPx * 2.6 ||
+        centerDiff < line.fontPx * 2.6 || overlap > minW * 0.45;
+      if (!aligned || overlap < -line.fontPx * 1.2) continue;
+      /* 上一行很短且這一行明顯縮排，多半是新段落（除非行距很緊） */
+      const score = baselineGap + leftDiff * 0.35;
+      if (score < bestScore) { bestScore = score; best = para; }
+    }
+    if (!best) {
+      best = { lines: [], left: line.left, right: line.right, top: line.top, bottom: line.bottom, fontPx: line.fontPx, fontName: line.fontName };
+      paragraphs.push(best);
+    }
+    best.lines.push(line);
+    best.left = Math.min(best.left, line.left);
+    best.right = Math.max(best.right, line.right);
+    best.top = Math.min(best.top, line.top);
+    best.bottom = Math.max(best.bottom, line.bottom);
+    best.fontPx = medianOf(best.lines.map(l => l.fontPx));
+  }
+
+  for (const para of paragraphs) {
+    para.lines.sort((a, b) => a.baseline - b.baseline);
+    para.items = para.lines.flatMap(l => l.items);
+    para.text = joinParagraphLines(para.lines);
+    const gaps = [];
+    for (let i = 1; i < para.lines.length; i++) {
+      gaps.push((para.lines[i].baseline - para.lines[i - 1].baseline) / para.fontPx);
+    }
+    para.lineHeight = gaps.length
+      ? Math.max(1.05, Math.min(2.15, medianOf(gaps)))
+      : 1.18;
+    /* 對齊方式推測 */
+    const lefts = para.lines.map(l => l.left);
+    const rights = para.lines.map(l => l.right);
+    const centers = para.lines.map(l => (l.left + l.right) / 2);
+    const spread = arr => Math.max(...arr) - Math.min(...arr);
+    para.textAlign = 'left';
+    if (para.lines.length > 1 && spread(centers) < para.fontPx * 1.2 && spread(lefts) > para.fontPx * 2) para.textAlign = 'center';
+    else if (para.lines.length > 1 && spread(rights) < para.fontPx * 0.8 && spread(lefts) > para.fontPx * 2.5) para.textAlign = 'right';
+  }
+
+  /* 旋轉/直排：逐 item 成段 */
+  for (const it of others) {
+    paragraphs.push({
+      lines: [{ items: [it], text: it.str.trim(), left: it.left, right: it.left + it.width, top: it.top, bottom: it.top + it.height, baseline: it.baseline, fontPx: it.fontPx, fontName: it.fontName }],
+      items: [it], text: it.str.trim(),
+      left: it.left, right: it.left + it.width, top: it.top, bottom: it.top + it.height,
+      fontPx: it.fontPx, fontName: it.fontName, lineHeight: 1.18, textAlign: 'left', rotated: true
+    });
+  }
+  return paragraphs.filter(p => p.text);
+}
+
+/* 依原稿行寬推算字距修正，讓替代字型排版寬度貼近原稿（避免提早換行） */
+function nativeLetterSpacingEm(para, fontFamily, fontWeight, fontStyle) {
+  try {
+    if (typeof document === 'undefined' || !para.lines.length) return 0;
+    const line = para.lines.slice().sort((a, b) => (b.right - b.left) - (a.right - a.left))[0];
+    if (!line.text || line.text.length < 6) return 0;
+    const canvas = nativeLetterSpacingEm._c || (nativeLetterSpacingEm._c = document.createElement('canvas'));
+    const ctx = canvas.getContext('2d');
+    ctx.font = `${fontStyle || 'normal'} ${fontWeight || '400'} 100px ${fontFamily}`;
+    const browserEm = ctx.measureText(line.text).width / 100;
+    const origEm = (line.right - line.left) / para.fontPx;
+    const ls = (origEm - browserEm) / line.text.length;
+    if (!isFinite(ls) || Math.abs(ls) < 0.006 || Math.abs(ls) > 0.22) return 0;
+    return +ls.toFixed(4);
+  } catch (e) { return 0; }
+}
+
+/* 匯出時依框寬換行（中文可逐字斷行，拉丁字以詞為單位） */
+function wrapCanvasText(ctx, text, maxWidth) {
+  const out = [];
+  for (const hardLine of String(text || '').split('\n')) {
+    if (!hardLine) { out.push(''); continue; }
+    if (ctx.measureText(hardLine).width <= maxWidth) { out.push(hardLine); continue; }
+    const tokens = hardLine.match(/[A-Za-z0-9]+(?:[-'’][A-Za-z0-9]+)*|\s+|./gsu) || [];
+    let cur = '';
+    for (const tok of tokens) {
+      const trial = cur + tok;
+      if (cur && ctx.measureText(trial).width > maxWidth) {
+        out.push(cur.replace(/\s+$/, ''));
+        cur = tok.replace(/^\s+/, '');
+      } else {
+        cur = trial;
+      }
+    }
+    if (cur) out.push(cur.replace(/\s+$/, ''));
+  }
+  return out.length ? out : [''];
 }
 
 async function buildNativeTextLayer(pdfjsPage, viewport, baseCtx, pg) {
@@ -1899,90 +2391,122 @@ async function buildNativeTextLayer(pdfjsPage, viewport, baseCtx, pg) {
   const cw = viewport.width;
   const ch = viewport.height;
 
+  const editedKeys = new Set();
+  for (const a of pg.annotations) {
+    if (a.nativeKey) editedKeys.add(a.nativeKey);
+    if (Array.isArray(a.nativeKeys)) a.nativeKeys.forEach(k => editedKeys.add(k));
+  }
+
+  /* 先把逐字 item 還原成段落，點一下整段編輯（Acrobat 行為） */
+  const rawItems = [];
   textContent.items.forEach((item, idx) => {
     const str = item.str;
-    if (!str || !str.trim()) return;
-
+    if (!str || (!str.trim() && str !== ' ')) return;
     const itemKey = `nt_${idx}`;
-    if (pg.annotations.some(a => a.nativeKey === itemKey)) return;
+    if (editedKeys.has(itemKey)) return;
 
     const tx = pdfjsLib.Util.transform(viewport.transform, item.transform);
-    const angleRad = Math.atan2(tx[1], tx[0]);
-    const angleDeg = Math.round((angleRad * 180) / Math.PI);
-    const fontHeight = Math.hypot(tx[2], tx[3]);
-    const runLen = Math.max(item.width * viewport.scale, fontHeight * 0.8);
-
-    let boxLeft, boxTop, boxW, boxH;
+    const angleDeg = Math.round((Math.atan2(tx[1], tx[0]) * 180) / Math.PI);
+    const fontPx = Math.hypot(tx[2], tx[3]);
+    if (!fontPx) return;
+    const runLen = Math.max(item.width * viewport.scale, fontPx * 0.8);
     const normDeg = ((angleDeg % 360) + 360) % 360;
+    let boxLeft, boxTop, boxW, boxH;
     if (normDeg >= 45 && normDeg < 135) {
-      boxLeft = tx[4] - fontHeight * 0.25;
-      boxTop = tx[5];
-      boxW = fontHeight * 1.15;
-      boxH = runLen;
+      boxLeft = tx[4] - fontPx * 0.25; boxTop = tx[5]; boxW = fontPx * 1.15; boxH = runLen;
     } else if (normDeg >= 225 && normDeg < 315) {
-      boxLeft = tx[4] - fontHeight * 0.85;
-      boxTop = tx[5] - runLen;
-      boxW = fontHeight * 1.15;
-      boxH = runLen;
+      boxLeft = tx[4] - fontPx * 0.85; boxTop = tx[5] - runLen; boxW = fontPx * 1.15; boxH = runLen;
     } else if (normDeg >= 135 && normDeg < 225) {
-      boxLeft = tx[4] - runLen;
-      boxTop = tx[5] - fontHeight * 0.25;
-      boxW = runLen;
-      boxH = fontHeight * 1.15;
+      boxLeft = tx[4] - runLen; boxTop = tx[5] - fontPx * 0.25; boxW = runLen; boxH = fontPx * 1.15;
     } else {
-      boxLeft = tx[4];
-      boxTop = tx[5] - fontHeight * 0.85;
-      boxW = runLen;
-      boxH = fontHeight * 1.18;
+      boxLeft = tx[4]; boxTop = tx[5] - fontPx * 0.85; boxW = runLen; boxH = fontPx * 1.18;
     }
+    rawItems.push({
+      key: itemKey, str, fontName: item.fontName,
+      left: boxLeft, top: boxTop, width: boxW, height: boxH,
+      fontPx, baseline: boxTop + fontPx * 0.85, angleDeg,
+      transform: item.transform, widthPt: item.width
+    });
+  });
+
+  const paragraphs = groupNativeTextParagraphs(rawItems);
+
+  for (const para of paragraphs) {
+    const firstItem = para.items[0];
+    const style = (textContent.styles || {})[firstItem.fontName] || {};
+    let realFontName = '';
+    try {
+      const fontObj = pdfjsPage.commonObjs && pdfjsPage.commonObjs.get(firstItem.fontName);
+      if (fontObj && fontObj.name) realFontName = fontObj.name;
+    } catch (e) { /* 字型物件尚未解析時用 style 推測 */ }
+    const fontInfo = nativeFontInfo(firstItem.fontName, style, realFontName);
+    const ascent = (typeof style.ascent === 'number' && style.ascent > 0.5 && style.ascent < 1.2)
+      ? style.ascent : 0.85;
 
     const span = document.createElement('div');
     span.className = 'native-text-span';
-    span.style.left = boxLeft + 'px';
-    span.style.top = boxTop + 'px';
-    span.style.width = Math.max(boxW, 14) + 'px';
-    span.style.height = Math.max(boxH, 14) + 'px';
-    span.title = `點擊直接取代編輯「${str}」`;
+    span.style.left = para.left + 'px';
+    span.style.top = para.top + 'px';
+    span.style.width = Math.max(para.right - para.left, 14) + 'px';
+    span.style.height = Math.max(para.bottom - para.top, 14) + 'px';
+    const preview = para.text.length > 42 ? para.text.slice(0, 42) + '…' : para.text;
+    span.title = para.lines.length > 1
+      ? `點擊編輯整段文字「${preview}」`
+      : `點擊直接取代編輯「${preview}」`;
+    span.dataset.text = para.text;
 
     span.addEventListener('click', async (e) => {
       e.stopPropagation();
       pushUndoState();
 
-      const detectedTextColor = detectOriginalTextColor(baseCtx, boxLeft, boxTop, boxW, boxH);
-      const normFontSize = Math.max(10, Math.round(fontHeight * (600 / cw)));
-
-      const isVertical = (normDeg >= 45 && normDeg < 135) || (normDeg >= 225 && normDeg < 315);
-      const centerX = boxLeft + boxW / 2;
-      const centerY = boxTop + boxH / 2;
-      const targetW = isVertical ? Math.max(boxH + 24, 60) : Math.max(boxW + 24, 40);
-      const targetH = fontHeight * 1.25;
-      const initLeft = isVertical ? (centerX - targetW / 2) : boxLeft;
-      const initTop = isVertical ? (centerY - targetH / 2) : boxTop;
+      const firstLine = para.lines[0];
+      const detectedTextColor = detectOriginalTextColor(
+        baseCtx, firstLine.left, firstLine.top,
+        firstLine.right - firstLine.left, firstLine.bottom - firstLine.top);
+      /* 字級精確換算：anno.fontSize 以 600px 寬頁面為單位，
+         原稿 pt 數 = fontSize * 頁寬(pt) / 600。不再四捨五入或設下限，
+         小字級內文才不會一點擊就變大。 */
+      const exactFontSize = +(para.fontPx * (600 / cw)).toFixed(2);
+      const letterSpacingEm = nativeLetterSpacingEm(
+        para, fontInfo.fontFamily, fontInfo.fontWeight, fontInfo.fontStyle);
+      const halfLeading = (para.lineHeight - 1) * para.fontPx / 2;
+      const annoTop = para.rotated
+        ? para.top
+        : firstLine.baseline - halfLeading - ascent * para.fontPx;
 
       const newAnno = {
-        id: 'an_' + Date.now() + '_' + idx,
+        id: 'an_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
         type: 'nativeEdit',
-        nativeKey: itemKey,
-        origStr: str,
+        nativeKey: firstItem.key,
+        nativeKeys: para.items.map(i => i.key),
+        origStr: para.text,
         boxNorm: {
-          x: boxLeft / cw,
-          y: boxTop / ch,
-          w: boxW / cw,
-          h: boxH / ch
+          x: para.left / cw, y: para.top / ch,
+          w: (para.right - para.left) / cw, h: (para.bottom - para.top) / ch
         },
-        pdfTx: item.transform.slice(),
-        pdfWidthPt: item.width,
-        x: Math.max(0, Math.min(0.95, initLeft / cw)),
-        y: Math.max(0, Math.min(0.95, initTop / ch)),
-        w: Math.max(0.06, Math.min(0.96, targetW / cw)),
-        h: targetH / ch,
-        rotation: angleDeg,
-        text: str,
+        boxNorms: para.lines.map(l => ({
+          x: l.left / cw, y: l.top / ch,
+          w: (l.right - l.left) / cw, h: (l.bottom - l.top) / ch
+        })),
+        pdfTx: firstItem.transform ? firstItem.transform.slice() : null,
+        pdfWidthPt: firstItem.widthPt,
+        nativeTargets: para.items
+          .filter(i => i.transform)
+          .map(i => ({ x: i.transform[4], y: i.transform[5], wPt: i.widthPt })),
+        x: Math.max(0, Math.min(0.98, para.left / cw)),
+        y: Math.max(0, Math.min(0.98, annoTop / ch)),
+        w: Math.max(0.02, Math.min(0.98, (para.right - para.left) / cw)),
+        h: Math.max(0.01, (para.bottom - para.top) / ch),
+        rotation: para.rotated ? firstItem.angleDeg : 0,
+        text: para.text,
         color: detectedTextColor,
-        fontSize: normFontSize,
-        fontFamily: pdfFontFamily.value,
-        fontWeight: '600',
-        textAlign: 'left'
+        fontSize: exactFontSize,
+        fontFamily: fontInfo.fontFamily,
+        fontWeight: fontInfo.fontWeight,
+        fontStyle: fontInfo.fontStyle,
+        textAlign: para.textAlign || 'left',
+        lineHeight: +para.lineHeight.toFixed(3),
+        letterSpacingEm
       };
 
       pg.annotations.push(newAnno);
@@ -1995,7 +2519,7 @@ async function buildNativeTextLayer(pdfjsPage, viewport, baseCtx, pg) {
     });
 
     pdfNativeTextLayer.appendChild(span);
-  });
+  }
 }
 
 /* ================= 畫筆與螢光筆塗鴉 ================= */
@@ -2205,7 +2729,7 @@ function syncToolbarToSelected(anno) {
   if (!anno) return;
   if (anno.color) pdfToolColor.value = anno.color;
   if (anno.fontFamily) pdfFontFamily.value = anno.fontFamily;
-  if (anno.fontSize) pdfFontSizeInput.value = Math.round(anno.fontSize);
+  if (anno.fontSize) pdfFontSizeInput.value = Math.round(anno.fontSize * 10) / 10;
   if (anno.fontWeight) pdfFontWeightSelect.value = anno.fontWeight;
   if (anno.textAlign) {
     activeTextAlign = anno.textAlign;
@@ -2242,16 +2766,20 @@ function renderAnnotations(forceSelectId = null, autoFocusEdit = false) {
 
     if (anno.type === 'text' || anno.type === 'nativeEdit') {
       const box = document.createElement('div');
-      box.className = 'pdf-anno-text';
+      box.className = 'pdf-anno-text' + (anno.type === 'nativeEdit' ? ' native-edit-text' : '');
       box.textContent = anno.text;
       box.style.color = anno.color;
       box.style.fontFamily = anno.fontFamily || pdfFontFamily.value;
       box.style.fontSize = (anno.fontSize * (cw / 600)) + 'px';
       box.style.fontWeight = anno.fontWeight || '600';
+      box.style.fontStyle = anno.fontStyle || 'normal';
       box.style.textAlign = anno.textAlign || 'left';
+      if (anno.lineHeight) box.style.lineHeight = anno.lineHeight;
+      if (anno.letterSpacingEm) box.style.letterSpacing = anno.letterSpacingEm + 'em';
 
+      let editUndoPushed = false;
       const enterEditMode = () => {
-        pushUndoState();
+        editUndoPushed = false;
         box.contentEditable = 'true';
         box.focus();
         const range = document.createRange();
@@ -2272,6 +2800,7 @@ function renderAnnotations(forceSelectId = null, autoFocusEdit = false) {
         await updateCurrentPageThumbnail();
       });
       box.addEventListener('input', () => {
+        if (!editUndoPushed) { pushUndoState(); editUndoPushed = true; }
         anno.text = box.textContent;
         anno.h = el.offsetHeight / ch;
       });
@@ -2312,12 +2841,13 @@ function renderAnnotations(forceSelectId = null, autoFocusEdit = false) {
     rotHandle.addEventListener('pointerdown', (e) => {
       e.stopPropagation();
       rotHandle.setPointerCapture(e.pointerId);
-      pushUndoState();
+      let rotUndoPushed = false;
       const rect = el.getBoundingClientRect();
       const cx = rect.left + rect.width / 2;
       const cy = rect.top + rect.height / 2;
 
       const onMove = (ev) => {
+        if (!rotUndoPushed) { pushUndoState(); rotUndoPushed = true; }
         let deg = Math.round((Math.atan2(ev.clientY - cy, ev.clientX - cx) * 180) / Math.PI) + 90;
         if (ev.shiftKey) deg = Math.round(deg / 15) * 15;
         anno.rotation = ((deg % 360) + 360) % 360;
@@ -2339,7 +2869,7 @@ function renderAnnotations(forceSelectId = null, autoFocusEdit = false) {
     resizeHandle.addEventListener('pointerdown', (e) => {
       e.stopPropagation();
       resizeHandle.setPointerCapture(e.pointerId);
-      pushUndoState();
+      let resizeUndoPushed = false;
       const startX = e.clientX;
       const startY = e.clientY;
       const startW = anno.w;
@@ -2348,6 +2878,7 @@ function renderAnnotations(forceSelectId = null, autoFocusEdit = false) {
       const aspectRatio = startH / startW;
 
       const onMove = (ev) => {
+        if (!resizeUndoPushed) { pushUndoState(); resizeUndoPushed = true; }
         const dx = (ev.clientX - startX) / cw;
         const dy = (ev.clientY - startY) / ch;
         const newW = Math.max(0.04, Math.min(0.96, startW + dx));
@@ -2389,6 +2920,7 @@ function renderAnnotations(forceSelectId = null, autoFocusEdit = false) {
       syncToolbarToSelected(anno);
       document.querySelectorAll('.pdf-anno-item').forEach(i => i.classList.remove('selected'));
       el.classList.add('selected');
+      updateSelectionUI();
 
       const startX = e.clientX;
       const startY = e.clientY;
@@ -2428,6 +2960,7 @@ function renderAnnotations(forceSelectId = null, autoFocusEdit = false) {
       anno.h = el.offsetHeight / ch;
     }
   });
+  updateSelectionUI();
 }
 
 /* ================= 方案 B 強化版：完整 PDF Token 狀態機清除原字（支援單行多運算子、cm 矩陣與 Form XObject） ================= */
@@ -2517,11 +3050,10 @@ function tokenizePdfStream(str) {
 function stripEditedTextFromPdfContentStream(contentStr, nativeAnnos, baseCtm = [1, 0, 0, 1, 0, 0]) {
   if (!nativeAnnos.length) return contentStr;
 
-  const targets = nativeAnnos.map(a => ({
-    x: a.pdfTx ? a.pdfTx[4] : null,
-    y: a.pdfTx ? a.pdfTx[5] : null,
-    wPt: a.pdfWidthPt || 40
-  }));
+  const targets = nativeAnnos.flatMap(a =>
+    (Array.isArray(a.nativeTargets) && a.nativeTargets.length)
+      ? a.nativeTargets
+      : [{ x: a.pdfTx ? a.pdfTx[4] : null, y: a.pdfTx ? a.pdfTx[5] : null, wPt: a.pdfWidthPt || 40 }]);
 
   const tokens = tokenizePdfStream(contentStr);
   const removeRanges = [];
@@ -2820,24 +3352,30 @@ document.getElementById('pdfExportBtn').addEventListener('click', async () => {
             const fFamily = anno.fontFamily || '"Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif';
             const fWeight = anno.fontWeight || '600';
             const align = anno.textAlign || 'left';
-            const lines = (anno.text || '').split('\n');
-            const lineH = fSize * 1.25;
-            const boxH = Math.max(lineH * lines.length + 4, (anno.h || 0.04) * visualH);
-
+            const lineH = fSize * (anno.lineHeight || 1.25);
             ctx.save();
+            ctx.font = `${anno.fontStyle || 'normal'} ${fWeight} ${fSize}px ${fFamily}`;
+            if (anno.letterSpacingEm && 'letterSpacing' in ctx) {
+              ctx.letterSpacing = (anno.letterSpacingEm * fSize) + 'px';
+            }
+            const padX = anno.type === 'nativeEdit' ? 0 : 4;
+            const lines = wrapCanvasText(ctx, anno.text || '', Math.max(10, aw - padX * 2));
+            const boxH = anno.lineHeight
+              ? lineH * lines.length
+              : Math.max(lineH * lines.length + 4, (anno.h || 0.04) * visualH);
             ctx.translate(ax + aw / 2, ay + boxH / 2);
             ctx.rotate(rotRad);
-            ctx.font = `${fWeight} ${fSize}px ${fFamily}`;
             ctx.textBaseline = 'top';
             ctx.fillStyle = anno.color;
             ctx.textAlign = align;
 
-            let textX = -aw / 2 + 4;
+            let textX = -aw / 2 + padX;
             if (align === 'center') textX = 0;
-            else if (align === 'right') textX = aw / 2 - 4;
+            else if (align === 'right') textX = aw / 2 - padX;
 
+            const startY = anno.lineHeight ? -boxH / 2 + (lineH - fSize) / 2 : -boxH / 2 + 2;
             lines.forEach((line, idx) => {
-              ctx.fillText(line, textX, -boxH / 2 + 2 + idx * lineH);
+              ctx.fillText(line, textX, startY + idx * lineH);
             });
             ctx.restore();
           } else if ((anno.type === 'image' || anno.type === 'signature') && anno.dataUrl) {
@@ -2875,6 +3413,7 @@ document.getElementById('pdfExportBtn').addEventListener('click', async () => {
     a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 
+    document.body.classList.remove('pdf-dirty');
     setPdfStatus('PDF 匯出成功！已開始下載。', 'success');
   } catch (err) {
     console.error(err);
@@ -2883,6 +3422,412 @@ document.getElementById('pdfExportBtn').addEventListener('click', async () => {
     exportBtn.disabled = false;
   }
 });
+
+/* ================= Acrobat-style workspace UX ================= */
+const pdfAppShell = document.getElementById('pdfAppShell');
+const pdfDocNameEl = document.getElementById('pdfDocName');
+const pdfModeHintEl = document.getElementById('pdfModeHint');
+const pdfPropsTitleEl = document.getElementById('pdfPropsTitle');
+const pdfPropsHintEl = document.getElementById('pdfPropsHint');
+const pdfPrevPageBtn = document.getElementById('pdfPrevPageBtn');
+const pdfNextPageBtn = document.getElementById('pdfNextPageBtn');
+const pdfPageJumpInput = document.getElementById('pdfPageJumpInput');
+const pdfPageTotalEl = document.getElementById('pdfPageTotal');
+const pdfZoomSelect = document.getElementById('pdfZoomSelect');
+const pdfDuplicateBtn = document.getElementById('pdfDuplicateBtn');
+const pdfDeleteAnnoBtn = document.getElementById('pdfDeleteAnnoBtn');
+const pdfSearchBar = document.getElementById('pdfSearchBar');
+const pdfSearchInput = document.getElementById('pdfSearchInput');
+const pdfSearchCountEl = document.getElementById('pdfSearchCount');
+
+const PDF_MODE_UI = {
+  select:    { title: '選取工具', hint: '點選物件即可移動、縮放或旋轉；<strong>雙擊原檔段落</strong>可整段編輯。', props: '點選頁面上的文字、圖片或簽名後，可在這裡調整它的字型、顏色與位置。' },
+  editNative:{ title: '編輯原檔文字', hint: '點一下段落，<strong>整段一起編輯</strong>，字級與字型維持原稿。', props: '點選段落後會沿用原稿的字型、字級、字重、行距與顏色；需要時再在這裡微調。' },
+  text:      { title: '加入文字', hint: '在頁面上<strong>點一下</strong>，文字框就會出現在那裡。', props: '先設定字型、字級與顏色，再到頁面上點一下放置文字。' },
+  pen:       { title: '畫筆', hint: '按住滑鼠或手指，在頁面上自由書寫。', props: '選擇顏色與筆觸粗細後，直接在頁面上書寫。' },
+  highlighter:{ title: '螢光筆', hint: '拖曳劃過想標記的地方。', props: '選擇顏色與粗細後，拖曳劃過要標記的內容。' },
+  hand:      { title: '手形工具', hint: '拖曳頁面來捲動檢視，不會改到內容。', props: '拖曳捲動頁面。按住空白鍵也能暫時切換到手形工具。' }
+};
+function updatePdfModeUI(mode) {
+  const ui = PDF_MODE_UI[mode] || PDF_MODE_UI.select;
+  if (pdfModeHintEl) pdfModeHintEl.innerHTML = '<strong>' + ui.title + '</strong>　' + ui.hint;
+  if (pdfPropsTitleEl) pdfPropsTitleEl.textContent = ui.title;
+  if (pdfPropsHintEl) pdfPropsHintEl.textContent = ui.props;
+  const colorSection = document.getElementById('colorPropsSection');
+  if (colorSection) colorSection.style.display = mode === 'hand' ? 'none' : '';
+  const objectSection = document.getElementById('objectPropsSection');
+  if (objectSection) objectSection.style.display = (mode === 'pen' || mode === 'highlighter' || mode === 'hand') ? 'none' : '';
+  updateSelectionUI();
+}
+function updateSelectionUI() {
+  const anno = (typeof getSelectedAnnotation === 'function') ? getSelectedAnnotation() : null;
+  if (pdfDuplicateBtn) pdfDuplicateBtn.disabled = !anno;
+  if (pdfDeleteAnnoBtn) pdfDeleteAnnoBtn.disabled = !anno;
+}
+function syncPdfChrome() {
+  if (pdfDocNameEl) {
+    if (pdfDocs.length === 0) pdfDocNameEl.textContent = '尚未開啟檔案';
+    else if (pdfDocs.length === 1) pdfDocNameEl.textContent = pdfDocs[0].name;
+    else pdfDocNameEl.textContent = pdfDocs[0].name + ' 等 ' + pdfDocs.length + ' 個檔案';
+    pdfDocNameEl.title = pdfDocs.map(d => d.name).join('\n');
+  }
+  if (pdfPageJumpInput && document.activeElement !== pdfPageJumpInput) pdfPageJumpInput.value = currentPageIdx + 1;
+  if (pdfPageJumpInput) pdfPageJumpInput.max = Math.max(1, pdfPages.length);
+  if (pdfPageTotalEl) pdfPageTotalEl.textContent = Math.max(1, pdfPages.length);
+  if (pdfPrevPageBtn) pdfPrevPageBtn.disabled = currentPageIdx <= 0;
+  if (pdfNextPageBtn) pdfNextPageBtn.disabled = currentPageIdx >= pdfPages.length - 1;
+  const activeThumb = pdfThumbsList.querySelector('.pdf-thumb-item.active');
+  if (activeThumb) activeThumb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  updateSelectionUI();
+}
+async function goToPage(idx) {
+  if (!pdfPages.length) return;
+  const target = Math.max(0, Math.min(pdfPages.length - 1, idx));
+  if (target === currentPageIdx) { syncPdfChrome(); return; }
+  currentPageIdx = target;
+  selectedAnnoId = null;
+  renderThumbs();
+  await renderCurrentPage();
+  pdfStagePanel.scrollTop = 0;
+}
+pdfPrevPageBtn.addEventListener('click', () => goToPage(currentPageIdx - 1));
+pdfNextPageBtn.addEventListener('click', () => goToPage(currentPageIdx + 1));
+pdfPageJumpInput.addEventListener('change', () => goToPage((Number(pdfPageJumpInput.value) || 1) - 1));
+pdfPageJumpInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') pdfPageJumpInput.blur(); });
+
+async function setPdfZoom(factor) {
+  userZoomFactor = Math.max(0.3, Math.min(2.2, +factor.toFixed(2)));
+  await renderCurrentPage();
+}
+pdfZoomSelect.addEventListener('change', async () => {
+  if (!pdfZoomSelect.value) return;
+  const v = Number(pdfZoomSelect.value);
+  pdfZoomSelect.value = '';
+  await setPdfZoom(v);
+});
+document.getElementById('pdfFitPageBtn').addEventListener('click', async () => {
+  const cw = pdfCanvasContainer.clientWidth, ch = pdfCanvasContainer.clientHeight;
+  if (!cw || !ch) return;
+  const fitWidthBase = Math.max(320, pdfStagePanel.clientWidth - 36);
+  const availH = Math.max(240, pdfStagePanel.clientHeight - 118);
+  const factor = Math.min(1, availH / (fitWidthBase * (ch / cw)));
+  await setPdfZoom(factor);
+});
+let wheelZoomTimer = null;
+pdfStagePanel.addEventListener('wheel', (e) => {
+  if (!(e.ctrlKey || e.metaKey) || !pdfPages.length) return;
+  e.preventDefault();
+  const next = userZoomFactor * (e.deltaY < 0 ? 1.1 : 0.9);
+  clearTimeout(wheelZoomTimer);
+  wheelZoomTimer = setTimeout(() => setPdfZoom(next), 90);
+}, { passive: false });
+
+/* Thumbnails toggle */
+const pdfThumbsToggleBtn = document.getElementById('pdfThumbsToggleBtn');
+pdfThumbsToggleBtn.addEventListener('click', async () => {
+  const hidden = pdfAppShell.classList.toggle('thumbs-hidden');
+  pdfThumbsToggleBtn.classList.toggle('active', !hidden);
+  pdfThumbsToggleBtn.setAttribute('aria-pressed', String(!hidden));
+  if (pdfPages.length) setTimeout(() => renderCurrentPage(), 60);
+});
+if (window.innerWidth < 900) {
+  pdfAppShell.classList.add('thumbs-hidden');
+  pdfThumbsToggleBtn.setAttribute('aria-pressed', 'false');
+} else {
+  pdfThumbsToggleBtn.classList.add('active');
+}
+
+/* Colour swatches */
+document.querySelectorAll('[data-swatch]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    pdfToolColor.value = btn.dataset.swatch;
+    colorUndoPushed = false;
+    pdfToolColor.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+});
+
+/* Duplicate / delete selected object */
+async function duplicateSelectedAnnotation() {
+  const anno = getSelectedAnnotation();
+  if (!anno) return;
+  pushUndoState();
+  const clone = JSON.parse(JSON.stringify(anno));
+  clone.id = 'an_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+  clone.x = Math.min(0.92, (clone.x || 0) + 0.025);
+  clone.y = Math.min(0.92, (clone.y || 0) + 0.025);
+  if (clone.type === 'nativeEdit') {
+    clone.type = 'text';
+    delete clone.nativeKey; delete clone.nativeKeys; delete clone.origStr; delete clone.boxNorm; delete clone.boxNorms; delete clone.nativeTargets;
+    delete clone.pdfTx; delete clone.pdfWidthPt;
+  }
+  pdfPages[currentPageIdx].annotations.push(clone);
+  selectedAnnoId = clone.id;
+  renderAnnotations(clone.id);
+  await updateCurrentPageThumbnail();
+}
+async function deleteSelectedAnnotation() {
+  const anno = getSelectedAnnotation();
+  if (!anno) return;
+  pushUndoState();
+  const wasNative = anno.type === 'nativeEdit';
+  const pg = pdfPages[currentPageIdx];
+  pg.annotations = pg.annotations.filter(a => a.id !== anno.id);
+  selectedAnnoId = null;
+  if (wasNative) await renderCurrentPage(); else renderAnnotations();
+  await updateCurrentPageThumbnail();
+  updateSelectionUI();
+}
+pdfDuplicateBtn.addEventListener('click', duplicateSelectedAnnotation);
+pdfDeleteAnnoBtn.addEventListener('click', deleteSelectedAnnotation);
+pdfOverlayLayer.addEventListener('pointerup', () => setTimeout(updateSelectionUI, 0));
+
+/* Double-click original text in Select mode = edit it (Acrobat behaviour) */
+pdfOverlayLayer.addEventListener('dblclick', (e) => {
+  if (currentMode !== 'select' || e.target !== pdfOverlayLayer) return;
+  const spans = pdfNativeTextLayer.querySelectorAll('.native-text-span');
+  for (const span of spans) {
+    const r = span.getBoundingClientRect();
+    if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
+      span.click();
+      return;
+    }
+  }
+});
+
+/* Hand tool: drag to scroll */
+let handPan = null;
+pdfStagePanel.addEventListener('pointerdown', (e) => {
+  if (currentMode !== 'hand') return;
+  handPan = { x: e.clientX, y: e.clientY, left: pdfStagePanel.scrollLeft, top: pdfStagePanel.scrollTop };
+  pdfStagePanel.classList.add('panning');
+  e.preventDefault();
+});
+window.addEventListener('pointermove', (e) => {
+  if (!handPan) return;
+  pdfStagePanel.scrollLeft = handPan.left - (e.clientX - handPan.x);
+  pdfStagePanel.scrollTop = handPan.top - (e.clientY - handPan.y);
+});
+window.addEventListener('pointerup', () => {
+  handPan = null;
+  pdfStagePanel.classList.remove('panning');
+});
+
+/* Search */
+let searchMatches = [];
+let searchQuery = '';
+const pageTextCache = new Map();
+function compactText(s) { return (s || '').toLowerCase().replace(/\s+/g, ''); }
+async function getPageSearchText(pg) {
+  const key = pg.docIndex + ':' + pg.pageIndex;
+  if (pageTextCache.has(key)) return pageTextCache.get(key);
+  const page = await pdfDocs[pg.docIndex].pdfjsDoc.getPage(pg.pageIndex + 1);
+  const tc = await page.getTextContent();
+  const text = compactText(tc.items.map(i => i.str).join(' '));
+  pageTextCache.set(key, text);
+  return text;
+}
+function applySearchHighlights() {
+  const q = compactText(searchQuery);
+  pdfNativeTextLayer.querySelectorAll('.native-text-span').forEach(span => {
+    span.classList.toggle('search-hit', !!q && compactText(span.dataset.text).includes(q));
+  });
+}
+async function runPdfSearch(advance) {
+  searchQuery = pdfSearchInput.value.trim();
+  if (!searchQuery) {
+    searchMatches = [];
+    pdfSearchCountEl.textContent = '';
+    applySearchHighlights();
+    return;
+  }
+  pdfSearchCountEl.textContent = '搜尋中…';
+  const q = compactText(searchQuery);
+  const matches = [];
+  for (let i = 0; i < pdfPages.length; i++) {
+    const text = await getPageSearchText(pdfPages[i]);
+    if (text.includes(q)) matches.push(i);
+  }
+  searchMatches = matches;
+  if (!matches.length) {
+    pdfSearchCountEl.textContent = '找不到';
+    applySearchHighlights();
+    return;
+  }
+  let target;
+  if (advance > 0) target = matches.find(i => i > currentPageIdx) ?? matches[0];
+  else if (advance < 0) target = [...matches].reverse().find(i => i < currentPageIdx) ?? matches[matches.length - 1];
+  else target = matches.includes(currentPageIdx) ? currentPageIdx : (matches.find(i => i > currentPageIdx) ?? matches[0]);
+  await goToPage(target);
+  applySearchHighlights();
+  pdfSearchCountEl.textContent = '第 ' + (matches.indexOf(target) + 1) + ' / ' + matches.length + ' 頁符合';
+}
+function openPdfSearch() {
+  pdfSearchBar.hidden = false;
+  pdfSearchInput.focus();
+  pdfSearchInput.select();
+}
+function closePdfSearch() {
+  pdfSearchBar.hidden = true;
+  searchQuery = '';
+  searchMatches = [];
+  pdfSearchCountEl.textContent = '';
+  applySearchHighlights();
+}
+document.querySelectorAll('.pdf-search-toggle').forEach(b => b.addEventListener('click', openPdfSearch));
+document.getElementById('pdfSearchCloseBtn').addEventListener('click', closePdfSearch);
+document.getElementById('pdfSearchNextBtn').addEventListener('click', () => runPdfSearch(1));
+document.getElementById('pdfSearchPrevBtn').addEventListener('click', () => runPdfSearch(-1));
+let searchDebounce = null;
+pdfSearchInput.addEventListener('input', () => {
+  clearTimeout(searchDebounce);
+  searchDebounce = setTimeout(() => runPdfSearch(0), 350);
+});
+pdfSearchInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') { e.preventDefault(); runPdfSearch(e.shiftKey ? -1 : 1); }
+  if (e.key === 'Escape') closePdfSearch();
+});
+
+/* Drag PDFs onto the workspace to append; paste images to insert */
+pdfWorkspace.addEventListener('dragover', (e) => { e.preventDefault(); });
+pdfWorkspace.addEventListener('drop', (e) => {
+  const files = [...(e.dataTransfer.files || [])].filter(f => /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name));
+  if (!files.length) return;
+  e.preventDefault();
+  loadPdfFiles(files, true);
+});
+document.addEventListener('paste', (e) => {
+  if (!pdfPages.length || !document.getElementById('panel-pdf').classList.contains('active')) return;
+  if (document.activeElement && (document.activeElement.isContentEditable || /INPUT|TEXTAREA/.test(document.activeElement.tagName))) return;
+  const item = [...(e.clipboardData.items || [])].find(i => i.type.startsWith('image/'));
+  if (!item) return;
+  const file = item.getAsFile();
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = async () => {
+      pushUndoState();
+      const ratio = img.height / img.width;
+      const w = 0.28;
+      const stageRatio = pdfCanvasContainer.clientWidth / pdfCanvasContainer.clientHeight;
+      const anno = { id: 'img_' + Date.now(), type: 'image', x: 0.35, y: 0.3, w, h: w * ratio * stageRatio, rotation: 0, dataUrl: reader.result };
+      pdfPages[currentPageIdx].annotations.push(anno);
+      selectedAnnoId = anno.id;
+      setActiveToolMode('select');
+      renderAnnotations(anno.id);
+      await updateCurrentPageThumbnail();
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+/* Keyboard shortcuts */
+let annoClipboard = null;
+let spaceHandPrevMode = null;
+let nudgeThumbTimer = null;
+function isTypingTarget() {
+  const el = document.activeElement;
+  return !!el && (el.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(el.tagName));
+}
+document.addEventListener('keydown', async (e) => {
+  const panelActive = document.getElementById('panel-pdf').classList.contains('active');
+  if (!panelActive) return;
+  const mod = e.ctrlKey || e.metaKey;
+  const key = e.key.toLowerCase();
+  if (mod && key === 'o') { e.preventDefault(); pdfFileInput.click(); return; }
+  if (!pdfPages.length) return;
+  if (mod && key === 's') { e.preventDefault(); document.getElementById('pdfExportBtn').click(); return; }
+  if (mod && key === 'f') { e.preventDefault(); openPdfSearch(); return; }
+  if (isTypingTarget()) return;
+  if (mod && (key === '=' || key === '+')) { e.preventDefault(); setPdfZoom(userZoomFactor + 0.15); return; }
+  if (mod && key === '-') { e.preventDefault(); setPdfZoom(userZoomFactor - 0.15); return; }
+  if (mod && key === '0') { e.preventDefault(); setPdfZoom(1); return; }
+  if (mod && key === 'd') { e.preventDefault(); duplicateSelectedAnnotation(); return; }
+  if (mod && key === 'c' && getSelectedAnnotation() && !window.getSelection().toString()) {
+    annoClipboard = JSON.parse(JSON.stringify(getSelectedAnnotation()));
+    return;
+  }
+  if (mod && key === 'v' && annoClipboard) {
+    e.preventDefault();
+    pushUndoState();
+    const clone = JSON.parse(JSON.stringify(annoClipboard));
+    clone.id = 'an_' + Date.now();
+    clone.x = Math.min(0.92, (clone.x || 0) + 0.025);
+    clone.y = Math.min(0.92, (clone.y || 0) + 0.025);
+    if (clone.type === 'nativeEdit') { clone.type = 'text'; delete clone.nativeKey; delete clone.nativeKeys; delete clone.origStr; delete clone.boxNorm; delete clone.boxNorms; delete clone.nativeTargets; delete clone.pdfTx; delete clone.pdfWidthPt; }
+    pdfPages[currentPageIdx].annotations.push(clone);
+    selectedAnnoId = clone.id;
+    renderAnnotations(clone.id);
+    await updateCurrentPageThumbnail();
+    return;
+  }
+  if (mod || e.altKey) return;
+  if (e.key === ' ' && spaceHandPrevMode === null) {
+    e.preventDefault();
+    spaceHandPrevMode = currentMode;
+    setActiveToolMode('hand');
+    return;
+  }
+  if (e.key === 'Escape') {
+    if (!pdfSearchBar.hidden) { closePdfSearch(); return; }
+    selectedAnnoId = null;
+    document.querySelectorAll('.pdf-anno-item').forEach(i => i.classList.remove('selected'));
+    setActiveToolMode('select');
+    updateSelectionUI();
+    return;
+  }
+  if ((e.key === 'Delete' || e.key === 'Backspace') && getSelectedAnnotation()) {
+    e.preventDefault();
+    deleteSelectedAnnotation();
+    return;
+  }
+  if (e.key === 'PageDown') { e.preventDefault(); goToPage(currentPageIdx + 1); return; }
+  if (e.key === 'PageUp') { e.preventDefault(); goToPage(currentPageIdx - 1); return; }
+  if (e.key.startsWith('Arrow') && getSelectedAnnotation()) {
+    e.preventDefault();
+    const anno = getSelectedAnnotation();
+    if (!e.repeat) pushUndoState();
+    const step = e.shiftKey ? 10 : 1;
+    const dx = (e.key === 'ArrowRight' ? step : e.key === 'ArrowLeft' ? -step : 0) / pdfCanvasContainer.clientWidth;
+    const dy = (e.key === 'ArrowDown' ? step : e.key === 'ArrowUp' ? -step : 0) / pdfCanvasContainer.clientHeight;
+    anno.x = Math.max(-0.2, Math.min(0.96, anno.x + dx));
+    anno.y = Math.max(-0.2, Math.min(0.96, anno.y + dy));
+    renderAnnotations();
+    clearTimeout(nudgeThumbTimer);
+    nudgeThumbTimer = setTimeout(() => updateCurrentPageThumbnail(), 350);
+    return;
+  }
+  const toolKeys = { v: 'select', e: 'editNative', t: 'text', p: 'pen', m: 'highlighter', h: 'hand' };
+  if (toolKeys[key]) setActiveToolMode(toolKeys[key]);
+});
+document.addEventListener('keyup', (e) => {
+  if (e.key === ' ' && spaceHandPrevMode !== null) {
+    setActiveToolMode(spaceHandPrevMode);
+    spaceHandPrevMode = null;
+  }
+});
+window.addEventListener('beforeunload', (e) => {
+  if (document.body.classList.contains('pdf-dirty') && pdfPages.length) {
+    e.preventDefault();
+    e.returnValue = '';
+  }
+});
+window.addEventListener('resize', () => {
+  if (pdfPages.length && document.getElementById('panel-pdf').classList.contains('active')) {
+    clearTimeout(window.__pdfResizeTimer);
+    window.__pdfResizeTimer = setTimeout(() => renderCurrentPage(), 180);
+  }
+});
+updatePdfModeUI('select');
+syncPdfChrome();
+/* Deep link: tools.html#pdf opens the PDF editor directly */
+tabBtns.forEach(btn => btn.addEventListener('click', () => {
+  history.replaceState(null, '', '#' + btn.dataset.tab);
+}));
+if (location.hash === '#pdf') {
+  document.querySelector('[data-tab="pdf"]').click();
+}
+
 </script>
 </body>
 </html>
