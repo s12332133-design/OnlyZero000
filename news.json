@@ -1,12 +1,30 @@
 {
-  "updated": "2026-12-15T18:51:56Z",
+  "updated": "2026-12-16T11:19:24Z",
   "source": "Google Alerts",
   "sources": [
     {
       "id": "virtual-character",
       "name": "虛擬角色",
-      "count": 6,
+      "count": 5,
       "items": [
+        {
+          "title": "The Rise of Virtual Fashion and the Gamers Who Choose Style Over Stats - MensXP",
+          "link": "https://www.mensxp.com/technology/gaming/187274-the-rise-of-virtual-fashion-and-the-gamers-who-choose-style-over-stats.html",
+          "published": "2026-12-16T01:33:36Z",
+          "summary": "... , role-playing games forced a familiar trade: the armor with the best defense numbers often made a character look like a walking tin can."
+        },
+        {
+          "title": "What Is Hatsune Miku? The Virtual Singer and Vocaloid, Explained - Japan Nakama",
+          "link": "https://www.japannakama.co.uk/lifestyle/what-is-hatsune-miku/",
+          "published": "2026-12-16T00:05:49Z",
+          "summary": "Hatsune Miku is singing software released in 2007, with a 16-year-old character on the box. How Vocaloid works, her songs and her concerts."
+        },
+        {
+          "title": "Disney patent describes AI characters that adapt replies to a user's mood and age",
+          "link": "https://tech.yahoo.com/ai/meta-ai/articles/disney-patent-describes-ai-characters-221121851.html",
+          "published": "2026-12-15T22:45:01Z",
+          "summary": "It can be a virtual character on a display, \"appearing to watch and ... The patent's drawings show a person interacting with a character on a ..."
+        },
         {
           "title": "Aina Brings Christmas Cheer to Android - Games Press",
           "link": "https://www.gamespress.com/en-US/Aina-Brings-Christmas-Cheer-to-Android",
@@ -18,30 +36,6 @@
           "link": "https://blogmickey.com/2026/12/disney-granted-patent-that-describes-ai-characters-who-adapt-to-guest-moods/",
           "published": "2026-12-15T12:46:47Z",
           "summary": "A virtual character on a display; A robot or other machine; An automated or interactive voice response system. As always, the patent names no theme ..."
-        },
-        {
-          "title": "The real meaning in the fake world of GTA VI | The Gray Area - YouTube",
-          "link": "https://www.youtube.com/watch?v=B_Z-1QjKLc4",
-          "published": "2026-12-15T10:47:57Z",
-          "summary": "... virtual snake 01:03:32 Why we may never make another game like GTA 6 We would love to hear from you. To tell us what you thought of this episode ..."
-        },
-        {
-          "title": "The #1 Alternative to Candy AI and why Lerk AI is dominating right - openPR.com",
-          "link": "https://www.openpr.com/news/4715585/the-1-alternative-to-candy-ai-and-why-lerk-ai-is-dominating-right",
-          "published": "2026-12-15T07:52:23Z",
-          "summary": "... virtual companionship, interactive storytelling, and personalized conversations. ... Lerk AI addresses these expectations through a character ..."
-        },
-        {
-          "title": "GTA 6 Mod Adds a Working iPhone That Can Play Minecraft, Browse the Internet and Make Calls",
-          "link": "https://www.player.one/gta-6-mod-adds-working-iphone-that-can-play-minecraft-browse-internet-make-calls-164839",
-          "published": "2026-12-15T03:44:57Z",
-          "summary": "... character's in-game location. The virtual iPhone's camera uses GTA 6's native viewfinder, while audio and microphone input also work inside iOS ..."
-        },
-        {
-          "title": "That moody singer on your streaming playlist might not even exist | Dagens.com",
-          "link": "https://www.dagens.com/technology/ai/that-moody-singer-on-your-streaming-playlist-might-not-even-exist",
-          "published": "2026-12-14T16:19:26Z",
-          "summary": "Spotify says it only applies an AI persona badge when listeners might mistake a virtual character for a flesh-and-blood singer. Apple Music relies ..."
         }
       ]
     },
@@ -51,28 +45,28 @@
       "count": 4,
       "items": [
         {
+          "title": "【這笑聲確認是真粉】玖壹壹壓軸飆唱！舞台噴彩帶竟全落在春風頭上XD 影片授權 - Facebook",
+          "link": "https://www.facebook.com/ETtoday/videos/%E9%80%99%E7%AC%91%E8%81%B2%E7%A2%BA%E8%AA%8D%E6%98%AF%E7%9C%9F%E7%B2%89%E7%8E%96%E5%A3%B9%E5%A3%B9%E5%A3%93%E8%BB%B8%E9%A3%86%E5%94%B1%E8%88%9E%E5%8F%B0%E5%99%B4%E5%BD%A9%E5%B8%B6%E7%AB%9F%E5%85%A8%E8%90%BD%E5%9C%A8%E6%98%A5%E9%A2%A8%E9%A0%AD%E4%B8%8Axd/1080952341698470/",
+          "published": "2026-12-15T20:02:52Z",
+          "summary": "八三夭阿璞誇韋禮安「舞王」 唱跳完〈女孩. 00:34. 八三夭阿璞誇韋禮安「舞王」 唱跳完〈女孩〉：陣亡的亡XD. Aug 17, 2026 · 8K views. #豆花妹突然發現有鏡頭 ..."
+        },
+        {
+          "title": "2027台北跨年卡司曝光！A-Lin、盧廣仲、YENA同台，5566睽違10年重登跨年舞台！",
+          "link": "https://www.juksy.com/article/158164",
+          "published": "2026-12-15T19:42:50Z",
+          "summary": "台北市政府觀傳局12月1日公布「2027臺北最High新年城」跨年晚會卡司，A-Lin、盧廣仲、YENA、5566、八三夭、麋先生、戴愛玲、孫盛希與Gummy B將輪番登場， ..."
+        },
+        {
+          "title": "桃園跨年晚會11組卡司曝光，小鐘何妤玟圓圓搭檔主持！A16橫山站12/31開唱！ - JUKSY 街星",
+          "link": "https://www.juksy.com/article/158163",
+          "published": "2026-12-15T19:24:32Z",
+          "summary": "搖滾天團八三夭將陪民眾一同倒數，GX則接棒為新的一年開場。觀旅局表示，今年以建立跨世代流行音樂記憶為主軸，希望透過高傳唱度的熱門金曲，把現場打造成 ..."
+        },
+        {
           "title": "在夜色里重新做回那个追青春的孩子|靜宜大學|八三夭|沒有翅膀的人_新浪新闻",
           "link": "https://www.sina.cn/news/detail/5376486975996594.html",
           "published": "2026-12-15T13:25:55Z",
           "summary": "八三夭乐团发布静宜大学校庆演唱会现场照片，成员们在舞台上进行表演。博文同时公布了2026 年“没有翅膀的人”世界巡回演唱会计划，包含2026 年12 月26 日澳门 ..."
-        },
-        {
-          "title": "SJ圭賢首度在台跨年！壓軸登台東唱中文歌笑喊「戰服怎麼準備」 - 生活 - 中時新聞網",
-          "link": "https://www.chinatimes.com/realtimenews/20261215002182-260405",
-          "published": "2026-12-15T04:10:37Z",
-          "summary": "... 8成. 04:102026/12/03. 地方 · 經歷颱風後重磅回歸GOT7成員BamBam、MARK來台夢幻共演. 19:152026/12/14. 娛樂 · 八三夭阿璞住家超驚人！SJ圭賢一看認了想在台灣 ..."
-        },
-        {
-          "title": "圭賢首度來台跨年！「跨後壓軸」2027首唱獻給台東 - 自由娛樂",
-          "link": "https://ent.ltn.com.tw/news/breakingnews/5673030",
-          "published": "2026-12-15T03:15:07Z",
-          "summary": "台東跨年「首波卡司名單」出爐金曲歌王歌后全來了. SJ圭賢竟請到 ..."
-        },
-        {
-          "title": "台北跨年不散場！國父紀念館首推「續攤HIGH整晚」 餐車市集、遊戲PK一路玩到元旦升旗",
-          "link": "https://www.taiwannews.com.tw/zh/news/6488725",
-          "published": "2026-12-15T03:08:51Z",
-          "summary": "除了元旦凌晨的續攤企劃，今年跨年夜演出陣容同樣星光熠熠。台北市民廣場主舞台邀集A-Lin、韓國人氣女歌手YENA、盧廣仲、5566、八三夭、麋先生MIXER、戴愛玲、 ..."
         }
       ]
     },
@@ -82,124 +76,124 @@
       "count": 20,
       "items": [
         {
+          "title": "銀髮族健康玩！新北市立圖書館平溪分館推銀髮融合玩具服務| 中央社訊息平台",
+          "link": "https://www.cna.com.tw/postwrite/chi/453160",
+          "published": "2026-12-16T06:24:44Z",
+          "summary": "銀髮融合玩具服務，多款銀髮認證遊戲，免費提供長者借用。 耶誕即將到來，為了鼓勵長者走出家門、增加社交互動，延緩失智及老化風險，新北市立圖書館平溪 ..."
+        },
+        {
+          "title": "皮克斯巡迴展高雄登場！走進卡爾爺爺的家、可可夜總會亡靈世界 - 旅遊雲",
+          "link": "https://travel.ettoday.net/article/3289712.htm",
+          "published": "2026-12-16T06:09:35Z",
+          "summary": "專欄作者名稱 · △觀眾化身玩具，重現「安弟來了！」經典一幕。（圖／迪士尼提供） · △《料理鼠王》的巴黎廚房，窗外就是艾菲爾鐵塔。（圖／迪士尼提供）. 元素方 ..."
+        },
+        {
+          "title": "高雄「皮克斯世界巡迴展」實拍搶先看！《玩具總動員》安弟房間1 - 上報",
+          "link": "https://www.upmedia.mg/tw/lifestyle/travel/277048",
+          "published": "2026-12-16T06:09:01Z",
+          "summary": "變成《玩具總動員》安弟房間裡的小玩具，再走進毛怪與大眼仔工作的怪獸電力公司，皮克斯動畫裡的場景即將在高雄成真！「MUNDO PIXAR皮克斯世界..."
+        },
+        {
+          "title": "旺角先達風光不再？港人貼相懷緬「看不完的精品和玩具」 網民數5大衰落原因：自己整死自己",
+          "link": "https://www.stheadline.com/lifetips/3648535/%E6%97%BA%E8%A7%92%E5%85%88%E9%81%94%E9%A2%A8%E5%85%89%E4%B8%8D%E5%86%8D%E6%B8%AF%E4%BA%BA%E8%B2%BC%E7%9B%B8%E6%87%B7%E7%B7%AC%E7%9C%8B%E4%B8%8D%E5%AE%8C%E7%9A%84%E7%B2%BE%E5%93%81%E5%92%8C%E7%8E%A9%E5%85%B7-%E7%B6%B2%E6%B0%91%E6%95%B85%E5%A4%A7%E8%A1%B0%E8%90%BD%E5%8E%9F%E5%9B%A0%E8%87%AA%E5%B7%B1%E6%95%B4%E6%AD%BB%E8%87%AA%E5%B7%B1",
+          "published": "2026-12-16T06:08:40Z",
+          "summary": "發文者憶述，數十年前走進先達廣場，場內不但「人山人海，店舖林立」，更有「看不完的精品和玩具」，逛完模型玩具店後還可到茶餐廳吃飯；如今目睹商場冷清 ..."
+        },
+        {
+          "title": "爬不上安弟的床啦！皮克斯展高雄搶先開箱13大電影場景神還原 - 觸mii - 中時新聞網",
+          "link": "https://truemii.chinatimes.com/content/20261216002409-265001",
+          "published": "2026-12-16T06:07:02Z",
+          "summary": "放大版的玩具總動員場景，讓人瞬間變迷你。（柯宗緯攝）. 高雄85大樓旁驚現巨型皮克斯彩球！《MUNDO PIXAR 皮克斯世界巡迴展》將於18日登場，今（16）日首度 ..."
+        },
+        {
+          "title": "拿槍上北宜公路「射螞蟻洞」無聊男下場曝 - 鏡週刊",
+          "link": "https://www.mirrormedia.mg/external/setn_1956547",
+          "published": "2026-12-16T05:35:15Z",
+          "summary": "新北市彭姓男子日前在坪林區北宜公路45.6公里處，拿外觀類似真槍的玩具槍，朝樹葉及螞蟻洞射擊；民眾直擊報案，彭男被依法送辦，被依社會秩序維護法裁處3000 ..."
+        },
+        {
+          "title": "高雄皮克斯世界巡迴展12/18登場！13座電影場景1比1還原，預售雙人票每人825元！",
+          "link": "https://www.juksy.com/article/158343",
+          "published": "2026-12-16T05:29:22Z",
+          "summary": "《Mundo Pixar Experience》皮克斯世界巡迴展台灣站將於12月18日在高雄開展，展期一路到2027年4月18日，橫跨聖誕節、跨年、寒假與農曆春節。展覽集結《玩具 ..."
+        },
+        {
+          "title": "皮克斯巡迴展開箱《玩具總動員》.《腦筋急轉彎》場景全還原｜TVBS新聞@TVBSNEWS01",
+          "link": "https://www.youtube.com/watch?v=SG9i6haqmP0",
+          "published": "2026-12-16T05:13:41Z",
+          "summary": "皮克斯世界巡迴展台灣站本周將登場，TVBS帶您搶先開箱內部，包含\"天外奇蹟\"、\"玩具總動員\"、\"腦筋急轉彎\"的場景通通還原、相當可愛；團隊也說觀察到台灣是 ..."
+        },
+        {
+          "title": "BANPRESTO景品『七龍珠Z MATCH MAKERS布羅利（VS超級賽亞人孫悟空）』大魄力肌肉出擊！",
+          "link": "https://www.toy-people.com/?p=117776",
+          "published": "2026-12-16T05:10:26Z",
+          "summary": "日本BANDAISPIRITS公司旗下景品玩具品牌BANPRESTO發行、以兩位角色對戰場景為主題製作的人氣系列「MATCHMAKERS」，發表了來自《七龍珠Z》的最新商品「布羅 ..."
+        },
+        {
+          "title": "有片｜自製「捏捏樂」蠟液高溫逾210度消防：遇水沸騰膨脹1700倍或引發蒸汽爆炸 - Now 新聞",
+          "link": "https://news.now.com/mobile/international/player?newsId=673442",
+          "published": "2026-12-16T05:01:22Z",
+          "summary": "【Now新聞台】社交平台近期興起在家自製「捏捏樂」解壓玩具的熱潮，然而多地網民模仿時不慎被高溫蠟油燙傷。消防部門實測證實，加熱後的蠟液溫度超過攝氏210 ..."
+        },
+        {
+          "title": "【San-X 90週年紀念展in台灣】高雄夢時代登場！趴趴熊、拉拉熊與角落小夥伴攜手亮相！",
+          "link": "https://news.para-daily.com/2026/12/16/san-x-90-th-anv-exhibition-1216/",
+          "published": "2026-12-16T04:17:37Z",
+          "summary": "動漫玩具 > 動漫周邊 > 【San-X 90週年紀念展in台灣】高雄夢時代登場！趴趴熊、拉拉熊與角落小夥伴攜手亮相！ 分享: 動漫周邊. 【San-X 90週年紀念展in台灣】 ..."
+        },
+        {
+          "title": "YouTube",
+          "link": "https://www.youtube.com/shorts/hYK8-MgkAsg",
+          "published": "2026-12-16T02:56:18Z",
+          "summary": "寶寶坐不住？《種蘿蔔》兒歌遊戲用紙杯和玩具玩起來，抓放之間練專注與手眼協調   #啟蒙早教 #親子遊戲 #兒歌早教. Like. 0. Share. Please sign in."
+        },
+        {
+          "title": "輝立黃瑋傑：布魯可主打高性價比瞄準全球化機遇 - 股市漁夫",
+          "link": "https://www.stockfisher.com.hk/news/3ccae566-6b94-45ec-b108-767e1cdeacb1",
+          "published": "2026-12-16T02:30:13Z",
+          "summary": "市場消息指，內地拼搭角色類玩具龍頭布魯可(00325)近年採取「全人羣、全價位和全球化」的增長策略，透過高效商業化運作持續擴展IP矩陣。"
+        },
+        {
+          "title": "Hot Toys《復仇者聯盟：終局之戰》「美國隊長（戰鬥版）Artisan Edition」1/6 比例收藏級 ... - 玩具人",
+          "link": "https://www.toy-people.com/?p=117763",
+          "published": "2026-12-16T02:13:51Z",
+          "summary": "香港玩具品牌HotToys公開出自漫威電影《復仇者聯盟：終局之戰》的最新商品「美國隊長（戰鬥版）ArtisanEdition」1/6比例收藏級可動人偶，以羊毛植髮頭雕搭配 ..."
+        },
+        {
+          "title": "不安全? 一輛玩具小車嵌進童鞋底SKECHERS遭江蘇罰逾4.5萬元| 世界新聞網",
+          "link": "https://www.worldjournal.com/wj/story/121344/9941437",
+          "published": "2026-12-16T01:03:25Z",
+          "summary": "美國運動品牌SKECHERS(大陸譯名斯凱奇)因銷售附有可拆卸玩具小車的童鞋，未符合嬰幼兒鞋小附件安全規定，遭中國江蘇太倉市市場監督管理局處罰，罰款3.1萬元 ..."
+        },
+        {
+          "title": "玩具槍配件網店遭關停平台稱涉違規銷售 - 即時新聞",
+          "link": "https://hk.on.cc/hk/bkn/cnt/news/20261216/bkn-20261216020911215-1216_00822_001.html",
+          "published": "2026-12-16T00:18:58Z",
+          "summary": "內媒周二（15日）報道，河南洛陽市一名商戶5間網店被關停，涉售賣玩具槍配件，關停導致30、40名員工無工開。平台稱其涉嫌..."
+        },
+        {
+          "title": "攪拌車垃圾車和消防車摔倒了，拖車過來拉走 - YouTube",
+          "link": "https://www.youtube.com/watch?v=iif1P6mgWCI",
+          "published": "2026-12-15T23:55:15Z",
+          "summary": "攪拌車垃圾車和消防車摔倒了，拖車過來拉走，工程車動畫片大全#攪拌車 #消防車 #垃圾車 #工程車動畫 #玩具視頻. @fgdfdhfdg No likes No views 9 min ago."
+        },
+        {
+          "title": "預防兒童哽塞國際宣導活動共同守護兒童安全 - 澎湖e傳媒",
+          "link": "https://www.phnes.net/%E9%A0%90%E9%98%B2%E5%85%92%E7%AB%A5%E5%93%BD%E5%A1%9E%E5%9C%8B%E9%9A%9B%E5%AE%A3%E5%B0%8E%E6%B4%BB%E5%8B%95-%E5%85%B1%E5%90%8C%E5%AE%88%E8%AD%B7%E5%85%92%E7%AB%A5%E5%AE%89%E5%85%A8",
+          "published": "2026-12-15T22:03:20Z",
+          "summary": "為響應韓國消費者院發起之「預防兒童哽塞國際宣導活動」，行政院消費者保護處提醒，兒童玩具及生活用品中的小零件，可能因誤吞造成哽塞風險，呼籲照顧者、 ..."
+        },
+        {
+          "title": "一發入魂！搖出骨嘰的龍骨這麼簡單！？ #申請加       #  嘰Ossia #  嘰Ossia頻間迴響#日常拆盲盒",
+          "link": "https://www.youtube.com/watch?v=Kcwp1BwFep8",
+          "published": "2026-12-15T19:20:02Z",
+          "summary": "Comments · Shorts · 誰說包包不能咕  閨蜜款這不就有了小伶玩具| Xiaoling toy #玩具開箱#小伶玩具#伶可家族 · 妹妹又闖禍，竟然把姐姐的盲盒玩具拆開了？#親子 ..."
+        },
+        {
           "title": "布魯可出海有成上望70元 - 投資",
           "link": "https://invest.hket.com/article/4241740/%E5%B8%83%E9%AD%AF%E5%8F%AF%E5%87%BA%E6%B5%B7%E6%9C%89%E6%88%90%20%E4%B8%8A%E6%9C%9B70%E5%85%83",
           "published": "2026-12-15T16:37:39Z",
           "summary": "布魯可（00325）定位為中國拼搭角色類玩具龍頭，主打「好而不貴」的性價比路綫，正透過「全人群、全價位和全球化」的增長策略，持續推動新品上市、品牌建設 ..."
-        },
-        {
-          "title": "充電盒打開還有梳妝鏡Womanizer推不到6公分的愉悅玩具 - Yahoo新聞",
-          "link": "https://tw.news.yahoo.com/%E5%85%85%E9%9B%BB%E7%9B%92%E6%89%93%E9%96%8B%E9%82%84%E6%9C%89%E6%A2%B3%E5%A6%9D%E9%8F%A1-womanizer%E6%8E%A8%E4%B8%8D%E5%88%B06%E5%85%AC%E5%88%86%E7%9A%84%E6%84%89%E6%82%85%E7%8E%A9%E5%85%B7-101404244.html",
-          "published": "2026-12-15T16:24:10Z",
-          "summary": "Womanizer推出品牌迄今最小的愉悅玩具「SNAP」，最長一邊只有5.8公分，已在台灣官方旗艦店蜜密選物販售，建議售價新台幣2,790元。 收納盒長7.4公分，充電方式 ..."
-        },
-        {
-          "title": "預備中   去  玩具“反”斗城揀禮物   | U Community 社群平台",
-          "link": "https://www.ulifestyle.com.hk/community/detailpost/96fa0187-5106-498e-aed5-98c195251df1/%E7%AF%80%E6%97%A5%E9%99%90%E5%AE%9A/%E9%A0%90%E5%82%99%E4%B8%AD-%E5%8E%BB%E7%8E%A9%E5%85%B7%E5%8F%8D%E6%96%97%E5%9F%8E/Melody-Kan/1066399",
-          "published": "2026-12-15T16:22:35Z",
-          "summary": "聖誕禮物去哪買？帶小朋友親身體驗玩具反斗城，發掘復仇者聯盟、Miffy及寶可夢等熱門玩具，更有精選優惠區適合挑選交換禮物。立即點擊，探索更多精彩內容."
-        },
-        {
-          "title": "基隆廟口10歲女童夜間「擺攤」賣玩具社工訪查結果出爐",
-          "link": "https://www.cmoney.tw/forum/article/191555986",
-          "published": "2026-12-15T16:12:15Z",
-          "summary": "一張塑膠椅就是攤位，價目表還是用注音寫的——13日晚間，基隆廟口夜市旁的路邊，一名10歲女童獨自坐著，賣起史萊姆、捏捏等玩具。據《Yahoo新聞》報導， ..."
-        },
-        {
-          "title": "Hot Toys《復仇者聯盟：終局之戰》「美國隊長（戰鬥版）」1/6 比例收藏級可動人偶升級素體配上汎 ...",
-          "link": "https://www.toy-people.com/?p=117779",
-          "published": "2026-12-15T16:01:25Z",
-          "summary": "Hot Toys《復仇者聯盟：終局之戰》「美國隊長（戰鬥版）」1/6 比例收藏級可動人偶升級素體配上汎合金盾牌及雷神之錘一同登場！ 玩具新聞 · 皮諾可41; 6分鐘前."
-        },
-        {
-          "title": "基隆廟口10歲女童夜間「擺攤」賣玩具社工訪查結果出爐 - TEEPR 亮新聞",
-          "link": "https://www.teepr.com/1968804/teepr/%E5%A5%B3%E7%AB%A5%E5%A4%9C%E9%96%93%E6%93%BA%E6%94%A4%E7%A4%BE%E6%9C%83%E8%99%95%E4%BB%8B%E5%85%A5%E8%AA%BF%E6%9F%A5/",
-          "published": "2026-12-15T15:49:36Z",
-          "summary": "基隆廟口夜市13日晚間出現10歲女童獨自擺攤賣玩具，社會處訪查後表示未發現不當對待，女童是想賺零用錢，市府將持續關懷，並呼籲民眾發現疑慮可撥113通報。"
-        },
-        {
-          "title": "從94%產品虧損到營收4000億！差點被賣掉的樂高，如何靠「砍掉一半零件」重返全球第一？",
-          "link": "https://today.line.me/tw/v3/article/BE51jjz",
-          "published": "2026-12-15T15:42:33Z",
-          "summary": "龐大的行銷成本、IP授權費用，加上孩子的娛樂選擇愈來愈多，讓玩具產業面臨嚴峻挑戰。樂高卻在2025年以126億美元（約新台幣4000億元）..."
-        },
-        {
-          "title": "【開箱】恭迎熹妃回宮！《甄嬛傳》快閃店信義區登場經典名場面神還原原版戲服與超多迷因周邊 ...",
-          "link": "https://news.para-daily.com/2026/12/15/zhen-huan-pop-up/",
-          "published": "2026-12-15T15:23:01Z",
-          "summary": "動漫玩具 > 動漫周邊 > 【開箱】恭迎熹妃回宮！《甄嬛傳》快閃店信義區登場經典名場面神還原原版戲服與超多迷因周邊一次看. 分享: 動漫周邊. 【開箱】恭迎熹妃 ..."
-        },
-        {
-          "title": "澎湖推動預防兒童哽塞國際宣導活動重視兒童安全從源頭預防意外發生 - 蕃新聞",
-          "link": "https://n.yam.com/Article/20261215333385",
-          "published": "2026-12-15T15:16:50Z",
-          "summary": "... 玩具小零件等，這些物品應放置於兒童無法拿取的地方，以避免幼兒誤吞。其次，製造商應強化產品安全，玩具設計必須確保鈕扣電池等小零件固定牢固、不易脫落 ..."
-        },
-        {
-          "title": "女童基隆廟口夜市「擺攤」 社會處：想賣玩具賺零用錢、未受不當對待 - 自由時報",
-          "link": "https://news.ltn.com.tw/news/politics/breakingnews/5673522",
-          "published": "2026-12-15T14:41:10Z",
-          "summary": "一名國小3年級女童，13日晚間在基隆廟口夜市「擺攤」賣玩具，因自稱是賺錢吃飯引發外界關注，經社會處介入查訪，初步了解女童玩具很多，異想天開拿玩具出來 ..."
-        },
-        {
-          "title": "基隆廟口夜市10歲女童獨自擺攤賺飯錢！不敢太早回家原因曝她心疼通報 - CTWANT",
-          "link": "https://www.ctwant.com/article/511406/",
-          "published": "2026-12-15T13:56:34Z",
-          "summary": "基隆廟口夜市近日出現令人心疼的一幕！有1名年僅10歲的小女孩在晚上獨自坐在塑膠椅上擺攤賣史萊姆、捏捏等玩具，並以注音符號書寫商品名稱及價目表， ..."
-        },
-        {
-          "title": "女童夜間擺攤社會處介入調查 - 中華日報",
-          "link": "https://www.cdns.com.tw/articles/1506025",
-          "published": "2026-12-15T13:30:25Z",
-          "summary": "記者楊耀華∕基隆報導針對媒體報導女童夜間獨自擺攤情形，基隆市府十五日表示，社會處接獲通報後即啟動訪查表示，女童賣家中玩具是想賺零用錢，未發現遭不當 ..."
-        },
-        {
-          "title": "基隆10歲女童夜市獨自擺攤社會處介入調查：未受不當對待 - 翻爆",
-          "link": "https://turnnewsapp.com/livenews/life/20261215002689-260405",
-          "published": "2026-12-15T12:42:48Z",
-          "summary": "有民眾行經基隆廟口夜市時，發現有一名約10歲左右的女童獨自擺攤販售紓壓玩具，一問才知道父母都在工作，家中還有一個酒醉的阿公，民眾立即向基隆市社會處 ..."
-        },
-        {
-          "title": "女童廟口擺攤基市府：賣玩具賺零用錢未遭不當對待",
-          "link": "https://www.fountmedia.io/article/454489",
-          "published": "2026-12-15T12:19:18Z",
-          "summary": "（中央社記者王朝鈺基隆15日電）基隆市一名女童13日晚間在基隆廟口擺攤引發關注，基隆市政府社會處今天訪視後表示，女童賣家中玩具是想賺零用錢， ..."
-        },
-        {
-          "title": "聖誕活動再上新！AIRSIDE美食巡禮Pixar遊樂園中港城車尾箱市集升級回歸 - 點新聞",
-          "link": "https://www.dotdotnews.com/a/202612/15/AP6b212ea1e4b076e7d5730123.html",
-          "published": "2026-12-15T12:13:44Z",
-          "summary": "遊戲富獎品包括niko and PIXAR 40隨身收納袋、Toy Story手機繩、PIXAR 40 A4文件夾、PIXAR 40角色心意卡等一系列驚喜禮品，等大家帶回家！ AIRSIDE更特別與 ..."
-        },
-        {
-          "title": "劉醇逸辦節日派對逾300人同歡民眾攜玩具赴會獻愛心 - 星島日報",
-          "link": "https://www.singtaousa.com/2026/12/15/news/usa/john-liu-holiday-party-toy-donation/",
-          "published": "2026-12-15T11:56:24Z",
-          "summary": "紐約州參議員劉醇逸在貝賽選區辦公室舉辦一年一度的節日派對，吸引逾300名民眾參加，並攜帶玩具為軍人子女送上祝福。活動中多家餐館提供免費餐點， ..."
-        },
-        {
-          "title": "爺爺安排的聖誕老人太會哄娃了，寶寶練習抬頭看的可認真了 - YouTube",
-          "link": "https://www.youtube.com/watch?v=x-mjqVD_048",
-          "published": "2026-12-15T11:55:29Z",
-          "summary": "#哄娃神器解放雙手 #聖誕禮物 #寶寶玩具 #喜愛度激勵計劃. @ytderrrp No ... Baby Annabell doll feeding time with toy food. Pretend to play with ..."
-        },
-        {
-          "title": "充電盒打開還有梳妝鏡Womanizer推不到6公分的愉悅玩具 - LIFE 生活網",
-          "link": "https://life.tw/article/%E5%85%85%E9%9B%BB%E7%9B%92%E6%89%93%E9%96%8B%E9%82%84%E6%9C%89%E6%A2%B3%E5%A6%9D%E9%8F%A1-womanizer%E6%8E%A8%E4%B8%8D%E5%88%B06%E5%85%AC%E5%88%86%E7%9A%84%E6%84%89%E6%82%85%E7%8E%A9-3266190",
-          "published": "2026-12-15T10:29:21Z",
-          "summary": "Womanizer推出品牌迄今最小的愉悅玩具「SNAP」，機身最長僅5.8公分，建議售價新台幣2790元。"
-        },
-        {
-          "title": "充電盒打開還有梳妝鏡Womanizer推不到6公分的愉悅玩具 - 立報",
-          "link": "https://www.limedia.tw/career/76528/",
-          "published": "2026-12-15T10:16:30Z",
-          "summary": "打開愉悅玩具的充電盒，裡頭還藏著一面梳妝鏡。Womanizer推出品牌迄今最小的愉悅玩具「SNAP」，最長一邊."
-        },
-        {
-          "title": "10歲女童基隆廟口獨自擺攤市府：未遭不當對待",
-          "link": "https://my-formosa.com.tw/article/edb98791-2b47-4993-b920-94078d64c607",
-          "published": "2026-12-15T09:59:37Z",
-          "summary": "基隆市英仁里前里長楊凱婷13日晚間行經廟口夜市時，發現一名女童獨自坐在塑膠椅上擺攤，販售史萊姆及各式紓壓玩具，商品旁還貼著以注音符號書寫的價目表，因此 ..."
         }
       ]
     }
