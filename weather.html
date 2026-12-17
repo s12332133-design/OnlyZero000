@@ -408,39 +408,64 @@
       user-select: none;
     }
 
+    .current-icon {
+      transform-origin: center;
+      will-change: transform, filter, opacity;
+    }
+    /* 太陽不旋轉（整顆 emoji 轉動會讓雲朵上下顛倒），改為呼吸式光暈 */
     .current-icon.anim-sun {
-      animation: iconSunSpin 18s linear infinite, iconSunGlow 3.2s ease-in-out infinite;
+      animation: iconSunPulse 3.6s ease-in-out infinite;
+    }
+    .current-icon.anim-night {
+      animation: iconNightFloat 5s ease-in-out infinite;
     }
     .current-icon.anim-cloud {
       animation: iconCloudDrift 4.2s ease-in-out infinite;
     }
     .current-icon.anim-rain {
-      animation: iconRainBob 2.4s ease-in-out infinite;
+      animation: iconRainSettle 2.8s ease-in-out infinite;
+    }
+    .current-icon.anim-snow {
+      animation: iconSnowSway 4.5s ease-in-out infinite;
+    }
+    .current-icon.anim-fog {
+      animation: iconFogFade 5s ease-in-out infinite;
     }
     .current-icon.anim-storm {
       animation: iconStormPulse 3s ease-in-out infinite;
     }
 
-    @keyframes iconSunSpin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
+    @keyframes iconSunPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(255, 230, 100, 0.4)); }
+      50% { transform: scale(1.06); filter: drop-shadow(0 0 22px rgba(255, 230, 100, 0.8)); }
     }
-    @keyframes iconSunGlow {
-      0%, 100% { filter: drop-shadow(0 0 12px rgba(255, 230, 100, 0.45)); }
-      50% { filter: drop-shadow(0 0 24px rgba(255, 230, 100, 0.85)); }
+    @keyframes iconNightFloat {
+      0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 8px rgba(191, 219, 254, 0.45)); }
+      50% { transform: translateY(-4px); filter: drop-shadow(0 0 16px rgba(191, 219, 254, 0.75)); }
     }
     @keyframes iconCloudDrift {
       0%, 100% { transform: translateX(0) translateY(0); }
-      50% { transform: translateX(6px) translateY(-4px); }
+      50% { transform: translateX(5px) translateY(-3px); }
     }
-    @keyframes iconRainBob {
+    /* 雨往下落：圖示只做輕微下沉，不再上下彈跳 */
+    @keyframes iconRainSettle {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
+      50% { transform: translateY(3px); }
+    }
+    /* 雪花緩慢飄移搖擺 */
+    @keyframes iconSnowSway {
+      0%, 100% { transform: translateX(-3px) translateY(0) rotate(-4deg); }
+      50% { transform: translateX(3px) translateY(3px) rotate(4deg); }
+    }
+    /* 霧氣濃淡變化，不漂移 */
+    @keyframes iconFogFade {
+      0%, 100% { opacity: 0.72; transform: translateX(-2px); }
+      50% { opacity: 1; transform: translateX(2px); }
     }
     @keyframes iconStormPulse {
       0%, 88%, 100% { transform: scale(1); filter: drop-shadow(0 6px 16px rgba(26, 63, 151, 0.18)); }
-      91% { transform: scale(1.06) translateX(-2px); filter: drop-shadow(0 0 22px rgba(250, 204, 21, 0.9)); }
-      94% { transform: scale(1) translateX(2px); }
+      91% { transform: scale(1.06); filter: drop-shadow(0 0 22px rgba(250, 204, 21, 0.9)); }
+      94% { transform: scale(1); }
       97% { transform: scale(1.05); filter: drop-shadow(0 0 18px rgba(250, 204, 21, 0.75)); }
     }
 
@@ -1027,15 +1052,18 @@
         return { theme: 'theme-storm', anim: 'anim-storm' };
       }
       if ([71, 73, 75, 77, 85, 86].includes(code)) {
-        return { theme: 'theme-snow', anim: 'anim-rain' };
+        return { theme: 'theme-snow', anim: 'anim-snow' };
       }
       if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(code)) {
         return { theme: 'theme-rain', anim: 'anim-rain' };
       }
+      if ([45, 48].includes(code)) {
+        return { theme: 'theme-cloudy', anim: 'anim-fog' };
+      }
       if (isDay === 0) {
         return {
           theme: 'theme-night',
-          anim: [0, 1].includes(code) ? 'anim-sun' : 'anim-cloud'
+          anim: [0, 1].includes(code) ? 'anim-night' : 'anim-cloud'
         };
       }
       if ([0, 1].includes(code)) {
@@ -1148,7 +1176,10 @@
 
       const weatherIconEl = $('weather-icon');
       weatherIconEl.className = `current-icon ${anim}`;
-      weatherIconEl.textContent = info.icon;
+      // 夜晚把帶太陽的圖示換成月亮／雲，避免半夜顯示太陽
+      const nightIcons = { 0: '🌙', 1: '🌙', 2: '☁️', 51: '🌧️', 53: '🌧️', 80: '🌧️' };
+      weatherIconEl.textContent =
+        (cur.is_day === 0 && nightIcons[cur.weather_code]) || info.icon;
 
       $('location-name').textContent = name;
       btnTaipei.style.display = name === TAIPEI.name ? 'none' : 'inline-flex';
@@ -1276,109 +1307,126 @@
       list.appendChild(createWindWidget(wind, maxWind));
 
       const items = [];
+      // 建議文字不直接寫數字，而是依溫度與風速的組合推論出感受與作法
+      // 風速分級（與上方風車小卡一致）：<10 微風、10–19 和風、20–29 有感、>=30 強風
+      const windy = wind >= 20;
+      const strongWind = wind >= 30 || maxWind >= 35;
+      const rainy = todayProb >= 50 || todayPrecip >= 1 || precip > 0.2;
+      const stormy = [65, 82, 95, 96, 99].includes(code);
 
-      // Rain / umbrella
-      if (todayProb >= 50 || todayPrecip >= 1 || precip > 0.2) {
-        items.push({
-          type: 'rain',
-          icon: ADVICE_ICONS.umbrella,
-          text: `今日降雨機率約 ${todayProb}%${todayPrecip > 0 ? `（預計 ${todayPrecip.toFixed(1)} mm）` : ''}，建議隨身攜帶雨傘。`
-        });
-        if (todayProb >= 70 || todayPrecip >= 5 || [61,63,65,80,81,82,95,96,99].includes(code)) {
-          items.push({
-            type: 'rain',
-            icon: ADVICE_ICONS.raincoat,
-            text: '雨勢可能較大，建議穿防水外套或雨衣，並考慮防水鞋。'
-          });
+      // 1) 穿著：體感溫度 × 風速（風會放大冷的感覺、緩解熱的悶感）
+      let clothing;
+      if (feels <= 10) {
+        clothing = windy
+          ? { type: 'warn', icon: ADVICE_ICONS.cold,
+              text: `天氣寒冷、風勢又明顯，風寒效應會更強，建議防風保暖外套加圍巾或帽子，騎車更要包緊。` }
+          : { type: 'info', icon: ADVICE_ICONS.cold,
+              text: `天氣寒冷但風不大，厚外套或毛衣就夠，怕冷可再加圍巾。` };
+      } else if (feels <= 15) {
+        clothing = windy
+          ? { type: 'info', icon: ADVICE_ICONS.wind,
+              text: `天氣偏涼，風吹起來會更冷，建議長袖加一件防風外套。` }
+          : { type: 'info', icon: ADVICE_ICONS.cold,
+              text: `天氣偏涼、風勢平穩，長袖或薄外套剛好。` };
+      } else if (feels <= 21) {
+        clothing = windy
+          ? { type: 'info', icon: ADVICE_ICONS.wind,
+              text: `氣溫本來舒適，但風有點大，建議薄長袖再帶一件防風外套。` }
+          : { type: 'good', icon: ADVICE_ICONS.shirt,
+              text: `氣溫舒適、風勢平穩，短袖或薄長袖都適合。` };
+      } else if (feels <= 27) {
+        clothing = strongWind
+          ? { type: 'info', icon: ADVICE_ICONS.wind,
+              text: `天氣溫暖但風勢強勁，穿輕薄衣物即可，帽子和裙擺要留意被風吹。` }
+          : windy
+            ? { type: 'info', icon: ADVICE_ICONS.wind,
+                text: `天氣溫暖、風有點大，短袖出門即可，帽子要固定好。` }
+            : { type: 'good', icon: ADVICE_ICONS.shirt,
+                text: `天氣溫暖、風勢平穩，通風舒適，短袖出門剛剛好。` };
+      } else if (feels <= 31) {
+        clothing = wind < 10
+          ? { type: 'warn', icon: ADVICE_ICONS.hot,
+              text: `天氣偏熱又幾乎無風，空氣不太流動會比較悶，建議透氣衣物並多補水。` }
+          : { type: 'info', icon: ADVICE_ICONS.hot,
+              text: `天氣偏熱，好在有風稍微降溫，仍建議輕薄透氣、防曬並補水。` };
+      } else {
+        clothing = { type: 'warn', icon: ADVICE_ICONS.hot,
+          text: windy
+            ? `天氣非常悶熱，熱風會讓水分流失更快，務必多補水、避免正午久曬。`
+            : `天氣非常悶熱又幾乎無風，建議待在陰涼處、勤補水，減少戶外活動。` };
+      }
+      if (tempDiff >= 8) {
+        clothing.text += '另外早晚溫差大，洋蔥式穿法方便增減。';
+      }
+      items.push(clothing);
+
+      // 2) 雨具／防曬：降雨 × 風速（風大時傘不好用）
+      if (rainy) {
+        if (wind >= 25) {
+          items.push({ type: 'warn', icon: ADVICE_ICONS.raincoat,
+            text: `今天容易下雨，風勢又偏大，雨傘容易被吹翻，建議改穿雨衣或防水外套加防水鞋。` });
+        } else if (windy) {
+          items.push({ type: 'rain', icon: ADVICE_ICONS.umbrella,
+            text: `今天容易下雨，風有點大，帶傘之外建議再加防水外套，雨會斜著飄。` });
+        } else {
+          items.push({ type: 'rain', icon: ADVICE_ICONS.umbrella,
+            text: `今天容易下雨，但風勢不大，帶把傘就夠用。` });
         }
       } else if (todayProb >= 30) {
-        items.push({
-          type: 'info',
-          icon: ADVICE_ICONS.umbrella,
-          text: `今日有小雨機會（約 ${todayProb}%），出門可帶把摺疊傘以防萬一。`
-        });
+        items.push({ type: 'info', icon: ADVICE_ICONS.umbrella,
+          text: windy
+            ? `今天有小雨機會，風有點大，摺疊傘可能不好撐，可改帶輕便雨衣。`
+            : `今天有小雨機會，出門帶把摺疊傘以防萬一。` });
+      } else if (feels >= 28 && [0, 1, 2].includes(code)) {
+        items.push({ type: 'info', icon: ADVICE_ICONS.sun,
+          text: `今天不太會下雨，但天氣炎熱日曬強，建議防曬乳加帽子，風大時帽子記得固定。` });
+      } else if (strongWind) {
+        items.push({ type: 'warn', icon: ADVICE_ICONS.wind,
+          text: `今天不太會下雨，但風勢偏強，外出請留意強風，固定好帽子和隨身物品。` });
       } else {
-        items.push({
-          type: 'good',
-          icon: ADVICE_ICONS.sun,
-          text: '今日降雨機率低，天氣相對穩定，外出較舒適。'
-        });
+        items.push({ type: 'good', icon: ADVICE_ICONS.sun,
+          text: `今天不太會下雨，氣溫和風勢都平穩，外出較舒適。` });
       }
 
-      // Temperature & clothing
-      if (tempDiff >= 8) {
-        items.push({
-          type: 'warn',
-          icon: ADVICE_ICONS.layers,
-          text: `早晚溫差約 ${Math.round(tempDiff)}°C（${Math.round(todayMin)}°～${Math.round(todayMax)}°），建議洋蔥式穿法方便增減。`
-        });
-      }
-
-      if (feels <= 15) {
-        items.push({
-          type: 'info',
-          icon: ADVICE_ICONS.cold,
-          text: `體感溫度約 ${Math.round(feels)}°C，感覺偏涼，建議多加一件外套或長袖。`
-        });
-      } else if (feels >= 30) {
-        items.push({
-          type: 'warn',
-          icon: ADVICE_ICONS.hot,
-          text: `體感溫度約 ${Math.round(feels)}°C，感覺悶熱，建議穿輕薄透氣衣物並多補水。`
-        });
-      } else if (temp >= 22 && temp <= 28) {
-        items.push({
-          type: 'good',
-          icon: ADVICE_ICONS.shirt,
-          text: `目前氣溫舒適（約 ${Math.round(temp)}°C），短袖或薄長袖都適合。`
-        });
-      }
-
-      // Running
-      const goodForRun = todayProb < 60 && precip < 1 && temp >= 12 && temp <= 30 && wind < 25 && ![65,82,95,96,99].includes(code);
-      if (goodForRun) {
-        items.push({
-          type: 'good',
-          icon: ADVICE_ICONS.activity,
-          text: '適合戶外跑步或運動，記得做好熱身與補充水分。'
-        });
-      } else if (todayProb >= 60 || precip > 1 || [65,82,95,96,99].includes(code)) {
-        items.push({
-          type: 'warn',
-          icon: ADVICE_ICONS.indoor,
-          text: '降雨機率高或天候不佳，建議改為室內運動或等雨停再出門。'
-        });
+      // 3) 戶外活動：溫度 × 風速 × 降雨一起判斷
+      if (stormy || precip > 1 || todayProb >= 70) {
+        items.push({ type: 'warn', icon: ADVICE_ICONS.indoor,
+          text: '雨勢或雷雨風險高，建議改為室內運動，等天候穩定再出門。' });
+      } else if (feels >= 32) {
+        items.push({ type: 'warn', icon: ADVICE_ICONS.hot,
+          text: `天氣太熱，運動請避開正午，改清晨或傍晚並勤補水。` });
+      } else if (strongWind) {
+        items.push({ type: 'warn', icon: ADVICE_ICONS.wind,
+          text: `風勢偏強，跑步逆風費力、騎車易被側風吹偏，建議改室內或選有遮蔽的路線。` });
+      } else if (windy) {
+        items.push({ type: 'info', icon: ADVICE_ICONS.activity,
+          text: `氣溫適合運動，但風有點大，跑步建議先逆風去、順風回，帽子要固定好。` });
+      } else if (feels <= 10) {
+        items.push({ type: 'info', icon: ADVICE_ICONS.activity,
+          text: `天氣偏冷但風勢平穩，可以戶外運動，熱身要做足、穿保暖排汗衣物。` });
       } else {
-        items.push({
-          type: 'info',
-          icon: ADVICE_ICONS.activity,
-          text: '若要跑步建議選擇較穩定時段，並留意路面濕滑。'
-        });
+        items.push({ type: 'good', icon: ADVICE_ICONS.activity,
+          text: `目前天候適合戶外跑步或運動，記得熱身與補水。` });
       }
 
-      // Night out
-      const nightMin = todayMin;
-      if (todayProb < 40 && nightMin >= 16) {
-        items.push({
-          type: 'good',
-          icon: ADVICE_ICONS.moon,
-          text: `今晚天氣尚可（最低約 ${Math.round(nightMin)}°C），適合夜間散步或戶外活動。`
-        });
-      } else if (todayProb >= 50 || nightMin < 14) {
-        items.push({
-          type: 'info',
-          icon: ADVICE_ICONS.moon,
-          text: `今晚可能有雨或氣溫偏低（最低約 ${Math.round(nightMin)}°C），外出建議帶外套或雨具。`
-        });
-      }
-
-      // Humidity
-      if (humidity >= 85 && temp >= 24) {
-        items.push({
-          type: 'info',
-          icon: ADVICE_ICONS.droplet,
-          text: `濕度偏高（${humidity}%），感覺較悶，建議穿著排汗透氣材質。`
-        });
+      // 4) 通勤／曬衣／夜間：挑當下最相關的一項
+      if (strongWind) {
+        items.push({ type: 'warn', icon: ADVICE_ICONS.wind,
+          text: `今天風勢強勁，騎機車或單車請減速、留意側風，陽台盆栽和輕物也建議先收好。` });
+      } else if (!rainy && humidity < 70 && wind >= 10) {
+        items.push({ type: 'good', icon: ADVICE_ICONS.shirt,
+          text: `空氣乾爽又有風，很適合曬衣，衣服會乾得快。` });
+      } else if (humidity >= 85) {
+        items.push({ type: 'info', icon: ADVICE_ICONS.droplet,
+          text: `濕度偏高，曬衣不易乾，建議開除濕機或電風扇輔助，衣物選排汗材質。` });
+      } else if (todayMin >= 16 && todayProb < 40) {
+        items.push({ type: 'good', icon: ADVICE_ICONS.moon,
+          text: windy
+            ? `今晚氣溫尚可，但風吹起來偏涼，夜間散步建議帶件薄外套。`
+            : `今晚氣溫尚可、風勢平穩，適合夜間散步或戶外活動。` });
+      } else {
+        items.push({ type: 'info', icon: ADVICE_ICONS.moon,
+          text: `今晚氣溫偏低，外出建議帶外套${todayProb >= 50 ? '和雨具' : ''}。` });
       }
 
       items.forEach(item => {
