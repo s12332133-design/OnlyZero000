@@ -825,6 +825,71 @@
 
     .outfit-tomorrow strong { font-weight: 700; }
 
+    /* Life Indices Section */
+    .indices-card {
+      margin-bottom: 1.4rem;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeUp 0.5s ease-out 0.25s forwards;
+    }
+
+    .indices-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.85rem;
+    }
+
+    .index-item {
+      background: #F8FAFD;
+      border: 1px solid rgba(26, 63, 151, 0.08);
+      border-radius: 16px;
+      padding: 1rem 0.9rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+
+    .index-item:hover {
+      background: #F2F6FD;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(26, 63, 151, 0.07);
+    }
+
+    .index-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .index-stars {
+      font-size: 1.15rem;
+      letter-spacing: 0.12em;
+      line-height: 1.2;
+    }
+
+    .index-stars .on { color: #F0B90B; }
+    .index-stars .off { color: rgba(26, 63, 151, 0.16); }
+
+    .index-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 0.16rem 0.7rem;
+    }
+
+    .index-label.lv5, .index-label.lv4 { background: rgba(34, 197, 94, 0.14); color: #15803D; }
+    .index-label.lv3 { background: rgba(244, 210, 31, 0.22); color: #92700C; }
+    .index-label.lv2, .index-label.lv1 { background: rgba(239, 68, 68, 0.12); color: #B91C1C; }
+
+    .index-note {
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
     /* Forecast Section */
     .forecast-card {
       opacity: 0;
@@ -1027,6 +1092,10 @@
         grid-template-columns: repeat(2, 1fr);
         gap: 0.65rem;
       }
+      .indices-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.65rem;
+      }
       .brand h1 { font-size: 1.15rem; }
     }
 
@@ -1036,7 +1105,7 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
-      .current-card, .advice-card, .outfit-card, .forecast-card {
+      .current-card, .advice-card, .outfit-card, .indices-card, .forecast-card {
         opacity: 1 !important;
         transform: none !important;
       }
@@ -1150,6 +1219,15 @@
         </div>
         <div class="outfit-grid" id="outfit-grid"></div>
         <div class="outfit-tomorrow" id="outfit-tomorrow" style="display: none;"></div>
+      </section>
+
+      <!-- Life Indices -->
+      <section class="card indices-card">
+        <div class="section-header">
+          <h2 class="section-title">今日生活指數</h2>
+          <span class="section-sub">星星越多越適合</span>
+        </div>
+        <div class="indices-grid" id="indices-grid"></div>
       </section>
 
       <!-- Forecast -->
@@ -1376,6 +1454,7 @@
       lastWeather = { cur, daily };
       renderAdvice(cur, daily);
       renderOutfit();
+      renderIndices();
       renderForecast(daily);
 
       loadingEl.style.display = 'none';
@@ -1881,6 +1960,101 @@
       };
       bind('outfit-occasion', 'occasion');
       bind('outfit-sensitivity', 'sensitivity');
+    }
+
+
+    // ========== Life Indices (今日生活指數) ==========
+    // 依溫度 × 濕度 × 風速 × 降雨推論適合程度；文字只寫結論，不帶原始數字
+    function buildLifeIndices(cur, daily) {
+      const feels = cur.apparent_temperature;
+      const humidity = cur.relative_humidity_2m;
+      const wind = cur.wind_speed_10m;
+      const code = cur.weather_code;
+      const prob = i => (daily.precipitation_probability_max[i] || 0);
+      const rain = i => (daily.precipitation_sum[i] || 0);
+      const rainyToday = prob(0) >= 50 || rain(0) >= 1 || cur.precipitation > 0.2;
+      const wetSoon = [0, 1, 2].some(i => prob(i) >= 60 || rain(i) >= 5);
+      const drySpell = [0, 1, 2].every(i => prob(i) < 30 && rain(i) < 1);
+      const foggy = [45, 48].includes(code);
+      const snowy = [71, 73, 75, 77, 85, 86].includes(code);
+      const clamp = s => Math.max(1, Math.min(5, Math.round(s)));
+      const LABELS = { 5: '非常適合', 4: '適合', 3: '普通', 2: '不太適合', 1: '不適合' };
+      const make = (name, score, note) => ({ name, score: clamp(score), label: LABELS[clamp(score)], note });
+
+      // 曬衣：乾爽、有風、溫暖、沒雨最加分
+      let laundry = 3;
+      if (humidity < 55) laundry += 1; else if (humidity >= 85) laundry -= 2; else if (humidity >= 75) laundry -= 1;
+      if (wind >= 10 && wind < 30) laundry += 1;
+      if (feels >= 24) laundry += 1; else if (feels <= 12) laundry -= 1;
+      if (rainyToday) laundry = Math.min(laundry, 1);
+      else if (prob(0) >= 30) laundry = Math.min(laundry, 2);
+      const laundryNote = rainyToday ? '容易下雨，衣服曬外面會被淋濕，改室內晾乾'
+        : humidity >= 85 ? '空氣潮濕，衣服很難乾，開除濕機或電風扇幫忙'
+        : laundry >= 5 ? '乾爽又有風，衣服很快就乾'
+        : laundry >= 4 ? '條件不錯，適合把衣服拿出去曬'
+        : laundry >= 3 ? '可以曬，但乾得比較慢，厚衣物要多等一陣子'
+        : '不太容易乾，建議室內晾乾';
+
+      // 洗車：看未來幾天會不會下雨，洗完馬上淋雨最虧
+      let carwash = drySpell ? 5 : wetSoon ? 1 : 3;
+      if (rainyToday) carwash = 1;
+      else if (prob(1) >= 50 || rain(1) >= 1) carwash = Math.min(carwash, 2);
+      const carwashNote = rainyToday ? '今天容易下雨，洗了也是白洗'
+        : carwash >= 5 ? '接下來幾天都乾爽，洗完可以亮很久'
+        : carwash >= 3 ? '短期內還算乾爽，想洗可以洗'
+        : '很快又要下雨，先忍一忍再洗';
+
+      // 運動：溫度適中、沒雨、風不大最適合
+      let exercise = 5;
+      if (feels >= 32) exercise -= 3; else if (feels >= 28) exercise -= 2; else if (feels >= 26) exercise -= 1;
+      if (feels <= 8) exercise -= 2; else if (feels <= 12) exercise -= 1;
+      if (rainyToday) exercise -= 3; else if (prob(0) >= 30) exercise -= 1;
+      if (wind >= 30) exercise -= 2; else if (wind >= 22) exercise -= 1;
+      if (humidity >= 88 && feels >= 26) exercise -= 1;
+      const exerciseNote = rainyToday ? '容易下雨，改室內運動比較安全'
+        : feels >= 32 ? '非常悶熱，避開正午，改清晨或傍晚並勤補水'
+        : feels >= 28 ? '偏熱，選陰涼處或傍晚再運動'
+        : wind >= 30 ? '風勢強勁，戶外運動吃力，選有遮蔽的路線'
+        : feels <= 8 ? '天氣寒冷，熱身要做足，保暖別省'
+        : exercise >= 4 ? '溫度舒適，很適合戶外運動'
+        : '可以運動，留意天氣變化就好';
+
+      // 出遊：溫度舒適、沒雨、風不大、看得清景色最適合
+      let outing = 5;
+      if (feels >= 32) outing -= 3; else if (feels >= 29) outing -= 2; else if (feels >= 27) outing -= 1;
+      if (feels <= 8) outing -= 2; else if (feels <= 12) outing -= 1;
+      if (rainyToday) outing -= 3; else if (prob(0) >= 30) outing -= 1;
+      if (wind >= 30) outing -= 2; else if (wind >= 22) outing -= 1;
+      if (foggy) outing -= 2;
+      if (snowy) outing -= 2;
+      if (humidity >= 88 && feels >= 26) outing -= 1;
+      const outingNote = rainyToday ? '容易下雨，改室內景點或商場逛逛'
+        : foggy ? '霧氣重，景觀會打折，改近距離行程'
+        : feels >= 32 ? '非常悶熱，避開正午，選有冷氣的室內行程'
+        : feels >= 29 ? '偏熱，選陰涼處，記得防曬補水'
+        : wind >= 30 ? '風勢強勁，戶外行程吃力，選室內或有遮蔽的地方'
+        : feels <= 8 ? '天氣寒冷，包暖一點，或改室內行程'
+        : outing >= 4 ? '天氣舒適，很適合出門走走'
+        : '可以出遊，留意天氣變化就好';
+
+      return [
+        make('曬衣指數', laundry, laundryNote),
+        make('洗車指數', carwash, carwashNote),
+        make('運動指數', exercise, exerciseNote),
+        make('出遊指數', outing, outingNote)
+      ];
+    }
+
+    function renderIndices() {
+      if (!lastWeather) return;
+      const items = buildLifeIndices(lastWeather.cur, lastWeather.daily);
+      $('indices-grid').innerHTML = items.map(it => `
+        <div class="index-item">
+          <span class="index-name">${it.name}</span>
+          <span class="index-stars" role="img" aria-label="${it.name} ${it.score} 顆星，${it.label}"><span class="on">${'★'.repeat(it.score)}</span><span class="off">${'★'.repeat(5 - it.score)}</span></span>
+          <span class="index-label lv${it.score}">${it.label}</span>
+          <span class="index-note">${it.note}</span>
+        </div>`).join('');
     }
 
     // ========== Events ==========
